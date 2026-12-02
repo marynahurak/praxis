@@ -120,7 +120,7 @@ Comparing these techniques without a socket therefore means comparing them witho
 | SMG, B-mode | Ortenzi et al., 2015 | 3 healthy | 10 postures and grasps; graded force | ~80% for postures; ~60% for force levels |
 | SMG, A-mode | Lu et al., 2022 | 10 | 10 gestures | 96.92 ± 1.92% offline; 83.8 ± 6.9% in real time |
 | SMG, A-mode in a socket | Yin et al., 2022 | 20 without amputation | 6 gestures, online | 96.5 ± 3.0% without the physical prosthesis; 91.5 ± 6.4% with it |
-| SMG | Yang et al., 2022 | 4 with transradial amputation | 6 finger gestures + pronation/supination simultaneously | Favoured over surface EMG under the study conditions |
+| SMG | Yang et al., 2022 | 4 with transradial amputation | 6 finger gestures + pronation/supination simultaneously | Ultrasound outperformed surface EMG in the authors' own comparisons |
 | SMG | Engdahl et al., 2022 | 1 with congenital bilateral limb absence | Physical prosthesis, functional tasks | 3 h without classifier retraining, including simulated doffing and donning |
 | SMG | Nazari & Zheng, 2025 | 10 healthy; 2 with amputation | 9 gestures; functional tasks | 100% offline; real-time feasibility demonstrated |
 | OMG, camera | Nissler et al., 2016 | 10 healthy | Fixed forearm, markers, offline | Normalised root-mean-square error rather than accuracy; worst for thumb rotation |
@@ -151,7 +151,7 @@ The review states that FMG predicted "as many as 11 distinct grips" in people wi
 
 ### 5. Every technique has a "complex processing pipeline"
 
-In the EMG section, the authors describe multistage processing (filtering, feature extraction, classification) as one of EMG's principal drawbacks relative to mechanical and optical techniques. Yet in the machine learning section they write that the path from signal to command is "broadly similar" for all four techniques. FMG, SMG and OMG all need a classifier too.
+In the EMG section, the authors describe multistage processing (filtering, feature extraction, classification) as a key weakness of EMG compared with mechanical and optical sensing. Yet in the machine learning section they write that the path from signal to command is "broadly similar" for all four techniques. FMG, SMG and OMG all need a classifier too.
 
 Moreover, pipeline complexity depends on the control paradigm, not on the nature of the signal. In clinical practice, myoelectric hands still frequently run on direct two-site control without pattern recognition, which is computationally simple. The review does not draw this distinction, so its point about "EMG complexity" really concerns pattern recognition rather than EMG as such.
 
