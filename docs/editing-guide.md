@@ -33,6 +33,7 @@
 | `description` | 1–2 речення для картки та пошуковиків |
 | `category` | `news`, `research`, `biomechanics` або `discussion` |
 | `section` | `prosthetics` (протезування) або `rehabilitation` (реабілітація: фізична терапія, ерготерапія, ФРМ, психологія) |
+| `extraSections` | Необов’язково: додаткові розділи, де стаття теж з’явиться, напр. `["rehabilitation"]`. Хлібні крихти та підпис картки показують основний `section` |
 | `pubDate` | Дата у форматі `2026-12-01` |
 | `confidence` | `high`, `moderate`, `low` або `unknown` (необов’язково; без нього позначка не показується) |
 | `evidenceLevel` | Рівень ієрархії доказів Praxis від 1 до 6 |

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { SECTIONS, t, type Lang, type SectionKey } from '../config';
-import { getArticles, localePath } from '../utils';
+import { getArticles, inSection, localePath } from '../utils';
 
 interface Props {
   lang: Lang;
@@ -11,7 +11,7 @@ interface Props {
 const { lang, section } = Astro.props;
 const s = t[lang];
 const sec = SECTIONS[section];
-const articles = (await getArticles(lang)).filter((a) => a.data.section === section);
+const articles = (await getArticles(lang)).filter((a) => inSection(a, section));
 const other = lang === 'uk' ? 'en' : 'uk';
 ---
 

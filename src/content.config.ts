@@ -12,6 +12,8 @@ const articles = defineCollection({
     description: z.string(),
     category: z.enum(['news', 'research', 'biomechanics', 'discussion']),
     section: z.enum(['prosthetics', 'rehabilitation']),
+    // Додаткові розділи, де стаття теж показується (основним лишається `section`).
+    extraSections: z.array(z.enum(['prosthetics', 'rehabilitation'])).default([]),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     confidence: z.enum(['high', 'moderate', 'low', 'unknown']).optional(),

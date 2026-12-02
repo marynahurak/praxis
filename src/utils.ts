@@ -39,6 +39,11 @@ export async function getArticles(lang: Lang): Promise<Article[]> {
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
+/** Чи належить стаття до розділу: основний `section` або будь-який з `extraSections`. */
+export function inSection(a: Article, key: string): boolean {
+  return a.data.section === key || a.data.extraSections.includes(key as Article['data']['section']);
+}
+
 export function readingTime(body = ''): number {
   const words = body.replace(/---[\s\S]*?---/, '').trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 180));

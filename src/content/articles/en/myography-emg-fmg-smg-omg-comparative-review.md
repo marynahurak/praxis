@@ -3,6 +3,7 @@ title: "99.7% without a socket: what a review comparing EMG, FMG, SMG and OMG ca
 description: "A 2026 narrative review in Cureus compares four myography techniques for prosthetic hand control and declines to rank them. Its conclusion nevertheless singles out optical-fibre FMG, an advantage that rests on six healthy volunteers. I examine what the review establishes and what it does not."
 category: research
 section: prosthetics
+extraSections: ["rehabilitation"]
 pubDate: 2026-12-02
 confidence: low
 studyType: "Critical appraisal of a narrative review (Yusuf et al., Cureus, 2026): PubMed and IEEE Xplore searched for 2000–2026; no meta-analysis; 21 primary human-participant studies appraised with MMAT 2018"

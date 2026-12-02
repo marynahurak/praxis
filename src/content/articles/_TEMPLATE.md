@@ -13,6 +13,8 @@ category: research
 
 # Розділ: prosthetics (протезування) | rehabilitation (реабілітація)
 section: prosthetics
+# Якщо статтю треба показати ще й в іншому розділі (необов’язково):
+# extraSections: ["rehabilitation"]
 
 # Дата публікації (РРРР-ММ-ДД). updatedDate — якщо статтю оновили.
 pubDate: 2026-12-01

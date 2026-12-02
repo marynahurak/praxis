@@ -5,7 +5,7 @@ import ArticleCard from '../components/ArticleCard.astro';
 import ConfidenceBadge from '../components/ConfidenceBadge.astro';
 import Icon from '../components/Icon.astro';
 import { CATEGORIES, CONFIDENCE, CONFIDENCE_KEYS, EVIDENCE_LEVELS, SECTIONS, SITE, t, type Lang } from '../config';
-import { articleUrl, formatDate, getAllArticles, getArticles, langOf, localePath, readingTime, slugOf, type Article } from '../utils';
+import { articleUrl, formatDate, getAllArticles, getArticles, inSection, langOf, localePath, readingTime, slugOf, type Article } from '../utils';
 
 interface Props {
   entry: Article;
@@ -26,9 +26,11 @@ const counterpart = (await getAllArticles()).find((x) => langOf(x) === other && 
 const altHref = counterpart ? articleUrl(counterpart) : localePath(other);
 
 const sameLang = await getArticles(lang);
+const mine = [d.section, ...d.extraSections];
+const shares = (x: (typeof sameLang)[number]) => mine.some((k) => inSection(x, k));
 const related = [
-  ...sameLang.filter((x) => x.id !== entry.id && x.data.section === d.section),
-  ...sameLang.filter((x) => x.id !== entry.id && x.data.section !== d.section),
+  ...sameLang.filter((x) => x.id !== entry.id && shares(x)),
+  ...sameLang.filter((x) => x.id !== entry.id && !shares(x)),
 ].slice(0, 3);
 
 const discussUrl = d.telegram || SITE.telegramUrl;
