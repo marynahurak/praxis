@@ -1,0 +1,556 @@
+---
+// «Компаратор» — Praxis · Інструмент 03.
+// Довідник заявлених виробниками характеристик компонентів протезів верхньої кінцівки.
+// Дані й правила даних — src/lib/comparator/data.ts. Стиль — спільний темний стиль інструментів Praxis.
+import Base from '../layouts/Base.astro';
+import { SITE, type Lang } from '../config';
+import { localePath } from '../utils';
+import { META, CHANGELOG, SOURCES, HANDS, FIELDS, DISCREPANCIES, QUEUE, CATEGORIES, WRIST_CAT, SRC_KIND, type WristCat } from '../lib/comparator/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const other = lang === 'uk' ? 'en' : 'uk';
+const uk = lang === 'uk';
+const T = (x: { uk: string; en: string } | null | undefined) => (x ? x[lang] : '');
+const srcNo = Object.fromEntries(SOURCES.map((s, i) => [s.id, i + 1]));
+const author = SITE.author[lang];
+const pageUrl = new URL(localePath(lang, 'tools/component-comparator/'), Astro.site).href;
+const fmtDay = (d: string) => new Intl.DateTimeFormat(uk ? 'uk-UA' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d));
+const nVariants = HANDS.reduce((a, p) => a + p.variants.length, 0);
+
+const ui = uk
+  ? {
+      code: 'Praxis · Інструмент 03',
+      title: 'Компаратор',
+      sub: 'Технічна мапа компонентів протезів верхньої кінцівки',
+      lead: 'Заявлені виробниками характеристики, зведені в одну систему координат: кожне значення — з посиланням на документ, кожна розбіжність — на виду. Це не рейтинг і не каталог: тут немає «найкращого», є лише те, що виробник написав, і умови, за яких він це виміряв.',
+      back: 'Інструменти',
+      spec: [['Категорія', 'Кисті (пілот)'], ['Моделей · варіантів', `${HANDS.length} · ${nVariants}`], ['Джерела', `${SOURCES.length} документів і сторінок`], ['Дані станом на', fmtDay(META.accessed)]],
+      noteH: 'Перш ніж користуватися',
+      note: 'Це довідник заявлених характеристик, а не клінічна рекомендація. Він не замінює чинну інструкцію з використання (IFU). Порядок — алфавітний; включення моделі не означає її схвалення. Сумісність компонентів тут не стверджується.',
+      cats: 'Категорії',
+      soon: 'у підготовці',
+      secs: ['Як читати', 'Порівняння', 'Маса за комплектацією', 'Варіанти комплектації', 'Словник полів', 'Розбіжності в документах виробників', 'Паспорт і методологія', 'Джерела'],
+      how: [
+        'Кожна клітинка — це те, що написав виробник, із номером джерела [n]. Натисніть номер, щоб перейти до документа.',
+        '«Не вказано» означає, що в доступних публічних документах значення немає. Ми не оцінюємо й не добудовуємо дані.',
+        '⚠ позначає розбіжність між документами одного виробника. Пояснення — в розділі 06.',
+        'Довжину, силу хвату й швидкість виробники вимірюють по-різному. Порівнювати ці числа напряму не можна — читайте умови в клітинці.',
+        'Маса залежить від зап\'ястя: та сама кисть зі швидкознімним, фрикційним чи згинальним зап\'ястям важить по-різному (див. 03).',
+      ],
+      show: 'Показати моделі:',
+      all: 'Усі',
+      field: 'Параметр',
+      ns: 'не вказано',
+      g: 'г',
+      massAxis: 'Маса кисті із зап\'ястям, г',
+      rangeNote: 'діапазон без деталізації',
+      vHead: ['Модель', 'Розмір', 'Зап\'ястя', 'Категорія', 'Маса, г', 'Джерело'],
+      csv: 'Завантажити дані (CSV)',
+      fHead: ['Поле', 'Що означає і як читати'],
+      discLead: 'Ми не виправляємо документи виробників мовчки. Нижче — розбіжності, знайдені під час збирання даних, і рішення, яке ухвалено в Компараторі.',
+      queueH: 'У черзі',
+      pass: {
+        purpose: ['Призначення', 'Порівняльний довідник заявлених технічних характеристик компонентів протезів верхньої кінцівки для фахівців. Освітній ресурс, не інструмент підтримки клінічних рішень для конкретного пацієнта.'],
+        incl: ['Критерії включення', 'Пілот: багатоартикуляційні міоелектричні кисті для дорослих, з якими працюють фахівці в Україні. Модель включаємо, якщо є публічна технічна документація. Порядок — алфавітний. Включення не є рекомендацією; відсутність моделі не є оцінкою.'],
+        rules: ['Правила даних', 'Пріоритет джерел: документ виробника (IFU, технічний посібник, специфікація) → сторінка виробника → база даних або дистриб\'ютор (позначено). Агрегатори й ШІ-енциклопедії не використовуємо. Числа не перераховуємо й не округлюємо; одиниці — як у джерелі. Дата звернення до всіх джерел — ' + fmtDay(META.accessed) + '.'],
+        status: ['Статус', 'Бета. Незалежна перевірка даних і зворотний зв\'язок від виробників ще не проводились.'],
+        reply: ['Право на відповідь', 'Виробники й дистриб\'ютори можуть надіслати виправлення з посиланням на публічний документ — через контакти на сторінці «Про Praxis». Виправлення фіксуються в журналі змін.'],
+        coi: ['Конфлікт інтересів', `Авторка працює у відділенні протезування верхніх кінцівок Superhumans War Trauma Center, де застосовують компоненти різних виробників, зокрема частину представлених тут. Авторка не має фінансових відносин із виробниками; виробники не брали участі в підготовці Компаратора.`],
+        legal: ['Назви та зображення', 'Назви продуктів — торговельні марки їхніх власників і вжиті лише для ідентифікації. Фото й логотипи виробників не використовуються; усі зображення — схеми Praxis.'],
+        lic: ['Ліцензія', 'Структура, тексти й графіка Компаратора — CC BY-NC-ND 4.0. Фактичні дані належать до документації виробників.'],
+      },
+      verH: 'Версія і журнал змін',
+      citeH: 'Як цитувати',
+      cite: `Гурак М. Компаратор: технічна мапа компонентів протезів верхньої кінцівки. Версія ${META.version} [Інтернет]. Praxis; 2026 [цитовано ${fmtDay(META.updated)}]. Доступно: ${pageUrl}`,
+      accessed: 'звернення',
+      toTop: 'До порівняння ↑',
+    }
+  : {
+      code: 'Praxis · Tool 03',
+      title: 'Comparator',
+      sub: 'A technical map of upper-limb prosthetic components',
+      lead: 'Manufacturer-declared specifications brought into one frame of reference: every value linked to its document, every discrepancy in plain view. This is neither a ranking nor a catalogue: there is no "best" here, only what the manufacturer wrote and the conditions under which it was measured.',
+      back: 'Tools',
+      spec: [['Category', 'Hands (pilot)'], ['Models · configurations', `${HANDS.length} · ${nVariants}`], ['Sources', `${SOURCES.length} documents and pages`], ['Data as of', fmtDay(META.accessed)]],
+      noteH: 'Before you use it',
+      note: 'This is a reference of declared specifications, not a clinical recommendation. It does not replace the current instructions for use (IFU). Order is alphabetical; inclusion does not imply endorsement. No claims of component compatibility are made.',
+      cats: 'Categories',
+      soon: 'in preparation',
+      secs: ['How to read', 'Comparison', 'Mass by configuration', 'Configurations', 'Field dictionary', 'Discrepancies in manufacturer documents', 'Passport and methodology', 'Sources'],
+      how: [
+        'Every cell is what the manufacturer wrote, with a source number [n]. Select the number to go to the document.',
+        '"Not stated" means the value is absent from the public documents available. We do not estimate or fill in data.',
+        '⚠ marks a discrepancy between documents from the same manufacturer. Explanations are in section 06.',
+        'Manufacturers measure length, grip force and speed differently. These figures cannot be compared directly — read the conditions in the cell.',
+        'Mass depends on the wrist: the same hand with a quick-disconnect, friction or flexion wrist weighs differently (see 03).',
+      ],
+      show: 'Show models:',
+      all: 'All',
+      field: 'Parameter',
+      ns: 'not stated',
+      g: 'g',
+      massAxis: 'Hand mass with wrist, g',
+      rangeNote: 'range, not itemised',
+      vHead: ['Model', 'Size', 'Wrist', 'Category', 'Mass, g', 'Source'],
+      csv: 'Download data (CSV)',
+      fHead: ['Field', 'Meaning and how to read it'],
+      discLead: 'We do not silently correct manufacturer documents. Below are the discrepancies found while compiling the data, and the decision taken in the Comparator.',
+      queueH: 'In the queue',
+      pass: {
+        purpose: ['Purpose', 'A comparative reference of declared technical specifications of upper-limb prosthetic components for professionals. An educational resource, not a decision-support tool for an individual patient.'],
+        incl: ['Inclusion criteria', 'Pilot: adult multi-articulating myoelectric hands used by professionals in Ukraine. A model is included if public technical documentation exists. Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'],
+        rules: ['Data rules', 'Source priority: manufacturer document (IFU, technical manual, spec sheet) → manufacturer web page → database or distributor (labelled). No aggregators or AI encyclopaedias. Figures are not recalculated or rounded; units as in the source. All sources accessed on ' + fmtDay(META.accessed) + '.'],
+        status: ['Status', 'Beta. No independent data audit or manufacturer feedback yet.'],
+        reply: ['Right of reply', 'Manufacturers and distributors can submit corrections with a link to a public document via the contacts on the About page. Corrections are recorded in the changelog.'],
+        coi: ['Conflict of interest', `The author works in the Upper Limb Prosthetics Department of the Superhumans War Trauma Center, which fits components from several manufacturers, including some listed here. The author has no financial relationships with manufacturers; manufacturers had no role in preparing the Comparator.`],
+        legal: ['Names and images', 'Product names are trademarks of their owners and are used for identification only. No manufacturer photos or logos are used; all images are Praxis schematics.'],
+        lic: ['Licence', 'The Comparator\'s structure, texts and graphics: CC BY-NC-ND 4.0. Factual data belong to the manufacturers\' documentation.'],
+      },
+      verH: 'Version and changelog',
+      citeH: 'How to cite',
+      cite: `Hurak M. Comparator: a technical map of upper-limb prosthetic components. Version ${META.version} [Internet]. Praxis; 2026 [cited ${fmtDay(META.updated)}]. Available from: ${pageUrl}`,
+      accessed: 'accessed',
+      toTop: 'Back to comparison ↑',
+    };
+
+// ---------- mass chart geometry
+const X0 = 170, X1 = 640, MIN = 380, MAX = 720, ROW = 46, TOP = 26;
+const sx = (g: number) => X0 + ((g - MIN) / (MAX - MIN)) * (X1 - X0);
+const ticks = [400, 450, 500, 550, 600, 650, 700];
+const chartH = TOP + HANDS.length * ROW + 50;
+const CAT_COLOR: Record<WristCat, string> = { qd: '#8db0ff', flex: '#c79bff', lp: '#5fd4c4' };
+
+// ---------- CSV payload
+const csvRows: string[][] = [['product', 'manufacturer', 'field', 'value', 'sources']];
+for (const p of HANDS) {
+  for (const v of p.variants) csvRows.push([p.name, p.maker, `mass_g [${v.size} / ${v.wrist}]`, String(v.mass), v.src.map((s) => `[${srcNo[s]}]`).join(' ')]);
+  if (p.massRange) csvRows.push([p.name, p.maker, 'mass_g [range]', `${p.massRange.min}–${p.massRange.max}`, p.massRange.src.map((s) => `[${srcNo[s]}]`).join(' ')]);
+  for (const f of FIELDS) {
+    const c = p.cells[f.k];
+    csvRows.push([p.name, p.maker, f.label.en, c?.t ? c.t[lang] : 'not stated', (c?.src ?? []).map((s) => `[${srcNo[s]}]`).join(' ')]);
+  }
+}
+for (const s of SOURCES) csvRows.push(['', '', `source [${srcNo[s.id]}]`, s.text, s.url]);
+const csv = csvRows.map((r) => r.map((x) => `"${x.replace(/"/g, '""')}"`).join(',')).join('\n');
+---
+
+<Base lang={lang} title={`${ui.title}: ${ui.sub}`} description={ui.lead} altLangHref={localePath(other, 'tools/component-comparator/')}>
+  <div class="cx" data-lang={lang}>
+    <!-- ============================================================ HERO -->
+    <section class="hero">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-txt">
+          <nav class="crumbs"><a href={localePath(lang, 'tools/')}>← {ui.back}</a></nav>
+          <p class="eyebrow"><span>{ui.code}</span><span class="ver-pill">v{META.version}</span><span class="st-pill">{T(META.status)}</span></p>
+          <h1 class="hero-h">{ui.title}<span class="hero-sub">{ui.sub}</span></h1>
+          <p class="hero-lead">{ui.lead}</p>
+        </div>
+        <figure class="hero-art">
+          <!-- Узагальнена схема кисті Praxis (не відтворює жоден продукт): точки вимірювання полів Компаратора -->
+          <svg viewBox="0 0 360 330" role="img" aria-label={uk ? 'Узагальнена схема протезної кисті з позначенням довжини, ширини долоні, розкриття та інтерфейсу зап\'ястя' : 'Generic prosthetic hand schematic showing length, palm width, opening and wrist interface'}>
+            <defs>
+              <linearGradient id="cxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db0ff" stop-opacity=".22" /><stop offset="1" stop-color="#2756b8" stop-opacity=".06" /></linearGradient>
+              <marker id="cxa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8db0ff" /></marker>
+            </defs>
+            <g class="grid">{[...Array(9)].map((_, i) => <line x1={40 + i * 35} y1="10" x2={40 + i * 35} y2="320" />)}{[...Array(9)].map((_, i) => <line x1="10" y1={20 + i * 35} x2="350" y2={20 + i * 35} />)}</g>
+            <g class="hand" fill="url(#cxg)" stroke="#8db0ff" stroke-width="1.6" stroke-linejoin="round">
+              <rect x="122" y="40" width="20" height="92" rx="10" />
+              <rect x="146" y="28" width="21" height="104" rx="10.5" />
+              <rect x="171" y="34" width="20" height="98" rx="10" />
+              <rect x="195" y="50" width="18" height="84" rx="9" />
+              <path d="M118 128 h98 a8 8 0 0 1 8 8 v74 a14 14 0 0 1 -14 14 h-80 a14 14 0 0 1 -14 -14 v-74 a8 8 0 0 1 8 -8z" />
+              <path d="M112 168 l-34 -44 a10 10 0 0 1 16 -12 l34 42z" />
+              <rect x="128" y="226" width="78" height="22" rx="4" />
+              <rect x="138" y="250" width="58" height="26" rx="3" />
+            </g>
+            <g class="joints" fill="#05070b" stroke="#5fd4c4" stroke-width="1.4">
+              <circle cx="132" cy="96" r="3.2" /><circle cx="156.5" cy="86" r="3.2" /><circle cx="181" cy="90" r="3.2" /><circle cx="204" cy="102" r="3.2" /><circle cx="96" cy="132" r="3.2" />
+            </g>
+            <g class="dim" stroke="#8db0ff" stroke-width="1" fill="none">
+              <line x1="256" y1="28" x2="256" y2="276" marker-start="url(#cxa)" marker-end="url(#cxa)" />
+              <line x1="222" y1="28" x2="262" y2="28" stroke-dasharray="3 3" /><line x1="200" y1="276" x2="262" y2="276" stroke-dasharray="3 3" />
+              <line x1="110" y1="300" x2="224" y2="300" marker-start="url(#cxa)" marker-end="url(#cxa)" />
+              <line x1="110" y1="232" x2="110" y2="306" stroke-dasharray="3 3" /><line x1="224" y1="232" x2="224" y2="306" stroke-dasharray="3 3" />
+              <path d="M84 114 Q100 70 132 44" stroke="#c79bff" marker-start="url(#cxa)" marker-end="url(#cxa)" />
+            </g>
+            <g class="lbl">
+              <text x="264" y="150">L</text><text x="264" y="166" class="s">{uk ? 'довжина' : 'length'}</text>
+              <text x="160" y="318" text-anchor="middle">W</text>
+              <text x="56" y="58" class="v">O</text><text x="22" y="76" class="s">{uk ? 'розкриття' : 'opening'}</text>
+              <line x1="128" y1="262" x2="96" y2="262" stroke="#8db0ff" stroke-width="1" stroke-dasharray="2 3" />
+              <text x="18" y="252" class="t">{uk ? 'інтерфейс' : 'interface'}</text><text x="18" y="266" class="s">QDW · LP</text><text x="18" y="280" class="s">Flex</text>
+            </g>
+          </svg>
+          <figcaption>{uk ? 'Схема Praxis: що саме вимірюють поля Компаратора. Узагальнена кисть, не конкретний продукт.' : 'Praxis schematic: what the Comparator fields measure. A generic hand, not a specific product.'}</figcaption>
+        </figure>
+        <dl class="spec">{ui.spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <div class="note"><p class="note-h">{ui.noteH}</p><p>{ui.note}</p></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CATEGORIES + NAV -->
+    <div class="container">
+      <nav class="cats" aria-label={ui.cats}>
+        {CATEGORIES.map((c) => (c.ready ? <span class="cat is-on" aria-current="page">{T(c.label)}</span> : <span class="cat is-off">{T(c.label)}<small>{ui.soon}</small></span>))}
+      </nav>
+      <nav class="toc" aria-label="TOC">{ui.secs.map((s, i) => <a href={`#s${i + 1}`}><b>{String(i + 1).padStart(2, '0')}</b>{s}</a>)}</nav>
+    </div>
+
+    <!-- ============================================================ 01 HOW -->
+    <section id="s1" class="sec container">
+      <h2 class="hh">01 <span>{ui.secs[0]}</span></h2>
+      <ol class="how">{ui.how.map((h) => <li>{h}</li>)}</ol>
+    </section>
+
+    <!-- ============================================================ 02 COMPARE -->
+    <section id="s2" class="sec container">
+      <h2 class="hh">02 <span>{ui.secs[1]}</span></h2>
+      <div class="chips-bar" role="group" aria-label={ui.show}>
+        <span class="cb-l">{ui.show}</span>
+        <button type="button" class="chip chip-all" data-all aria-pressed="true">{ui.all}</button>
+        {HANDS.map((p) => <button type="button" class="chip" data-toggle={p.id} aria-pressed="true">{p.name}</button>)}
+      </div>
+      <div class="tbl-wrap card">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col" class="fcol">{ui.field}</th>
+              {HANDS.map((p) => <th scope="col" data-p={p.id}><span class="pn">{p.name}</span><span class="pm">{p.maker}</span></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {FIELDS.map((f) => (
+              <tr>
+                <th scope="row" class="fcol"><span class="fl">{T(f.label)}</span><span class="fh">{T(f.hint)}</span></th>
+                {HANDS.map((p) => {
+                  const c = p.cells[f.k];
+                  const ms = p.variants.map((v) => v.mass);
+                  const range = f.k === 'mass' && ms.length ? `${Math.min(...ms)}–${Math.max(...ms)} ${ui.g}` : '';
+                  return (
+                    <td data-p={p.id} class={c?.t ? '' : 'is-ns'}>
+                      {range && <strong class="mrange">{range}</strong>}
+                      {c?.t ? <span>{T(c.t)}</span> : <span class="ns">{ui.ns}</span>}
+                      {c?.src && c.src.length > 0 && <sup class="refs">{c.src.map((s) => <a href={`#src-${srcNo[s]}`}>[{srcNo[s]}]</a>)}</sup>}
+                      {c?.flag && <span class="flag">⚠ {T(c.flag)}</span>}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+            <tr class="notes-row">
+              <th scope="row" class="fcol"><span class="fl">{uk ? 'Примітка' : 'Note'}</span></th>
+              {HANDS.map((p) => <td data-p={p.id}>{p.note ? <span class="pnote">{T(p.note)}</span> : <span class="ns">—</span>}</td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ 03 MASS CHART -->
+    <section id="s3" class="sec container">
+      <h2 class="hh">03 <span>{ui.secs[2]}</span></h2>
+      <figure class="card chart">
+        <div class="cwrap"><svg viewBox={`0 0 760 ${chartH}`} role="img" aria-label={ui.massAxis}>
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8db0ff" stroke-opacity=".45" stroke-width="2" /></pattern>
+          </defs>
+          {ticks.map((t) => (
+            <g class="tick"><line x1={sx(t)} y1={TOP - 8} x2={sx(t)} y2={TOP + HANDS.length * ROW} /><text x={sx(t)} y={TOP + HANDS.length * ROW + 18} text-anchor="middle">{t}</text></g>
+          ))}
+          {HANDS.map((p, i) => {
+            const y = TOP + i * ROW + ROW / 2;
+            const ms = p.variants.map((v) => v.mass);
+            return (
+              <g class="crow" data-p={p.id}>
+                <text class="cl" x={X0 - 14} y={y + 4} text-anchor="end">{p.name}</text>
+                {p.massRange ? (
+                  <g>
+                    <rect x={sx(p.massRange.min)} y={y - 7} width={sx(p.massRange.max) - sx(p.massRange.min)} height="14" rx="7" fill="url(#hatch)" stroke="#8db0ff" stroke-opacity=".6" />
+                    <text class="cn" x={sx(p.massRange.max) + 8} y={y + 4}>{p.massRange.min}–{p.massRange.max} · {ui.rangeNote}</text>
+                  </g>
+                ) : (
+                  <g>
+                    <line class="rng" x1={sx(Math.min(...ms))} y1={y} x2={sx(Math.max(...ms))} y2={y} />
+                    {p.variants.map((v) => (
+                      <circle cx={sx(v.mass)} cy={y} r="6" fill={CAT_COLOR[v.cat]} fill-opacity=".9" stroke="#05070b" stroke-width="1.5"><title>{`${p.name} · ${v.size} · ${v.wrist}: ${v.mass} ${ui.g}`}</title></circle>
+                    ))}
+                    <text class="cn" x={sx(Math.max(...ms)) + 10} y={y + 4}>{Math.min(...ms)}–{Math.max(...ms)}</text>
+                  </g>
+                )}
+              </g>
+            );
+          })}
+          <text class="ax" x={(X0 + X1) / 2} y={chartH - 4} text-anchor="middle">{ui.massAxis}</text>
+        </svg></div>
+        <figcaption class="legend">
+          {(Object.keys(WRIST_CAT) as WristCat[]).map((k) => <span><i style={`background:${CAT_COLOR[k]}`}></i>{T(WRIST_CAT[k])}</span>)}
+          <span><i class="hatch"></i>{uk ? 'лише діапазон (без варіантів)' : 'range only (no configurations)'}</span>
+        </figcaption>
+        <p class="chart-note">{uk ? 'Наведіть на точку, щоб побачити розмір і зап\'ястя. Маса — як заявлено виробником; TASKA CX має вбудоване згинання в усіх варіантах. Довжину на графіку не показано: виробники визначають її по-різному.' : 'Hover a point to see size and wrist. Mass as declared by the manufacturer; TASKA CX has built-in flexion in every variant. Length is not plotted: manufacturers define it differently.'}</p>
+      </figure>
+    </section>
+
+    <!-- ============================================================ 04 VARIANTS -->
+    <section id="s4" class="sec container">
+      <h2 class="hh">04 <span>{ui.secs[3]}</span></h2>
+      <div class="tbl-wrap card">
+        <table class="vt">
+          <thead><tr>{ui.vHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>
+            {HANDS.flatMap((p) =>
+              p.variants.length
+                ? p.variants.map((v) => (
+                    <tr data-p={p.id}>
+                      <td>{p.name}</td><td>{v.size}</td><td>{v.wrist}</td>
+                      <td><i class="dot" style={`background:${CAT_COLOR[v.cat]}`}></i>{T(WRIST_CAT[v.cat]).split(' (')[0]}</td>
+                      <td class="num">{v.mass}</td>
+                      <td>{v.src.map((s) => <a href={`#src-${srcNo[s]}`}>[{srcNo[s]}]</a>)}</td>
+                    </tr>
+                  ))
+                : [
+                    <tr data-p={p.id}>
+                      <td>{p.name}</td><td>—</td><td>—</td><td>—</td>
+                      <td class="num">{p.massRange?.min}–{p.massRange?.max}</td>
+                      <td>{p.massRange?.src.map((s) => <a href={`#src-${srcNo[s]}`}>[{srcNo[s]}]</a>)}</td>
+                    </tr>,
+                  ],
+            )}
+          </tbody>
+        </table>
+      </div>
+      <p class="actions"><button type="button" class="lb" data-csv>{ui.csv}</button></p>
+      <script type="application/json" id="cx-csv" set:html={JSON.stringify(csv)} />
+    </section>
+
+    <!-- ============================================================ 05 FIELDS -->
+    <section id="s5" class="sec container">
+      <h2 class="hh">05 <span>{ui.secs[4]}</span></h2>
+      <dl class="dict">{FIELDS.map((f) => <div><dt>{T(f.label)}</dt><dd>{T(f.hint)}</dd></div>)}</dl>
+    </section>
+
+    <!-- ============================================================ 06 DISCREPANCIES -->
+    <section id="s6" class="sec container">
+      <h2 class="hh">06 <span>{ui.secs[5]}</span></h2>
+      <p class="lead2">{ui.discLead}</p>
+      <ul class="disc">
+        {DISCREPANCIES.map((d) => (
+          <li class="card"><b>{d.product}</b><p>{T(d.text)} <sup class="refs">{d.src.map((s) => <a href={`#src-${srcNo[s]}`}>[{srcNo[s]}]</a>)}</sup></p></li>
+        ))}
+      </ul>
+      <h3 class="h3">{ui.queueH}</h3>
+      <ul class="queue">{QUEUE.map((q) => <li><b>{q.name}</b> — {T(q.text)}</li>)}</ul>
+    </section>
+
+    <!-- ============================================================ 07 PASSPORT -->
+    <section id="s7" class="sec container">
+      <h2 class="hh">07 <span>{ui.secs[6]}</span></h2>
+      <dl class="pass card">
+        <div><dt>{uk ? 'Назва' : 'Title'}</dt><dd>{ui.title}: {ui.sub}</dd></div>
+        <div><dt>{uk ? 'Версія' : 'Version'}</dt><dd>{META.version} · {T(META.status)} · {uk ? 'оновлено' : 'updated'} {fmtDay(META.updated)}</dd></div>
+        <div><dt>{uk ? 'Авторка' : 'Author'}</dt><dd>{author.name} · <a href={SITE.orcidUrl}>ORCID {SITE.orcid}</a></dd></div>
+        {Object.values(ui.pass).map(([k, v]) => <div><dt>{k}</dt><dd>{k === ui.pass.reply[0] ? <>{v} <a href={`${localePath(lang, 'about/')}#contact`}>{uk ? 'Контакти →' : 'Contacts →'}</a></> : v}</dd></div>)}
+      </dl>
+      <h3 class="h3">{ui.verH}</h3>
+      <ul class="log">{CHANGELOG.map((c) => <li><span class="mono">v{c.v} · {fmtDay(c.date)}</span> — {T(c.text)}</li>)}</ul>
+      <h3 class="h3">{ui.citeH}</h3>
+      <p class="cite mono">{ui.cite}</p>
+    </section>
+
+    <!-- ============================================================ 08 SOURCES -->
+    <section id="s8" class="sec container">
+      <h2 class="hh">08 <span>{ui.secs[7]}</span></h2>
+      <ol class="srcs">
+        {SOURCES.map((s, i) => (
+          <li id={`src-${i + 1}`}>
+            <span class="kind">{T(SRC_KIND[s.kind])}</span> {s.text} <a href={s.url} rel="noopener">{s.url.replace(/^https?:\/\//, '').slice(0, 64)}{s.url.length > 72 ? '…' : ''}</a> <span class="acc">({ui.accessed} {fmtDay(META.accessed)})</span>
+          </li>
+        ))}
+      </ol>
+      <p><a class="lb top" href="#s2">{ui.toTop}</a></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  function initComparator() {
+    const root = document.querySelector<HTMLElement>('.cx');
+    if (!root) return;
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-toggle]'));
+    const allBtn = root.querySelector<HTMLButtonElement>('[data-all]');
+    const apply = () => {
+      const off = new Set(chips.filter((c) => c.getAttribute('aria-pressed') === 'false').map((c) => c.dataset.toggle));
+      root.querySelectorAll<HTMLElement>('[data-p]').forEach((el) => {
+        el.hidden = off.has(el.dataset.p);
+      });
+      allBtn?.setAttribute('aria-pressed', String(off.size === 0));
+    };
+    chips.forEach((c) =>
+      c.addEventListener('click', () => {
+        const on = c.getAttribute('aria-pressed') === 'true';
+        const active = chips.filter((x) => x.getAttribute('aria-pressed') === 'true').length;
+        if (on && active === 1) return; // хоча б одна модель лишається видимою
+        c.setAttribute('aria-pressed', String(!on));
+        apply();
+      }),
+    );
+    allBtn?.addEventListener('click', () => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', 'true'));
+      apply();
+    });
+    root.querySelector('[data-csv]')?.addEventListener('click', () => {
+      const raw = root.querySelector('#cx-csv')?.textContent;
+      if (!raw) return;
+      const blob = new Blob(['﻿' + JSON.parse(raw)], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `praxis-comparator-hands-${root.dataset.lang}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+  initComparator();
+</script>
+
+<style>
+  .cx {
+    --ink: #05070b; --ln: rgba(141, 176, 255, 0.13); --ln2: rgba(141, 176, 255, 0.26);
+    --blue: #2756b8; --azure: #5b8cff; --sky: #8db0ff; --ice: #dfe7ff; --teal: #5fd4c4; --violet: #c79bff;
+    --tx: #e6eaf0; --tx2: #aeb8ca; --mu: #7a869c; --warn: #e0b25a;
+    background: var(--ink); color: var(--tx); padding-bottom: 48px;
+  }
+  .cx a { color: var(--sky); }
+  .cx a:hover { color: #fff; }
+  .mono { font-family: var(--font-mono); }
+  .card { position: relative; border: 1px solid var(--ln); border-radius: 16px; background: linear-gradient(180deg, rgba(20, 30, 52, 0.55), rgba(10, 15, 27, 0.75)); box-shadow: inset 0 1px 0 rgba(223, 231, 255, 0.04); }
+  .hh { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 500 11px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sky); }
+  .hh span { color: var(--mu); letter-spacing: 0.06em; }
+  .hh::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--ln2), transparent); }
+  .h3 { margin: 26px 0 10px; font: 500 11px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mu); }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; background: radial-gradient(800px 480px at 78% 10%, rgba(39, 86, 184, 0.32), transparent 62%), radial-gradient(600px 400px at 0% 100%, rgba(95, 212, 196, 0.08), transparent 70%), var(--ink); border-bottom: 1px solid var(--ln); }
+  .dots { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(141, 176, 255, 0.16) 1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 20%, transparent 80%); mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 20%, transparent 80%); }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 8px 40px; padding-block: 18px 36px; align-items: center; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .hero-art { max-width: 420px; } }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; color: var(--tx2); }
+  .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 8px 0 0; font: 500 12px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sky); }
+  .ver-pill, .st-pill { display: inline-block; padding: 2px 10px; border: 1px solid var(--ln2); border-radius: 999px; font: 500 12px var(--font-mono); letter-spacing: 0.02em; text-transform: none; color: var(--ice); background: rgba(39, 86, 184, 0.25); }
+  .st-pill { color: #f1dfb6; border-color: rgba(224, 178, 90, 0.4); background: rgba(224, 178, 90, 0.08); }
+  .hero-h { margin: 16px 0 0; font-family: var(--font-serif); font-weight: 500; font-size: clamp(40px, 5.4vw, 68px); line-height: 1; letter-spacing: -0.02em; color: #fff; }
+  .hero-sub { display: block; margin-top: 12px; font-size: clamp(19px, 2.1vw, 26px); line-height: 1.2; letter-spacing: -0.01em; color: var(--ice); }
+  .hero-lead { margin: 18px 0 0; max-width: 680px; font-size: 17px; line-height: 1.65; color: var(--tx2); }
+  .hero-art { margin: 0; }
+  .hero-art svg { width: 100%; height: auto; display: block; }
+  .hero-art figcaption { margin-top: 6px; font: 400 12px/1.5 var(--font-sans); color: var(--mu); }
+  .grid line { stroke: rgba(141, 176, 255, 0.07); }
+  .lbl text { font: italic 600 16px var(--font-serif); fill: var(--ice); }
+  .lbl .v { fill: #e2cfff; }
+  .lbl .s, .lbl .t { font: 500 10.5px var(--font-mono); font-style: normal; fill: var(--mu); }
+  .lbl .t { fill: var(--sky); }
+  .spec { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 18px 0 0; border-top: 1px solid var(--ln); }
+  @media (max-width: 760px) { .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .spec > div { padding: 14px 16px 0 0; }
+  .spec dt { font: 500 10.5px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mu); }
+  .spec dd { margin: 6px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--tx); }
+  .note { grid-column: 1 / -1; margin-top: 22px; padding: 14px 18px; border: 1px solid rgba(224, 178, 90, 0.28); border-radius: 14px; background: rgba(224, 178, 90, 0.05); }
+  .note-h { margin: 0 0 4px; font: 500 11px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--warn); }
+  .note p:last-child { margin: 0; font-size: 14.5px; line-height: 1.6; color: #e7dcc4; }
+
+  /* categories + toc */
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 12px; }
+  .cat { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid var(--ln2); border-radius: 999px; font: 600 14px var(--font-sans); }
+  .cat.is-on { background: linear-gradient(180deg, #3a6be0, #2756b8); border-color: transparent; color: #fff; box-shadow: 0 6px 18px rgba(39, 86, 184, 0.35); }
+  .cat.is-off { color: var(--mu); border-style: dashed; }
+  .cat small { font: 400 10.5px var(--font-mono); color: var(--mu); }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--ln); }
+  .toc a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 999px; font: 500 12.5px var(--font-sans); color: var(--tx2); text-decoration: none; }
+  .toc a b { font: 500 10.5px var(--font-mono); color: var(--sky); }
+  .toc a:hover { border-color: var(--sky); color: #fff; }
+
+  .sec { padding-top: 34px; }
+  .how { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 880px; font-size: 15px; line-height: 1.6; color: var(--tx2); }
+  .lead2 { max-width: 880px; font-size: 15px; line-height: 1.6; color: var(--tx2); }
+
+  /* chips */
+  .chips-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
+  .cb-l { margin-right: 4px; font: 500 12px var(--font-mono); color: var(--mu); }
+  .chip { min-height: 36px; padding: 0 13px; border: 1px solid var(--ln2); border-radius: 999px; background: rgba(10, 16, 32, 0.8); color: var(--mu); font: 500 13px var(--font-sans); cursor: pointer; }
+  .chip[aria-pressed='true'] { border-color: var(--sky); color: var(--ice); background: rgba(39, 86, 184, 0.3); }
+  .chip:hover { color: #fff; }
+
+  /* tables */
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; line-height: 1.5; }
+  .cmp { min-width: 1120px; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid var(--ln); text-align: left; vertical-align: top; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  thead th { position: sticky; top: 0; background: #0b1120; z-index: 1; }
+  .pn { display: block; font: 600 14px var(--font-sans); color: #fff; }
+  .pm { display: block; font: 400 11.5px var(--font-mono); color: var(--mu); }
+  .fcol { position: sticky; left: 0; z-index: 2; width: 190px; min-width: 170px; background: #0a0f1c; border-right: 1px solid var(--ln); }
+  thead .fcol { z-index: 3; font: 500 11px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--mu); }
+  .fl { display: block; font: 600 13.5px var(--font-sans); color: var(--ice); }
+  .fh { display: block; margin-top: 3px; font: 400 11.5px/1.4 var(--font-sans); color: var(--mu); }
+  td { color: var(--tx); min-width: 150px; }
+  .ns { font: 400 12px var(--font-mono); color: #566179; }
+  .refs { margin-left: 3px; font: 500 10.5px var(--font-mono); white-space: nowrap; }
+  .refs a { margin-left: 2px; text-decoration: none; }
+  .flag { display: block; margin-top: 6px; padding: 6px 8px; border-left: 2px solid var(--warn); border-radius: 0 8px 8px 0; background: rgba(224, 178, 90, 0.07); font-size: 12px; line-height: 1.45; color: #e7dcc4; }
+  .pnote { font-size: 12.5px; color: var(--tx2); }
+  .mrange { display: block; font: 600 14px var(--font-mono); color: var(--ice); }
+  [hidden] { display: none !important; }
+  .vt td, .vt th { white-space: nowrap; }
+  .vt thead th { font: 500 10.5px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--mu); }
+  .vt .num { font-family: var(--font-mono); color: var(--ice); text-align: right; }
+  .dot { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; vertical-align: 0; }
+  .actions { margin: 12px 0 0; }
+  .lb { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--ln2); border-radius: 999px; background: rgba(10, 16, 32, 0.8); color: var(--tx2); font: 500 13px var(--font-sans); cursor: pointer; text-decoration: none; }
+  .lb:hover { border-color: var(--sky); color: #fff; }
+
+  /* chart */
+  .chart { margin: 0; padding: 14px 16px 12px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .tick line { stroke: rgba(141, 176, 255, 0.1); }
+  .tick text, .ax { font: 500 11px var(--font-mono); fill: var(--mu); }
+  .cl { font: 600 13px var(--font-sans); fill: var(--tx); }
+  .cn { font: 500 11px var(--font-mono); fill: var(--mu); }
+  .rng { stroke: rgba(141, 176, 255, 0.45); stroke-width: 2; stroke-linecap: round; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 6px; font: 400 12px var(--font-sans); color: var(--tx2); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
+  .legend i.hatch { width: 22px; height: 10px; border-radius: 5px; border: 1px solid rgba(141, 176, 255, 0.6); background: repeating-linear-gradient(45deg, rgba(141, 176, 255, 0.45) 0 2px, transparent 2px 5px); }
+  .chart-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--mu); }
+  .cwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  @media (max-width: 700px) { .chart svg { min-width: 660px; } }
+
+  /* dictionary, discrepancies, passport */
+  .dict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; }
+  @media (max-width: 760px) { .dict { grid-template-columns: minmax(0, 1fr); } }
+  .dict > div { padding: 10px 0; border-bottom: 1px solid var(--ln); }
+  .dict dt { font: 600 14px var(--font-sans); color: var(--ice); }
+  .dict dd { margin: 3px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--tx2); }
+  .disc { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .disc li { padding: 14px 16px; border-left: 3px solid var(--warn); }
+  .disc b { font: 600 14px var(--font-sans); color: #fff; }
+  .disc p { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--tx2); }
+  .queue { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: var(--tx2); }
+  .pass { margin: 0; padding: 6px 18px; }
+  .pass > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--ln); }
+  .pass > div:last-child { border-bottom: 0; }
+  @media (max-width: 640px) { .pass > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  .pass dt { font: 500 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mu); padding-top: 2px; }
+  .pass dd { margin: 0; font-size: 14px; line-height: 1.6; color: var(--tx); }
+  .log { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--tx2); }
+  .log .mono { color: var(--sky); font-size: 12.5px; }
+  .cite { padding: 12px 14px; border: 1px solid var(--ln); border-radius: 12px; font-size: 12.5px; line-height: 1.6; color: var(--ice); overflow-wrap: anywhere; }
+  .srcs { margin: 0; padding-left: 26px; display: grid; gap: 8px; font-size: 13.5px; line-height: 1.55; color: var(--tx2); }
+  .srcs li:target { color: #fff; }
+  .srcs a { overflow-wrap: anywhere; }
+  .kind { display: inline-block; padding: 1px 8px; border: 1px solid var(--ln2); border-radius: 999px; font: 500 10.5px var(--font-mono); color: var(--sky); }
+  .acc { color: var(--mu); font-size: 12px; }
+  .top { margin-top: 18px; }
+</style>
