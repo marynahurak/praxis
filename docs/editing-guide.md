@@ -106,9 +106,11 @@
 
 ## Інструмент 03 — «Компаратор» (технічна мапа компонентів)
 
-- Сторінка: `/tools/component-comparator/` (`src/views/Comparator.astro`), дані — `src/lib/comparator/data.ts`.
+- Сторінки: кисті — `/tools/component-comparator/`, керування та електроди — `/tools/component-comparator/control/`. Один компонент `src/views/Comparator.astro` з пропом `cat` (`hands` | `control`).
+- Дані: кисті — `src/lib/comparator/data.ts` (там же `META`, `CHANGELOG`, `CATEGORIES`); керування та електроди — `src/lib/comparator/control.ts` (`CONTROL_SOURCES`, `SYSTEMS`/`SYS_FIELDS`, `ELECTRODES`/`EL_FIELDS`, `CONTROL_DISCREPANCIES`, `CONTROL_QUEUE`). Нумерація джерел [n] — окрема для кожної категорії.
+- **Сумісність** (керування, електроди) — лише як заявлено виробником, з джерелом; Praxis її не перевіряє. Копії документів на сторонніх платформах (scribd, manualslib тощо) не використовуємо; регуляторні записи FDA 510(k) / GUDID — дозволені, `kind: 'database'`.
 - **Правила даних:** кожне значення має `src` (ідентифікатор із `SOURCES`); якщо в публічній документації значення немає — `t: null` («не вказано»), нічого не оцінюємо; умови вимірювання (розмір, зап'ястя, хват) пишемо в тексті клітинки; розбіжності в документах виробника — у `flag` клітинки та в `DISCREPANCIES`.
 - Пріоритет джерел: документ виробника → сторінка виробника → база даних / дистриб'ютор (позначається `kind`). Агрегатори й ШІ-енциклопедії не використовуємо.
 - Жодних фото, логотипів, цін і рейтингів; моделі — в алфавітному порядку.
-- Нова категорія (лікті, плечові шарніри, ротатори, системи керування): додати масив даних, увімкнути `ready: true` у `CATEGORIES`, оновити `META` і `CHANGELOG`.
+- Нова категорія (лікті, плечові шарніри, ротатори зап'ястя): окремий файл даних за зразком `control.ts`, гілка в `Comparator.astro` (`TABLES`, `SEC_KEYS`, тексти `ui`), сторінки `src/pages/tools/component-comparator/<key>/index.astro` і `src/pages/en/...`, у `CATEGORIES` — `ready: true` і `path`; оновити `META` і `CHANGELOG`.
 - Версії: MAJOR.MINOR.PATCH, як в атласі (PATCH — виправлення даних, MINOR — нові моделі/категорії, MAJOR — зміна правил або полів).

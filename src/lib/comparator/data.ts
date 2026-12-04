@@ -13,13 +13,21 @@ export type L = { uk: string; en: string };
 const b = (uk: string, en: string): L => ({ uk, en });
 
 export const META = {
-  version: '1.1.0',
+  version: '1.2.0',
   updated: '2026-12-04',
   accessed: '2026-12-04',
-  status: b('бета · пілотна категорія: кисті', 'beta · pilot category: hands'),
+  status: b('бета', 'beta'),
 };
 
 export const CHANGELOG: { v: string; date: string; text: L }[] = [
+  {
+    v: '1.2.0',
+    date: '2026-12-04',
+    text: b(
+      'Нова категорія «Керування та електроди»: 5 систем керування (Coapt, Fillauer, Ottobock) і 6 електродів / електродних систем. Сумісність показано лише як заявлено виробником. Steeper — у черзі (немає документа на сайті виробника).',
+      'New category "Control & electrodes": 5 control systems (Coapt, Fillauer, Ottobock) and 6 electrodes / electrode systems. Compatibility shown only as declared by the manufacturer. Steeper queued (no document on the manufacturer\'s site).',
+    ),
+  },
   {
     v: '1.1.0',
     date: '2026-12-04',
@@ -560,12 +568,14 @@ export const QUEUE: { name: string; text: L }[] = [
   { name: 'Ottobock SensorHand Speed, VariPlus Speed', text: b('Однохватові (не багатоартикуляційні) кисті — інший клас пристроїв. Можемо додати окремою підкатегорією.', 'Single-grip (non-multi-articulating) hands — a different device class. Can be added as a separate subcategory.') },
 ];
 
-export const CATEGORIES: { k: string; label: L; ready: boolean }[] = [
-  { k: 'hands', label: b('Кисті', 'Hands'), ready: true },
-  { k: 'elbows', label: b('Ліктьові шарніри', 'Elbows'), ready: false },
-  { k: 'shoulders', label: b('Плечові шарніри', 'Shoulder joints'), ready: false },
-  { k: 'rotators', label: b('Ротатори', 'Rotators'), ready: false },
-  { k: 'control', label: b('Системи керування', 'Control systems'), ready: false },
+export type CatKey = 'hands' | 'control' | 'elbows' | 'shoulders' | 'rotators';
+// path — відносно кореня мови (localePath); ready: false → пігулка «у підготовці».
+export const CATEGORIES: { k: CatKey; label: L; ready: boolean; path: string }[] = [
+  { k: 'hands', label: b('Кисті', 'Hands'), ready: true, path: 'tools/component-comparator/' },
+  { k: 'control', label: b('Керування та електроди', 'Control & electrodes'), ready: true, path: 'tools/component-comparator/control/' },
+  { k: 'elbows', label: b('Ліктьові шарніри', 'Elbows'), ready: false, path: '' },
+  { k: 'shoulders', label: b('Плечові шарніри', 'Shoulder joints'), ready: false, path: '' },
+  { k: 'rotators', label: b('Ротатори зап\'ястя', 'Wrist rotators'), ready: false, path: '' },
 ];
 
 export const WRIST_CAT: Record<WristCat, L> = {
