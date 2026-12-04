@@ -13,13 +13,21 @@ export type L = { uk: string; en: string };
 const b = (uk: string, en: string): L => ({ uk, en });
 
 export const META = {
-  version: '1.3.0',
+  version: '1.4.0',
   updated: '2026-12-04',
   accessed: '2026-12-04',
   status: b('бета', 'beta'),
 };
 
 export const CHANGELOG: { v: string; date: string; text: L }[] = [
+  {
+    v: '1.4.0',
+    date: '2026-12-04',
+    text: b(
+      'Нова категорія «Ліктьові шарніри»: 9 ліктів із механічним згинанням (Ottobock ErgoArm 12K42 / 12K44 / 12K50; Fillauer Hosmer E-50, E-200, серія E-400, Motion Arm Hybrid; Steeper Espire Classic / Classic Plus, Hybrid) і 5 з електроприводом (Ottobock DynamicArm, DynamicArm Plus; Steeper Espire Pro; Fillauer Motion E2, Utah Arm U3 / U3+). 5 розбіжностей у документах виробників.',
+      'New category "Elbows": 9 elbows with mechanical flexion (Ottobock ErgoArm 12K42 / 12K44 / 12K50; Fillauer Hosmer E-50, E-200, E-400 series, Motion Arm Hybrid; Steeper Espire Classic / Classic Plus, Hybrid) and 5 powered (Ottobock DynamicArm, DynamicArm Plus; Steeper Espire Pro; Fillauer Motion E2, Utah Arm U3 / U3+). 5 discrepancies in manufacturer documents.',
+    ),
+  },
   {
     v: '1.3.0',
     date: '2026-12-04',
@@ -582,7 +590,7 @@ export const CATEGORIES: { k: CatKey; label: L; ready: boolean; path: string }[]
   { k: 'hands', label: b('Кисті', 'Hands'), ready: true, path: 'tools/component-comparator/' },
   { k: 'control', label: b('Керування та електроди', 'Control & electrodes'), ready: true, path: 'tools/component-comparator/control/' },
   { k: 'rotators', label: b('Ротатори зап\'ястя', 'Wrist rotators'), ready: true, path: 'tools/component-comparator/rotators/' },
-  { k: 'elbows', label: b('Ліктьові шарніри', 'Elbows'), ready: false, path: '' },
+  { k: 'elbows', label: b('Ліктьові шарніри', 'Elbows'), ready: true, path: 'tools/component-comparator/elbows/' },
   { k: 'shoulders', label: b('Плечові шарніри', 'Shoulder joints'), ready: false, path: '' },
 ];
 
