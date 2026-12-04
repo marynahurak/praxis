@@ -106,8 +106,8 @@
 
 ## Інструмент 03 — «Компаратор» (технічна мапа компонентів)
 
-- Сторінки: кисті — `/tools/component-comparator/`, керування та електроди — `/tools/component-comparator/control/`. Один компонент `src/views/Comparator.astro` з пропом `cat` (`hands` | `control`).
-- Дані: кисті — `src/lib/comparator/data.ts` (там же `META`, `CHANGELOG`, `CATEGORIES`); керування та електроди — `src/lib/comparator/control.ts` (`CONTROL_SOURCES`, `SYSTEMS`/`SYS_FIELDS`, `ELECTRODES`/`EL_FIELDS`, `CONTROL_DISCREPANCIES`, `CONTROL_QUEUE`). Нумерація джерел [n] — окрема для кожної категорії.
+- Сторінки: кисті — `/tools/component-comparator/`, керування та електроди — `/tools/component-comparator/control/`, ротатори зап'ястя — `/tools/component-comparator/rotators/`. Один компонент `src/views/Comparator.astro` з пропом `cat` (`hands` | `control` | `rotators`); вибір даних за категорією — функція `pick(hands, control, rotators)`.
+- Дані: кисті — `src/lib/comparator/data.ts` (там же `META`, `CHANGELOG`, `CATEGORIES`); керування та електроди — `src/lib/comparator/control.ts` (`CONTROL_SOURCES`, `SYSTEMS`/`SYS_FIELDS`, `ELECTRODES`/`EL_FIELDS`, `CONTROL_DISCREPANCIES`, `CONTROL_QUEUE`). Ротатори — `src/lib/comparator/rotators.ts` (`ROT_SOURCES`, `ROTATORS`, `ROT_FIELDS`, `ROT_DISCREPANCIES`, `ROT_QUEUE`). Нумерація джерел [n] — окрема для кожної категорії.
 - **Сумісність** (керування, електроди) — лише як заявлено виробником, з джерелом; Praxis її не перевіряє. Копії документів на сторонніх платформах (scribd, manualslib тощо) не використовуємо; регуляторні записи FDA 510(k) / GUDID — дозволені, `kind: 'database'`.
 - **Правила даних:** кожне значення має `src` (ідентифікатор із `SOURCES`); якщо в публічній документації значення немає — `t: null` («не вказано»), нічого не оцінюємо; умови вимірювання (розмір, зап'ястя, хват) пишемо в тексті клітинки; розбіжності в документах виробника — у `flag` клітинки та в `DISCREPANCIES`.
 - Пріоритет джерел: документ виробника → сторінка виробника → база даних / дистриб'ютор (позначається `kind`). Агрегатори й ШІ-енциклопедії не використовуємо.

@@ -13,13 +13,21 @@ export type L = { uk: string; en: string };
 const b = (uk: string, en: string): L => ({ uk, en });
 
 export const META = {
-  version: '1.2.0',
+  version: '1.3.0',
   updated: '2026-12-04',
   accessed: '2026-12-04',
   status: b('бета', 'beta'),
 };
 
 export const CHANGELOG: { v: string; date: string; text: L }[] = [
+  {
+    v: '1.3.0',
+    date: '2026-12-04',
+    text: b(
+      'Нова категорія «Ротатори зап\'ястя» (пілот — електричні): Ottobock AxonRotation 9S503 і 10S17, Össur i-Limb Wrist, Fillauer MC ProWrist і MC Standard (Motor Direct). Поле «Будівельна довжина» з умовами вимірювання; 4 розбіжності в документах виробників.',
+      'New category "Wrist rotators" (pilot: electric): Ottobock AxonRotation 9S503 and 10S17, Össur i-Limb Wrist, Fillauer MC ProWrist and MC Standard (Motor Direct). "Build length" field with what was measured; 4 discrepancies in manufacturer documents.',
+    ),
+  },
   {
     v: '1.2.0',
     date: '2026-12-04',
@@ -573,9 +581,9 @@ export type CatKey = 'hands' | 'control' | 'elbows' | 'shoulders' | 'rotators';
 export const CATEGORIES: { k: CatKey; label: L; ready: boolean; path: string }[] = [
   { k: 'hands', label: b('Кисті', 'Hands'), ready: true, path: 'tools/component-comparator/' },
   { k: 'control', label: b('Керування та електроди', 'Control & electrodes'), ready: true, path: 'tools/component-comparator/control/' },
+  { k: 'rotators', label: b('Ротатори зап\'ястя', 'Wrist rotators'), ready: true, path: 'tools/component-comparator/rotators/' },
   { k: 'elbows', label: b('Ліктьові шарніри', 'Elbows'), ready: false, path: '' },
   { k: 'shoulders', label: b('Плечові шарніри', 'Shoulder joints'), ready: false, path: '' },
-  { k: 'rotators', label: b('Ротатори зап\'ястя', 'Wrist rotators'), ready: false, path: '' },
 ];
 
 export const WRIST_CAT: Record<WristCat, L> = {
