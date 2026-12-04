@@ -54,8 +54,8 @@ const ui = uk
       queueH: 'У черзі',
       pass: {
         purpose: ['Призначення', 'Порівняльний довідник заявлених технічних характеристик компонентів протезів верхньої кінцівки для фахівців. Освітній ресурс, не інструмент підтримки клінічних рішень для конкретного пацієнта.'],
-        incl: ['Критерії включення', 'Пілот: багатоартикуляційні міоелектричні кисті для дорослих, з якими працюють фахівці в Україні. Модель включаємо, якщо є публічна технічна документація. Порядок — алфавітний. Включення не є рекомендацією; відсутність моделі не є оцінкою.'],
-        rules: ['Правила даних', 'Пріоритет джерел: документ виробника (IFU, технічний посібник, специфікація) → сторінка виробника → база даних або дистриб\'ютор (позначено). Агрегатори й ШІ-енциклопедії не використовуємо. Числа не перераховуємо й не округлюємо; одиниці — як у джерелі. Дата звернення до всіх джерел — ' + fmtDay(META.accessed) + '.'],
+        incl: ['Критерії включення', 'Пілот: багатоартикуляційні міоелектричні кисті, з якими працюють фахівці в Україні (дорослі моделі, а також дитячо-юнацька). Модель включаємо, якщо є технічна документація виробника — публічна або надана фахівцям (такі документи позначено). Порядок — алфавітний. Включення не є рекомендацією; відсутність моделі не є оцінкою.'],
+        rules: ['Правила даних', 'Пріоритет джерел: документ виробника (IFU, технічний посібник, специфікація) → сторінка виробника → база даних або дистриб\'ютор (позначено). Якщо документи одного виробника суперечать, беремо новіший і показуємо розбіжність. Агрегатори й ШІ-енциклопедії не використовуємо. Числа не перераховуємо й не округлюємо; одиниці — як у джерелі. Дата звернення до всіх джерел — ' + fmtDay(META.accessed) + '.'],
         status: ['Статус', 'Бета. Незалежна перевірка даних і зворотний зв\'язок від виробників ще не проводились.'],
         reply: ['Право на відповідь', 'Виробники й дистриб\'ютори можуть надіслати виправлення з посиланням на публічний документ — через контакти на сторінці «Про Praxis». Виправлення фіксуються в журналі змін.'],
         coi: ['Конфлікт інтересів', `Авторка працює у відділенні протезування верхніх кінцівок Superhumans War Trauma Center, де застосовують компоненти різних виробників, зокрема частину представлених тут. Авторка не має фінансових відносин із виробниками; виробники не брали участі в підготовці Компаратора.`],
@@ -101,8 +101,8 @@ const ui = uk
       queueH: 'In the queue',
       pass: {
         purpose: ['Purpose', 'A comparative reference of declared technical specifications of upper-limb prosthetic components for professionals. An educational resource, not a decision-support tool for an individual patient.'],
-        incl: ['Inclusion criteria', 'Pilot: adult multi-articulating myoelectric hands used by professionals in Ukraine. A model is included if public technical documentation exists. Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'],
-        rules: ['Data rules', 'Source priority: manufacturer document (IFU, technical manual, spec sheet) → manufacturer web page → database or distributor (labelled). No aggregators or AI encyclopaedias. Figures are not recalculated or rounded; units as in the source. All sources accessed on ' + fmtDay(META.accessed) + '.'],
+        incl: ['Inclusion criteria', 'Pilot: multi-articulating myoelectric hands used by professionals in Ukraine (adult models and one paediatric/youth model). A model is included if manufacturer technical documentation exists — public or supplied to clinicians (such documents are labelled). Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'],
+        rules: ['Data rules', 'Source priority: manufacturer document (IFU, technical manual, spec sheet) → manufacturer web page → database or distributor (labelled). Where one manufacturer\'s documents conflict, we use the newer one and show the discrepancy. No aggregators or AI encyclopaedias. Figures are not recalculated or rounded; units as in the source. All sources accessed on ' + fmtDay(META.accessed) + '.'],
         status: ['Status', 'Beta. No independent data audit or manufacturer feedback yet.'],
         reply: ['Right of reply', 'Manufacturers and distributors can submit corrections with a link to a public document via the contacts on the About page. Corrections are recorded in the changelog.'],
         coi: ['Conflict of interest', `The author works in the Upper Limb Prosthetics Department of the Superhumans War Trauma Center, which fits components from several manufacturers, including some listed here. The author has no financial relationships with manufacturers; manufacturers had no role in preparing the Comparator.`],
@@ -117,11 +117,11 @@ const ui = uk
     };
 
 // ---------- mass chart geometry
-const X0 = 170, X1 = 640, MIN = 380, MAX = 720, ROW = 46, TOP = 26;
+const X0 = 170, X1 = 640, MIN = 300, MAX = 720, ROW = 46, TOP = 26;
 const sx = (g: number) => X0 + ((g - MIN) / (MAX - MIN)) * (X1 - X0);
-const ticks = [400, 450, 500, 550, 600, 650, 700];
+const ticks = [300, 350, 400, 450, 500, 550, 600, 650, 700];
 const chartH = TOP + HANDS.length * ROW + 50;
-const CAT_COLOR: Record<WristCat, string> = { qd: '#8db0ff', flex: '#c79bff', lp: '#5fd4c4' };
+const CAT_COLOR: Record<WristCat, string> = { qd: '#8db0ff', flex: '#c79bff', lp: '#5fd4c4', na: '#7a869c' };
 
 // ---------- CSV payload
 const csvRows: string[][] = [['product', 'manufacturer', 'field', 'value', 'sources']];
@@ -278,7 +278,7 @@ const csv = csvRows.map((r) => r.map((x) => `"${x.replace(/"/g, '""')}"`).join('
                     {p.variants.map((v) => (
                       <circle cx={sx(v.mass)} cy={y} r="6" fill={CAT_COLOR[v.cat]} fill-opacity=".9" stroke="#05070b" stroke-width="1.5"><title>{`${p.name} · ${v.size} · ${v.wrist}: ${v.mass} ${ui.g}`}</title></circle>
                     ))}
-                    <text class="cn" x={sx(Math.max(...ms)) + 10} y={y + 4}>{Math.min(...ms)}–{Math.max(...ms)}</text>
+                    <text class="cn" x={sx(Math.max(...ms)) + 10} y={y + 4}>{Math.min(...ms) === Math.max(...ms) ? Math.min(...ms) : `${Math.min(...ms)}–${Math.max(...ms)}`}</text>
                   </g>
                 )}
               </g>
@@ -366,7 +366,7 @@ const csv = csvRows.map((r) => r.map((x) => `"${x.replace(/"/g, '""')}"`).join('
       <ol class="srcs">
         {SOURCES.map((s, i) => (
           <li id={`src-${i + 1}`}>
-            <span class="kind">{T(SRC_KIND[s.kind])}</span> {s.text} <a href={s.url} rel="noopener">{s.url.replace(/^https?:\/\//, '').slice(0, 64)}{s.url.length > 72 ? '…' : ''}</a> <span class="acc">({ui.accessed} {fmtDay(META.accessed)})</span>
+            <span class="kind">{T(SRC_KIND[s.kind])}</span> {s.text} {s.url ? <a href={s.url} rel="noopener">{s.url.replace(/^https?:\/\//, '').slice(0, 64)}{s.url.length > 72 ? '…' : ''}</a> : <span class="acc">{uk ? '(онлайн-посилання немає; документ можна запитати у виробника)' : '(no online link; the document can be requested from the manufacturer)'}</span>} <span class="acc">({ui.accessed} {fmtDay(META.accessed)})</span>
           </li>
         ))}
       </ol>
