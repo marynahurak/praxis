@@ -41,7 +41,7 @@ These terms apply from 22 November 2026 (atlas version 2.1.0) and, for the simul
 
 ## Contact
 
-Requests for permission: see the contact section of https://marynahurak.github.io/praxis/about/
+Requests for permission: see the contact section of https://praxispo.org/about/
 
 ---
 

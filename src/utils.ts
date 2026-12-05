@@ -3,7 +3,7 @@ import { t, type Lang } from './config';
 
 export type Article = CollectionEntry<'articles'>;
 
-/** Адреса з урахуванням базового шляху сайту (/praxis/ на GitHub Pages). */
+/** Адреса з урахуванням базового шляху сайту (див. DOMAIN в astro.config.mjs). */
 export function url(path = ''): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const clean = path.replace(/^\//, '');

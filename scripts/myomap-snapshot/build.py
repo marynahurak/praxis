@@ -7,7 +7,7 @@ from figs import HERE, ROOT, BUILD, D, SEC, GEO, U, ABBR, ROLE_FILL, PX_PER_MM, 
 VERSION = D['meta']['version']
 DOI = os.environ.get('MYOMAP_DOI') or sys.exit('set MYOMAP_DOI (version DOI reserved on Zenodo)')
 DOI_URL = f'https://doi.org/{DOI}'
-SITE = 'https://marynahurak.github.io/praxis'
+SITE = 'https://praxispo.org'
 REPO = 'https://github.com/marynahurak/praxis'
 ORCID = '0009-0008-7275-8079'
 LEVELS = ['ph', 'tr', 'th', 'sd']

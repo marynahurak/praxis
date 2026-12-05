@@ -4,7 +4,7 @@
 
 **Незалежна науково-освітня ініціатива, присвячена розвитку доказової практики (EBP) та інновацій у протезуванні, ортезуванні й реабілітації.**
 
-🌐 Website: https://marynahurak.github.io/praxis/ · [English](https://marynahurak.github.io/praxis/en/)
+🌐 Website: https://praxispo.org/ · [English](https://praxispo.org/en/)
 
 [![DOI: Myosite atlas](https://zenodo.org/badge/DOI/10.5281/zenodo.24449468.svg)](https://doi.org/10.5281/zenodo.24449468) — Myosite localisation and sEMG electrode configuration atlas (Zenodo, all versions)
 
