@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import EvidenceHierarchy from '../components/EvidenceHierarchy.astro';
 import ConfidenceBadge from '../components/ConfidenceBadge.astro';
-import { CONFIDENCE, CONFIDENCE_KEYS, SECTIONS, SECTION_KEYS, SITE, type Lang } from '../config';
+import { ANALYTICS, CONFIDENCE, CONFIDENCE_KEYS, SECTIONS, SECTION_KEYS, SITE, type Lang } from '../config';
 import { localePath } from '../utils';
 
 interface Props {
@@ -11,6 +11,11 @@ interface Props {
 const { lang } = Astro.props;
 const author = SITE.author[lang];
 const other = lang === 'uk' ? 'en' : 'uk';
+const statsName = ANALYTICS.cloudflareToken.trim()
+  ? 'Cloudflare Web Analytics'
+  : ANALYTICS.goatcounterCode.trim()
+    ? 'GoatCounter'
+    : '';
 
 const LINKS = {
   cope: 'https://publicationethics.org/',
@@ -100,6 +105,12 @@ const c = {
     disclaimerTitle: 'Застереження',
     disclaimer:
       'Матеріали Praxis мають освітній характер і не замінюють індивідуальної клінічної консультації чи рішень лікувальної команди.',
+    privacyTitle: 'Конфіденційність',
+    privacy: 'Praxis не встановлює файлів cookie, не показує реклами й не використовує рекламних чи соціальних трекерів. Шрифти, пошук та інструменти завантажуються з сервера самого сайту.',
+    privacyStats: (name: string) =>
+      `Для підрахунку відвідувань використовується ${name} — сервіс знеособленої статистики без файлів cookie. Praxis бачить лише узагальнені показники (кількість переглядів, популярні сторінки, країни, тип пристрою, джерела переходів) і не ідентифікує окремих відвідувачів.`,
+    privacyHost:
+      'Сайт розміщено на GitHub Pages. За документацією GitHub, IP-адреси відвідувачів сайтів GitHub Pages журналюються й зберігаються з метою безпеки; Praxis доступу до цих журналів не має.',
     contactTitle: 'Контакти та співпраця',
     contact: 'Praxis відкритий до наукової співпраці з клініками, університетами та R&D-командами. Пропозиції тем, виправлення, запитання й запити щодо співпраці надсилайте через спільноту Praxis у Telegram або LinkedIn.',
     repo: 'Вихідний код сайту',
@@ -181,6 +192,12 @@ const c = {
     citeExample: `${author.short} Article title. Praxis. Year. Available from: URL`,
     disclaimerTitle: 'Disclaimer',
     disclaimer: 'Praxis content is educational and does not replace individual clinical advice or the decisions of the treating team.',
+    privacyTitle: 'Privacy',
+    privacy: 'Praxis does not set cookies, does not display advertising and does not use advertising or social-media trackers. Fonts, search and tools are served from the site itself.',
+    privacyStats: (name: string) =>
+      `Visits are counted with ${name}, a privacy-focused statistics service that does not use cookies. Praxis sees only aggregate figures (page views, popular pages, countries, device types and referring sites) and does not identify individual visitors.`,
+    privacyHost:
+      'The site is hosted on GitHub Pages. According to GitHub documentation, the IP addresses of visitors to GitHub Pages sites are logged and stored for security purposes; Praxis has no access to these logs.',
     contactTitle: 'Contact and collaboration',
     contact: 'Praxis is open to scientific collaboration with clinics, universities and R&D teams. Topic suggestions, corrections, questions and collaboration enquiries are welcome via the Praxis community on Telegram or via LinkedIn.',
     repo: 'Site source code',
@@ -338,6 +355,13 @@ const c = {
         <section aria-labelledby="disclaimer-h">
           <h2 id="disclaimer-h">{c.disclaimerTitle}</h2>
           <p>{c.disclaimer}</p>
+        </section>
+
+        <section id="privacy" aria-labelledby="privacy-h">
+          <h2 id="privacy-h">{c.privacyTitle}</h2>
+          <p>{c.privacy}</p>
+          {statsName && <p>{c.privacyStats(statsName)}</p>}
+          <p>{c.privacyHost}</p>
         </section>
 
         <section id="contact" aria-labelledby="contact-h">

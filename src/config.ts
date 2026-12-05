@@ -32,6 +32,19 @@ export const SITE = {
   },
 } as const;
 
+// СТАТИСТИКА ВІДВІДУВАНЬ (без файлів cookie, тож банер згоди не потрібен).
+// Заповніть ОДНЕ поле — і лічильник з'явиться на всіх сторінках опублікованого сайту.
+// Поки обидва поля порожні, сайт не підключає жодних сторонніх скриптів.
+// Сайт в аналітиці реєструйте вже на остаточний домен (див. astro.config.mjs).
+// • cloudflareToken — значення "token" із фрагмента коду Cloudflare Web Analytics
+//   (Web Analytics → Manage site → JS snippet); 32 символи 0–9 і a–f.
+// • goatcounterCode — код сайту в GoatCounter: частина адреси https://КОД.goatcounter.com
+//   (малі латинські літери, цифри, дефіс).
+export const ANALYTICS = {
+  cloudflareToken: '',
+  goatcounterCode: '',
+};
+
 export const SECTIONS = {
   prosthetics: {
     num: '01',
