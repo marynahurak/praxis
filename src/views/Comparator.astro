@@ -10,26 +10,31 @@ import { META, CHANGELOG, SOURCES, HANDS, FIELDS, DISCREPANCIES, QUEUE, CATEGORI
 import { CONTROL_SOURCES, SYSTEMS, SYS_FIELDS, ELECTRODES, EL_FIELDS, CONTROL_DISCREPANCIES, CONTROL_QUEUE } from '../lib/comparator/control';
 import { ROT_SOURCES, ROTATORS, ROT_FIELDS, ROT_DISCREPANCIES, ROT_QUEUE } from '../lib/comparator/rotators';
 import { ELB_SOURCES, MECH, MECH_FIELDS, POWERED, POW_FIELDS, ELB_DISCREPANCIES, ELB_QUEUE } from '../lib/comparator/elbows';
+import { SH_SOURCES, SHOULDERS, SH_FIELDS, SH_DISCREPANCIES, SH_QUEUE, SH_ACCESSED } from '../lib/comparator/shoulders';
+import CatIcon from '../components/CatIcon.astro';
 
 interface Props {
   lang: Lang;
-  cat?: 'hands' | 'control' | 'rotators' | 'elbows';
+  cat?: 'hands' | 'control' | 'rotators' | 'elbows' | 'shoulders';
 }
 const { lang, cat = 'hands' } = Astro.props;
 const isH = cat === 'hands';
 const isC = cat === 'control';
 const isR = cat === 'rotators';
 const isE = cat === 'elbows';
-// by category: [hands, control, rotators, elbows]
-const pick = <X,>(h: X, c: X, r: X, e: X): X => (isH ? h : isC ? c : isR ? r : e);
+const isS = cat === 'shoulders';
+// by category: [hands, control, rotators, elbows, shoulders]
+const pick = <X,>(h: X, c: X, r: X, e: X, s: X): X => (isH ? h : isC ? c : isR ? r : isE ? e : s);
 const other = lang === 'uk' ? 'en' : 'uk';
 const uk = lang === 'uk';
 const T = (x: L | null | undefined) => (x ? x[lang] : '');
 const N = (x: string | L) => (typeof x === 'string' ? x : x[lang]);
-const SRC = pick(SOURCES, CONTROL_SOURCES, ROT_SOURCES, ELB_SOURCES);
+const SRC = pick(SOURCES, CONTROL_SOURCES, ROT_SOURCES, ELB_SOURCES, SH_SOURCES);
 const srcNo = Object.fromEntries(SRC.map((s, i) => [s.id, i + 1]));
-const DISC = pick(DISCREPANCIES, CONTROL_DISCREPANCIES, ROT_DISCREPANCIES, ELB_DISCREPANCIES);
-const QUE = pick(QUEUE, CONTROL_QUEUE, ROT_QUEUE, ELB_QUEUE);
+const DISC = pick(DISCREPANCIES, CONTROL_DISCREPANCIES, ROT_DISCREPANCIES, ELB_DISCREPANCIES, SH_DISCREPANCIES);
+const QUE = pick(QUEUE, CONTROL_QUEUE, ROT_QUEUE, ELB_QUEUE, SH_QUEUE);
+// Дата звернення до джерел: категорію «Плечові шарніри» зібрано пізніше за інші.
+const ACCESSED = isS ? SH_ACCESSED : META.accessed;
 const catInfo = CATEGORIES.find((c) => c.k === cat)!;
 const author = SITE.author[lang];
 const pageUrl = new URL(localePath(lang, catInfo.path), Astro.site).href;
@@ -51,10 +56,11 @@ const TABLES: { key: string; items: Item[]; fields: Field[] }[] = pick(
     { key: 't-mech', items: MECH as Item[], fields: MECH_FIELDS },
     { key: 't-pow', items: POWERED as Item[], fields: POW_FIELDS },
   ],
+  [{ key: 't-sh', items: SHOULDERS as Item[], fields: SH_FIELDS }],
 );
 
 // ---------- sections (numbering follows this order)
-const SEC_KEYS = pick(['how', 't-hands', 'mass', 'variants', 'dict', 'disc', 'pass', 'src'], ['how', 't-sys', 't-el', 'dict', 'disc', 'pass', 'src'], ['how', 't-rot', 'dict', 'disc', 'pass', 'src'], ['how', 't-mech', 't-pow', 'dict', 'disc', 'pass', 'src']);
+const SEC_KEYS = pick(['how', 't-hands', 'mass', 'variants', 'dict', 'disc', 'pass', 'src'], ['how', 't-sys', 't-el', 'dict', 'disc', 'pass', 'src'], ['how', 't-rot', 'dict', 'disc', 'pass', 'src'], ['how', 't-mech', 't-pow', 'dict', 'disc', 'pass', 'src'], ['how', 't-sh', 'dict', 'disc', 'pass', 'src']);
 const num = (k: string) => String(SEC_KEYS.indexOf(k) + 1).padStart(2, '0');
 const SEC_TITLE: Record<string, L> = {
   how: { uk: 'Як читати', en: 'How to read' },
@@ -66,6 +72,7 @@ const SEC_TITLE: Record<string, L> = {
   't-rot': { uk: 'Електричні ротатори зап’ястя', en: 'Electric wrist rotators' },
   't-mech': { uk: 'Механічне згинання (тягові, гібридні, з електронним замком)', en: 'Mechanical flexion (body-powered, hybrid, electronic lock)' },
   't-pow': { uk: 'Електропривод згинання', en: 'Powered flexion' },
+  't-sh': { uk: 'Плечові шарніри', en: 'Shoulder joints' },
   dict: { uk: 'Словник полів', en: 'Field dictionary' },
   disc: { uk: 'Розбіжності в документах виробників', en: 'Discrepancies in manufacturer documents' },
   pass: { uk: 'Паспорт і методологія', en: 'Tool information and methodology' },
@@ -80,12 +87,14 @@ const ui = uk
       lead: 'Заявлені виробниками характеристики, зведені в одну систему координат: кожне значення — з посиланням на документ, кожна розбіжність — на видноті. Це не рейтинг і не каталог: тут немає «найкращого», є лише те, що виробник написав, і умови, за яких він це виміряв.',
       back: 'Інструменти',
       spec: isH
-        ? [['Категорія', 'Кисті'], ['Моделей · варіантів', `${HANDS.length} · ${nVariants}`], ['Джерела', `${SRC.length} документів і сторінок`], ['Дані станом на', fmtDay(META.accessed)]]
+        ? [['Категорія', 'Кисті'], ['Моделей · варіантів', `${HANDS.length} · ${nVariants}`], ['Джерела', `${SRC.length} документів і сторінок`], ['Дані станом на', fmtDay(ACCESSED)]]
         : isC
-          ? [['Категорія', 'Керування та електроди'], ['Систем · електродів', `${SYSTEMS.length} · ${ELECTRODES.length}`], ['Джерела', `${SRC.length} документів і записів`], ['Дані станом на', fmtDay(META.accessed)]]
+          ? [['Категорія', 'Керування та електроди'], ['Систем · електродів', `${SYSTEMS.length} · ${ELECTRODES.length}`], ['Джерела', `${SRC.length} документів і записів`], ['Дані станом на', fmtDay(ACCESSED)]]
           : isR
-            ? [['Категорія', 'Ротатори зап’ястя'], ['Електричних ротаторів', `${ROTATORS.length}`], ['Джерела', `${SRC.length} документів і сторінок`], ['Дані станом на', fmtDay(META.accessed)]]
-            : [['Категорія', 'Ліктьові шарніри'], ['Механічних · з електроприводом', `${MECH.length} · ${POWERED.length}`], ['Джерела', `${SRC.length} документів і сторінок`], ['Дані станом на', fmtDay(META.accessed)]],
+            ? [['Категорія', 'Ротатори зап’ястя'], ['Електричних ротаторів', `${ROTATORS.length}`], ['Джерела', `${SRC.length} документів і сторінок`], ['Дані станом на', fmtDay(ACCESSED)]]
+            : isE
+              ? [['Категорія', 'Ліктьові шарніри'], ['Механічних · з електроприводом', `${MECH.length} · ${POWERED.length}`], ['Джерела', `${SRC.length} документів і сторінок`], ['Дані станом на', fmtDay(ACCESSED)]]
+              : [['Категорія', 'Плечові шарніри'], ['Шарнірів', `${SHOULDERS.length}`], ['Джерела', `${SRC.length} документів і сторінок`], ['Дані станом на', fmtDay(ACCESSED)]],
       noteH: 'Перш ніж користуватися',
       note: isH
         ? 'Це довідник заявлених характеристик, а не клінічна рекомендація. Він не замінює чинну інструкцію з використання (IFU). Порядок — алфавітний; включення моделі не означає її схвалення. Сумісність компонентів тут не стверджується.'
@@ -121,6 +130,13 @@ const ui = uk
         'Довжину передпліччя вимірюють від різних точок (вісь ліктя, центр ліктя, весь лікоть) — точку відліку вказано в клітинці.',
         `Сумісність — лише як заявлено виробником. Позначки ⚠ і розбіжності пояснено в розділі ${num('disc')}.`,
       ],
+      howS: [
+        'Кожна клітинка — це те, що написав виробник (або що зазначено в публічному регуляторному записі), із номером джерела [n]. «Не вказано» — значення немає в доступних публічних документах; ми нічого не домислюємо.',
+        'Плечові шарніри відрізняються принципом: фрикційні (положення втримує тертя), фіксувальні (замок у дискретних положеннях) і з вільним розгойдуванням (вільне розгойдування під час ходьби з фіксацією в заданому положенні). Порівнюйте діапазони лише в межах одного принципу.',
+        'Згинання — розгинання (антеверсія — ретроверсія) і відведення виробники подають як повний діапазон або як граничний кут. Що саме наведено — у клітинці.',
+        'Граничне навантаження — це межа, яку заявив виробник, а не робоча вантажопідйомність; у деяких документах воно охоплює масу всього протеза.',
+        `Сумісність — лише як заявлено виробником. Позначки ⚠ і розбіжності пояснено в розділі ${num('disc')}.`,
+      ],
       atlas: ['Механіку пропорційного керування й розпізнавання патернів, локалізацію міоточок і доказову базу пояснено в', 'атласі локалізації міоточок (Інструмент 01)'],
       show: 'Показати:',
       all: 'Усі',
@@ -142,8 +158,10 @@ const ui = uk
             ? 'Системи керування й електроди для міоелектричних протезів верхньої кінцівки, з якими працюють фахівці в Україні. Позицію включаємо, якщо є технічна документація виробника або публічний регуляторний запис (FDA 510(k), GUDID — позначено як «база даних»). Копії документів на сторонніх платформах не використовуємо. Порядок — алфавітний. Включення не є рекомендацією; відсутність позиції не є оцінкою.'
             : isR
               ? 'Пілот: електричні ротатори зап’ястя, для яких є публічна технічна документація або сторінка продукту виробника. Копії документів на сторонніх платформах не використовуємо. Пасивні ротаційні адаптери й фрикційні зап’ястя — можлива окрема підкатегорія. Порядок — алфавітний. Включення не є рекомендацією; відсутність позиції не є оцінкою.'
-              : 'Ліктьові шарніри для трансгумерального рівня й вище — тягові, гібридні та з електроприводом — Ottobock, Fillauer (Hosmer, Motion Control) і Steeper, для яких є публічна документація виробника. Документ виробника, розміщений у дистриб’ютора або на сайті виставки, позначено в описі джерела. Порядок у межах таблиці — алфавітний. Включення не є рекомендацією; відсутність позиції не є оцінкою.'],
-        rules: ['Правила даних', 'Пріоритет джерел: документ виробника (IFU, технічний посібник, специфікація) → сторінка виробника → база даних або дистриб’ютор (позначено). Якщо документи одного виробника суперечать, беремо новіший і показуємо розбіжність. Агрегатори й ШІ-енциклопедії не використовуємо. Числа не перераховуємо й не округлюємо; одиниці — як у джерелі. Сумісність — лише як заявлено виробником. Дата звернення до всіх джерел — ' + fmtDay(META.accessed) + '.'],
+              : isE
+                ? 'Ліктьові шарніри для трансгумерального рівня й вище — тягові, гібридні та з електроприводом — Ottobock, Fillauer (Hosmer, Motion Control) і Steeper, для яких є публічна документація виробника. Документ виробника, розміщений у дистриб’ютора або на сайті виставки, позначено в описі джерела. Порядок у межах таблиці — алфавітний. Включення не є рекомендацією; відсутність позиції не є оцінкою.'
+                : 'Плечові шарніри для протезування на рівні плечового суглоба й вище — фрикційні, фіксувальні та з вільним розгойдуванням — Ottobock, College Park і Fillauer (Hosmer), для яких є документація виробника (IFU, каталог, сторінка продукту). Документ виробника, розміщений у дистриб’ютора, позначено в описі джерела. Порядок — алфавітний. Включення не є рекомендацією; відсутність не є оцінкою.'],
+        rules: ['Правила даних', 'Пріоритет джерел: документ виробника (IFU, технічний посібник, специфікація) → сторінка виробника → база даних або дистриб’ютор (позначено). Якщо документи одного виробника суперечать, беремо новіший і показуємо розбіжність. Агрегатори й ШІ-енциклопедії не використовуємо. Числа не перераховуємо й не округлюємо; одиниці — як у джерелі. Сумісність — лише як заявлено виробником. Дата звернення до всіх джерел — ' + fmtDay(ACCESSED) + '.'],
         status: ['Статус', 'Бета. Незалежної перевірки даних ще не проведено; зворотного зв’язку від виробників ще не отримано.'],
         reply: ['Право на відповідь', 'Виробники й дистриб’ютори можуть надіслати виправлення з посиланням на публічний документ — через контакти на сторінці «Про Praxis». Виправлення фіксуються в журналі змін.'],
         coi: ['Конфлікт інтересів', `Авторка працює у відділенні протезування верхніх кінцівок Superhumans War Trauma Center, де застосовують компоненти різних виробників, зокрема частину представлених тут. Авторка не має фінансових відносин із виробниками; виробники не брали участі в підготовці Компаратора.`],
@@ -152,7 +170,7 @@ const ui = uk
       },
       verH: 'Версія і журнал змін',
       citeH: 'Як цитувати',
-      cite: `Гурак М. Компаратор: технічна мапа компонентів протезів верхньої кінцівки${pick('', '. Категорія «Керування та електроди»', '. Категорія «Ротатори зап’ястя»', '. Категорія «Ліктьові шарніри»')}. Версія ${META.version} [Інтернет]. Praxis; 2026 [цитовано ${fmtDay(META.updated)}]. Доступно за посиланням: ${pageUrl}`,
+      cite: `Гурак М. Компаратор: технічна мапа компонентів протезів верхньої кінцівки${pick('', '. Категорія «Керування та електроди»', '. Категорія «Ротатори зап’ястя»', '. Категорія «Ліктьові шарніри»', '. Категорія «Плечові шарніри»')}. Версія ${META.version} [Інтернет]. Praxis; 2026 [цитовано ${fmtDay(META.updated)}]. Доступно за посиланням: ${pageUrl}`,
       accessed: 'звернення',
       toTop: 'До порівняння ↑',
     }
@@ -163,12 +181,14 @@ const ui = uk
       lead: 'Manufacturer-declared specifications brought into one frame of reference: every value linked to its document, every discrepancy in plain view. This is neither a ranking nor a catalogue: there is no ‘best’ here, only what the manufacturer wrote and the conditions under which it was measured.',
       back: 'Tools',
       spec: isH
-        ? [['Category', 'Hands'], ['Models · configurations', `${HANDS.length} · ${nVariants}`], ['Sources', `${SRC.length} documents and pages`], ['Data as of', fmtDay(META.accessed)]]
+        ? [['Category', 'Hands'], ['Models · configurations', `${HANDS.length} · ${nVariants}`], ['Sources', `${SRC.length} documents and pages`], ['Data as of', fmtDay(ACCESSED)]]
         : isC
-          ? [['Category', 'Control & electrodes'], ['Systems · electrodes', `${SYSTEMS.length} · ${ELECTRODES.length}`], ['Sources', `${SRC.length} documents and records`], ['Data as of', fmtDay(META.accessed)]]
+          ? [['Category', 'Control & electrodes'], ['Systems · electrodes', `${SYSTEMS.length} · ${ELECTRODES.length}`], ['Sources', `${SRC.length} documents and records`], ['Data as of', fmtDay(ACCESSED)]]
           : isR
-            ? [['Category', 'Wrist rotators'], ['Electric rotators', `${ROTATORS.length}`], ['Sources', `${SRC.length} documents and pages`], ['Data as of', fmtDay(META.accessed)]]
-            : [['Category', 'Elbows'], ['Mechanical · powered', `${MECH.length} · ${POWERED.length}`], ['Sources', `${SRC.length} documents and pages`], ['Data as of', fmtDay(META.accessed)]],
+            ? [['Category', 'Wrist rotators'], ['Electric rotators', `${ROTATORS.length}`], ['Sources', `${SRC.length} documents and pages`], ['Data as of', fmtDay(ACCESSED)]]
+            : isE
+              ? [['Category', 'Elbows'], ['Mechanical · powered', `${MECH.length} · ${POWERED.length}`], ['Sources', `${SRC.length} documents and pages`], ['Data as of', fmtDay(ACCESSED)]]
+              : [['Category', 'Shoulder joints'], ['Joints', `${SHOULDERS.length}`], ['Sources', `${SRC.length} documents and pages`], ['Data as of', fmtDay(ACCESSED)]],
       noteH: 'Before you use it',
       note: isH
         ? 'This is a reference of declared specifications, not a clinical recommendation. It does not replace the current instructions for use (IFU). Order is alphabetical; inclusion does not imply endorsement. No claims of component compatibility are made.'
@@ -204,6 +224,13 @@ const ui = uk
         'Forearm length is measured from different reference points (elbow axle, elbow centre, whole elbow) – the reference point is given in the cell.',
         `Compatibility only as declared by the manufacturer. Flags (⚠) and discrepancies are explained in section ${num('disc')}.`,
       ],
+      howS: [
+        'Every cell is what the manufacturer wrote (or what a public regulatory record states), with a source number [n]. ‘Not stated’ means the value is absent from the public documents available. We do not estimate or fill in data.',
+        'Shoulder joints differ in principle: friction joints (position held by friction), locking joints (lock at discrete positions) and free-swing joints (free swing during walking, with locking in a set position). Compare ranges only within the same principle.',
+        'Manufacturers give flexion–extension (anteversion–retroversion) and abduction either as a full range or as a limiting angle. What is given is stated in the cell.',
+        'The load limit is the limit declared by the manufacturer, not a working lift capacity; in some documents it includes the mass of the whole prosthesis.',
+        `Compatibility only as declared by the manufacturer. Flags (⚠) and discrepancies are explained in section ${num('disc')}.`,
+      ],
       atlas: ['The mechanics of proportional control and pattern recognition, myosite localisation and the evidence base are explained in the', 'myosite localisation atlas (Tool 01)'],
       show: 'Show:',
       all: 'All',
@@ -225,8 +252,10 @@ const ui = uk
             ? 'Control systems and electrodes for myoelectric upper-limb prostheses used by professionals in Ukraine. An item is included if manufacturer technical documentation or a public regulatory record exists (FDA 510(k), GUDID – labelled ‘database’). Copies of documents on third-party platforms are not used. Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'
             : isR
               ? 'Pilot: electric wrist rotators with public manufacturer technical documentation or a manufacturer product page. Copies of documents on third-party platforms are not used. Passive rotation adapters and friction wrists – a possible separate subcategory. Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'
-              : 'Elbow units for transhumeral and higher levels – body-powered, hybrid and powered – from Ottobock, Fillauer (Hosmer, Motion Control) and Steeper, with public manufacturer documentation. A manufacturer document hosted by a distributor or a trade-fair site is labelled in the source description. Order within each table is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'],
-        rules: ['Data rules', 'Source priority: manufacturer document (IFU, technical manual, spec sheet) → manufacturer web page → database or distributor (labelled). Where one manufacturer’s documents conflict, we use the newer one and show the discrepancy. No aggregators or AI encyclopaedias. Figures are not recalculated or rounded; units as in the source. Compatibility only as declared by the manufacturer. All sources accessed on ' + fmtDay(META.accessed) + '.'],
+              : isE
+                ? 'Elbow units for transhumeral and higher levels – body-powered, hybrid and powered – from Ottobock, Fillauer (Hosmer, Motion Control) and Steeper, with public manufacturer documentation. A manufacturer document hosted by a distributor or a trade-fair site is labelled in the source description. Order within each table is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'
+                : 'Shoulder joints for fitting at the shoulder level and above – friction, locking and free-swing – from Ottobock, College Park and Fillauer (Hosmer), with manufacturer documentation (IFU, catalogue, product page). A manufacturer document hosted by a distributor is labelled in the source description. Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'],
+        rules: ['Data rules', 'Source priority: manufacturer document (IFU, technical manual, spec sheet) → manufacturer web page → database or distributor (labelled). Where one manufacturer’s documents conflict, we use the newer one and show the discrepancy. No aggregators or AI encyclopaedias. Figures are not recalculated or rounded; units as in the source. Compatibility only as declared by the manufacturer. All sources accessed on ' + fmtDay(ACCESSED) + '.'],
         status: ['Status', 'Beta. No independent data audit or manufacturer feedback yet.'],
         reply: ['Right of reply', 'Manufacturers and distributors can submit corrections with a link to a public document via the contacts on the About page. Corrections are recorded in the changelog.'],
         coi: ['Conflict of interest', `The author works in the Upper Limb Prosthetics Department of the Superhumans War Trauma Center, which fits components from several manufacturers, including some listed here. The author has no financial relationships with manufacturers; manufacturers had no role in preparing the Comparator.`],
@@ -235,11 +264,12 @@ const ui = uk
       },
       verH: 'Version and changelog',
       citeH: 'How to cite',
-      cite: `Hurak M. Comparator: a technical map of upper-limb prosthetic components${pick('', '. Category ‘Control & electrodes’', '. Category ‘Wrist rotators’', '. Category ‘Elbows’')}. Version ${META.version} [Internet]. Praxis; 2026 [cited ${fmtDay(META.updated)}]. Available from: ${pageUrl}`,
+      cite: `Hurak M. Comparator: a technical map of upper-limb prosthetic components${pick('', '. Category ‘Control & electrodes’', '. Category ‘Wrist rotators’', '. Category ‘Elbows’', '. Category ‘Shoulder joints’')}. Version ${META.version} [Internet]. Praxis; 2026 [cited ${fmtDay(META.updated)}]. Available from: ${pageUrl}`,
       accessed: 'accessed',
       toTop: 'Back to comparison ↑',
     };
-const subInline = lang === 'en' ? ui.sub.charAt(0).toLowerCase() + ui.sub.slice(1) : ui.sub;
+// Після двокрапки — з малої літери (обидві мови): «Компаратор: технічна мапа…».
+const subInline = ui.sub.charAt(0).toLowerCase() + ui.sub.slice(1);
 const pageTitle = isH ? `${ui.title}: ${subInline}` : `${ui.title} · ${T(catInfo.label)}: ${subInline}`;
 
 // ---------- mass chart geometry (hands)
@@ -402,7 +432,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
                 <text x="206" y="300" text-anchor="middle" class="s">{uk ? 'контролер: вбудований або «вище за ланцюгом»' : 'controller: built-in or ‘upstream’'}</text>
               </g>
             </svg>
-          ) : (
+          ) : isE ? (
             <svg viewBox="0 0 380 330" role="img" aria-label={uk ? 'Узагальнена схема ліктьового шарніра: куксоприймач плеча, поворотний диск (ротація над ліктем), вісь ліктя із замком або приводом, передпліччя; позначено діапазон згинання θ і довжину передпліччя F від осі' : 'Generic elbow schematic: upper-arm socket, turntable (rotation above the elbow), elbow axle with lock or drive, forearm; flexion range θ and forearm length F from the axle are marked'}>
               <defs>
                 <linearGradient id="cxg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db0ff" stop-opacity=".22" /><stop offset="1" stop-color="#2756b8" stop-opacity=".06" /></linearGradient>
@@ -437,6 +467,41 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
                 <text x="30" y="300" class="s">{uk ? 'вісь: замок · привід · допомога згинанню' : 'axle: lock · drive · flexion assist'}</text>
               </g>
             </svg>
+          ) : (
+            <svg viewBox="0 0 380 330" role="img" aria-label={uk ? 'Узагальнена схема плечового шарніра: куксоприймач, шарнір із двома осями, діапазон згинання — розгинання θ зі шкалою положень фіксації, відведення α, сегмент плеча до ліктьового модуля' : 'Generic shoulder joint schematic: socket, two-axis joint, flexion–extension range θ with a scale of locking positions, abduction α, upper-arm segment to the elbow unit'}>
+              <defs>
+                <linearGradient id="cxg7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db0ff" stop-opacity=".22" /><stop offset="1" stop-color="#2756b8" stop-opacity=".06" /></linearGradient>
+                <radialGradient id="cxs7" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".55" /><stop offset=".45" stop-color="#5b86e6" stop-opacity=".28" /><stop offset="1" stop-color="#2756b8" stop-opacity=".08" /></radialGradient>
+                <marker id="cxa7" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#c79bff" /></marker>
+                <marker id="cxa8" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5fd4c4" /></marker>
+              </defs>
+              <g class="grid">{[...Array(10)].map((_, i) => <line x1={30 + i * 35} y1="10" x2={30 + i * 35} y2="320" />)}{[...Array(9)].map((_, i) => <line x1="10" y1={20 + i * 35} x2="370" y2={20 + i * 35} />)}</g>
+              <line x1="148" y1="66" x2="148" y2="300" stroke="rgba(141,176,255,.35)" stroke-width="1" stroke-dasharray="4 4" />
+              <g fill="url(#cxg7)" stroke="#8db0ff" stroke-width="1.5" stroke-linejoin="round">
+                <path d="M62 96 C 74 40, 214 36, 234 88 L 220 96 C 200 58, 98 58, 78 104 Z" />
+                <rect x="136" y="158" width="24" height="104" rx="10" />
+              </g>
+              <circle cx="148" cy="120" r="32" fill="url(#cxs7)" stroke="#8db0ff" stroke-width="1.5" />
+              <ellipse cx="148" cy="120" rx="32" ry="9" fill="none" stroke="#5fd4c4" stroke-width="1" stroke-dasharray="3 3" opacity=".8" />
+              <ellipse cx="148" cy="120" rx="10" ry="32" fill="none" stroke="#c79bff" stroke-width="1" opacity=".55" />
+              <line x1="148" y1="120" x2="168.6" y2="95.5" stroke="#5fd4c4" stroke-width="1.3" />
+              <circle cx="168.6" cy="95.5" r="3.2" fill="#5fd4c4" class="node" />
+              <circle cx="148" cy="120" r="5" fill="#05070b" stroke="#5fd4c4" stroke-width="2" />
+              <path d="M163.6 230.9 A 112 112 0 0 0 256.2 149.0" stroke="#c79bff" stroke-width="1.6" fill="none" marker-start="url(#cxa7)" marker-end="url(#cxa7)" />
+              <g stroke="#c79bff" stroke-width="1.2" opacity=".75"><line x1="166.4" y1="224.4" x2="168.5" y2="236.2" /><line x1="184.3" y1="219.6" x2="188.4" y2="230.9" /><line x1="201.0" y1="211.8" x2="207.0" y2="222.2" /><line x1="216.1" y1="201.2" x2="223.8" y2="210.4" /><line x1="229.2" y1="188.1" x2="238.4" y2="195.8" /><line x1="239.8" y1="173.0" x2="250.2" y2="179.0" /><line x1="247.6" y1="156.3" x2="258.9" y2="160.4" /></g>
+              <path d="M134.1 198.8 A 80 80 0 0 1 88.5 173.5" stroke="#5fd4c4" stroke-width="1.6" fill="none" marker-start="url(#cxa8)" marker-end="url(#cxa8)" />
+              <circle cx="148" cy="276" r="7" fill="#05070b" stroke="#8db0ff" stroke-width="1.5" />
+              <g class="lbl">
+                <text x="244" y="66" class="t">{uk ? 'куксоприймач' : 'socket'}</text>
+                <text x="262" y="134" class="s">{uk ? 'положення фіксації' : 'locking positions'}</text>
+                <text x="232" y="216" class="v">θ</text>
+                <text x="232" y="232" class="t2">{uk ? 'згинання — розгинання' : 'flexion–extension'}</text>
+                <text x="52" y="200" class="v">α</text>
+                <text x="24" y="216" class="s">{uk ? 'відведення' : 'abduction'}</text>
+                <text x="164" y="280" class="s">{uk ? 'до ліктьового модуля' : 'to the elbow unit'}</text>
+                <text x="24" y="312" class="s">{uk ? 'тертя · замок · вільне розгойдування' : 'friction · lock · free swing'}</text>
+              </g>
+            </svg>
           )}
           <figcaption>{isH
             ? (uk ? 'Схема Praxis: що саме вимірюють поля Компаратора. Узагальнена кисть, не конкретний продукт.' : 'Praxis schematic: what the Comparator fields measure. A generic hand, not a specific product.')
@@ -444,7 +509,9 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
               ? (uk ? 'Схема Praxis: шлях сигналу від поверхневих електродів до контролера й термінального пристрою (TD). Узагальнено; розташування електродів — умовне, не клінічна рекомендація.' : 'Praxis schematic: the signal path from surface electrodes to the controller and terminal device (TD). Generic; electrode positions are illustrative, not a clinical recommendation.')
               : isR
                 ? (uk ? 'Схема Praxis: ротатор між ламінаційним кільцем куксоприймача передпліччя та швидкознімним зап’ястям (QD) кисті. L — будівельна довжина, яку ротатор займає в передпліччі. Узагальнено, не конкретний продукт.' : 'Praxis schematic: the rotator sits between the socket lamination ring and the quick-disconnect (QD) wrist of the hand. L is the build length the rotator occupies in the forearm. Generic, not a specific product.')
-                : (uk ? 'Схема Praxis: що вимірюють поля категорії — діапазон згинання θ, довжину передпліччя F від осі, фіксацію на осі, ротацію над ліктем. Узагальнено, не конкретний продукт.' : 'Praxis schematic: what the category fields measure – flexion range θ, forearm length F from the axle, locking at the axle, rotation above the elbow. Generic, not a specific product.')}</figcaption>
+                : isE
+                  ? (uk ? 'Схема Praxis: що вимірюють поля категорії — діапазон згинання θ, довжину передпліччя F від осі, фіксацію на осі, ротацію над ліктем. Узагальнено, не конкретний продукт.' : 'Praxis schematic: what the category fields measure – flexion range θ, forearm length F from the axle, locking at the axle, rotation above the elbow. Generic, not a specific product.')
+                  : (uk ? 'Схема Praxis: що вимірюють поля категорії — діапазон згинання — розгинання θ зі шкалою положень фіксації, відведення α, з’єднання з куксоприймачем і ліктьовим модулем. Узагальнено, не конкретний продукт.' : 'Praxis schematic: what the category fields measure – the flexion–extension range θ with its scale of locking positions, abduction α, and the connections to the socket and the elbow unit. Generic, not a specific product.')}</figcaption>
         </figure>
         <dl class="spec">{ui.spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <div class="note"><p class="note-h">{ui.noteH}</p><p>{ui.note}</p></div>
@@ -456,11 +523,11 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
       <nav class="cats" aria-label={ui.cats}>
         {CATEGORIES.map((c) =>
           c.k === cat ? (
-            <span class="cat is-on" aria-current="page">{T(c.label)}</span>
+            <span class="cat is-on" aria-current="page"><CatIcon k={c.k} />{T(c.label)}</span>
           ) : c.ready ? (
-            <a class="cat is-link" href={localePath(lang, c.path)}>{T(c.label)}</a>
+            <a class="cat is-link" href={localePath(lang, c.path)}><CatIcon k={c.k} />{T(c.label)}</a>
           ) : (
-            <span class="cat is-off">{T(c.label)}<small>{ui.soon}</small></span>
+            <span class="cat is-off"><CatIcon k={c.k} />{T(c.label)}<small>{ui.soon}</small></span>
           ),
         )}
       </nav>
@@ -470,7 +537,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
     <!-- ============================================================ HOW -->
     <section id="s-how" class="sec container">
       <h2 class="hh">{num('how')} <span>{T(SEC_TITLE.how)}</span></h2>
-      <ol class="how">{(isR ? ui.howR : isE ? ui.howE : ui.how).map((h) => <li>{h}</li>)}</ol>
+      <ol class="how">{(isR ? ui.howR : isE ? ui.howE : isS ? ui.howS : ui.how).map((h) => <li>{h}</li>)}</ol>
       {isC && <p class="atlas-link">{ui.atlas[0]} <a href={atlasHref}>{ui.atlas[1]} →</a></p>}
     </section>
 
@@ -651,7 +718,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
       <ol class="srcs">
         {SRC.map((s, i) => (
           <li id={`src-${i + 1}`}>
-            <span class="kind">{T(SRC_KIND[s.kind])}</span> {s.text} {s.url ? <a href={s.url} rel="noopener">{s.url.replace(/^https?:\/\//, '').slice(0, 64)}{s.url.length > 72 ? '…' : ''}</a> : <span class="acc">{uk ? '(онлайн-посилання немає; документ можна запитати у виробника)' : '(no online link; the document can be requested from the manufacturer)'}</span>} <span class="acc">({ui.accessed} {fmtDay(META.accessed)})</span>
+            <span class="kind">{T(SRC_KIND[s.kind])}</span> {s.text} {s.url ? <a href={s.url} rel="noopener">{s.url.replace(/^https?:\/\//, '').slice(0, 64)}{s.url.length > 72 ? '…' : ''}</a> : <span class="acc">{uk ? '(онлайн-посилання немає; документ можна запитати у виробника)' : '(no online link; the document can be requested from the manufacturer)'}</span>} <span class="acc">({ui.accessed} {fmtDay(ACCESSED)})</span>
           </li>
         ))}
       </ol>
@@ -853,4 +920,5 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
   .lbl .t2 { font: 500 10.5px var(--font-mono); font-style: normal; fill: var(--violet); }
   .ctrl { fill: rgba(39, 86, 184, 0.22); stroke: #8db0ff; stroke-width: 1.5; }
   .rot { fill: rgba(39, 86, 184, 0.28); stroke: #8db0ff; stroke-width: 1.8; }
+  .hero-art .node { filter: drop-shadow(0 0 4px rgba(95, 212, 196, 0.9)); }
 </style>

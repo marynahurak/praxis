@@ -13,13 +13,21 @@ export type L = { uk: string; en: string };
 const b = (uk: string, en: string): L => ({ uk, en });
 
 export const META = {
-  version: '1.4.0',
-  updated: '2026-12-04',
+  version: '1.5.0',
+  updated: '2026-12-07',
   accessed: '2026-12-04',
   status: b('бета', 'beta'),
 };
 
 export const CHANGELOG: { v: string; date: string; text: L }[] = [
+  {
+    v: '1.5.0',
+    date: '2026-12-07',
+    text: b(
+      'Нова категорія «Плечові шарніри»: 6 позицій — Ottobock 12S4, 12S7, MovoShoulder Swing 12S6; College Park AXIS з механічним і з електронним замком; Fillauer (Hosmer) Shoulder Flexion Abduction Joint. 2 розбіжності в документах виробників. Піктограми категорій.',
+      'New category ‘Shoulder joints’: 6 entries – Ottobock 12S4, 12S7, MovoShoulder Swing 12S6; College Park AXIS with a mechanical and with an electronic lock; Fillauer (Hosmer) Shoulder Flexion Abduction Joint. 2 discrepancies in manufacturer documents. Category pictograms.',
+    ),
+  },
   {
     v: '1.4.0',
     date: '2026-12-04',
@@ -591,7 +599,7 @@ export const CATEGORIES: { k: CatKey; label: L; ready: boolean; path: string }[]
   { k: 'control', label: b('Керування та електроди', 'Control & electrodes'), ready: true, path: 'tools/component-comparator/control/' },
   { k: 'rotators', label: b('Ротатори зап’ястя', 'Wrist rotators'), ready: true, path: 'tools/component-comparator/rotators/' },
   { k: 'elbows', label: b('Ліктьові шарніри', 'Elbows'), ready: true, path: 'tools/component-comparator/elbows/' },
-  { k: 'shoulders', label: b('Плечові шарніри', 'Shoulder joints'), ready: false, path: '' },
+  { k: 'shoulders', label: b('Плечові шарніри', 'Shoulder joints'), ready: true, path: 'tools/component-comparator/shoulders/' },
 ];
 
 export const WRIST_CAT: Record<WristCat, L> = {

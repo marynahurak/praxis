@@ -77,7 +77,7 @@ export const PARAM_GROUPS: { g: Record<Lang, string>; rows: P[] }[] = [
       { p: L('Замок ліктя: зусилля й хід', 'Elbow lock: force and excursion'), v: L('9–18 Н (2–4 фунти); 15 мм (0,6 дюйма)', '9–18 N (2–4 lb); 15 mm (0.6 in)'), s: 'guide', refs: ['spauldingTH'], note: L('у моделі — 13,5 Н, середина діапазону', 'the model uses 13.5 N, the midpoint') },
       { p: L('Хід від опускання плеча (тяга блокування)', 'Excursion from shoulder depression (lock cable)'), v: L('28 мм (1,1 дюйма)', '28 mm (1.1 in)'), s: 'conditional', refs: ['spauldingTH'], note: L('одиниці таблиці неоднозначні', 'units in the table are ambiguous') },
       { p: L('Кути оболонок: тяга згинання θ<sub>зг</sub>, тяга блокування θ<sub>бл</sub>, тяга ТП на спині й плечі θ<sub>сп</sub>', 'Housing angles: lift θ<sub>зг</sub>, lock θ<sub>бл</sub>, TD cable over back and shoulder θ<sub>сп</sub>'), v: L('30°; 20°; 45° (0–120°)', '30°; 20°; 45° (0–120°)'), s: 'conditional', refs: [] },
-      { p: L('Пружинна компенсація ваги передпліччя κ', 'Spring forearm balance κ'), v: L('0–100% (за замовчуванням 0)', '0–100% (default 0)'), s: 'conditional', refs: [], note: L('опублікованих значень моменту компенсації не знайдено; задає користувач', 'no published balance moments found; set by the user') },
+      { p: L('Пружинна компенсація ваги передпліччя κ', 'Spring forearm balance κ'), v: L('0–100% (типове значення — 0)', '0–100% (default 0)'), s: 'conditional', refs: [], note: L('опублікованих значень моменту компенсації не знайдено; задає користувач', 'no published balance moments found; set by the user') },
     ],
   },
   {
