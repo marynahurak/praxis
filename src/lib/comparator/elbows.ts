@@ -60,7 +60,7 @@ export const MECH_FIELDS: CField[] = [
   { k: 'forearm', label: b('Передпліччя / розміри', 'Forearm / sizes'), hint: b('Довжина передпліччя (від чого виміряно — у клітинці), діаметри з’єднань, розмір кисті.', 'Forearm length (reference point in the cell), connection diameters, hand size.') },
   { k: 'temp', label: b('Робоча температура', 'Operating temperature'), hint: b('Діапазон за документацією.', 'Range per documentation.') },
   { k: 'levels', label: b('Рівень ампутації', 'Amputation level'), hint: b('Якщо вказано.', 'If stated.') },
-  { k: 'warranty', label: b('Гарантія', 'Warranty'), hint: b('Базова гарантія виробника.', 'Manufacturer\'s base warranty.') },
+  { k: 'warranty', label: b('Гарантія', 'Warranty'), hint: b('Базова гарантія виробника.', 'Manufacturer’s base warranty.') },
 ];
 
 export const MECH: CItem[] = [
@@ -181,7 +181,7 @@ export const MECH: CItem[] = [
   },
   {
     id: 'l-e400',
-    name: 'Hosmer E-400 (серія)',
+    name: b('Hosmer E-400 (серія)', 'Hosmer E-400 (series)'),
     maker: 'Fillauer',
     note: b('Серія: E-400, E-400HD, E-400XHD, Power Bow. Великий розмір (за виробником).', 'Series: E-400, E-400HD, E-400XHD, Power Bow. Large size (per manufacturer).'),
     cells: {
@@ -201,7 +201,7 @@ export const MECH: CItem[] = [
   },
   {
     id: 'l-e50',
-    name: 'Hosmer E-50 (дитячий)',
+    name: b('Hosmer E-50 (дитячий)', 'Hosmer E-50 (paediatric)'),
     maker: 'Fillauer',
     cells: {
       drive: { t: b('Тягове (body-powered) згинання; тросове блокування', 'Body-powered flexion; cable-operated lock'), src: ['fill-e50'] },
@@ -229,7 +229,7 @@ export const MECH: CItem[] = [
       range: { t: b('145° (excursion range)', '145° (excursion range)'), src: ['fill-utah-cmp'] },
       lockpos: { t: b('ML: 20; EL: безступінчасто', 'ML: 20; EL: infinite'), src: ['fill-utah-cmp'] },
       load: { t: b('Штифтовий замок: 22 кг / 50 lb', 'Pin lock rating: 22 kg / 50 lb'), src: ['fill-utah-cmp'] },
-      assist: { t: b('Допомога згинанню (flexion assist); вільного розгойдування немає', 'Flexion assist; no freeswing'), src: ['fill-utah-cmp'] },
+      assist: { t: b('Допомога згинанню (flexion assist); вільного розгойдування немає', 'Flexion assist; no free swing'), src: ['fill-utah-cmp'] },
       rotation: { t: NS },
       electronics: { t: b('Мікропроцесор; акумулятор 3000 мА·год; входи ЕМГ (1 або 2 канали) або 4 альтернативи; Coapt — так; EL: Bluetooth і сумісність із Myo/One', 'Microprocessor; 3000 mAh battery; EMG inputs (single/dual site) or 4 alternatives; Coapt – yes; EL: Bluetooth and Myo/One compatibility'), src: ['fill-utah-cmp'] },
       forearm: { t: b('Стандартне передпліччя 25,4 см; мінімальне — 20,32 см; стандартне швидкознімне зап’ястя', 'Standard forearm 25.4 cm; minimum 20.32 cm; standard quick-disconnect wrist'), src: ['fill-utah-cmp'] },
@@ -257,7 +257,7 @@ export const POW_FIELDS: CField[] = [
   { k: 'water', label: b('Захист від вологи', 'Moisture protection'), hint: b('Що заявлено; IP — лише якщо вказано.', 'What is declared; IP only if stated.') },
   { k: 'forearm', label: b('Передпліччя / розміри', 'Forearm / sizes'), hint: b('Довжини передпліччя, діаметри, розмір кисті.', 'Forearm lengths, diameters, hand size.') },
   { k: 'levels', label: b('Рівень ампутації', 'Amputation level'), hint: b('Якщо вказано.', 'If stated.') },
-  { k: 'warranty', label: b('Гарантія', 'Warranty'), hint: b('Базова гарантія виробника.', 'Manufacturer\'s base warranty.') },
+  { k: 'warranty', label: b('Гарантія', 'Warranty'), hint: b('Базова гарантія виробника.', 'Manufacturer’s base warranty.') },
 ];
 
 export const POWERED: CItem[] = [
@@ -319,7 +319,7 @@ export const POWERED: CItem[] = [
       lift: { t: b('Динамічний підйом 4 кг; макс. підйомний момент 13,6 Н·м (10 ft-lb)', 'Dynamic lift 4 kg; max. lifting torque 13.6 N·m (10 ft-lb)'), src: ['stp-espire'] },
       load: { t: b('Утримання до 11,3 кг (25 lb)', 'Holding limit 11.3 kg (25 lb)'), src: ['stp-espire'] },
       lock: { t: b('Електричний замок, безступінчасто', 'Electric lock, infinite positions'), src: ['stp-espire'] },
-      swing: { t: b('Електронне безшумне вільне розгойдування: автоматично в повному розгинанні або за міосигналом чи перемикачем (налаштовується в застосунку)', 'Electronic silent free swing: automatically at full extension or via myo / switch input (set in the app)'), src: ['stp-espire'] },
+      swing: { t: b('Електронне безшумне вільне розгойдування: автоматично в повному розгинанні або за міосигналом чи перемикачем (налаштовується в застосунку)', 'Electronic silent free swing: automatically at full extension or via a myoelectric or switch input (set in the app)'), src: ['stp-espire'] },
       control: { t: b('Електроди TruSignal AC; 12 входів / 4 виходи', 'TruSignal AC electrodes; 12 inputs / 4 outputs'), src: ['stp-espire'] },
       compat: { t: b('«Сумісний з різними термінальними пристроями на ринку»', '‘Compatible with a variety of terminal devices on the market’'), src: ['stp-espire'] },
       power: { t: b('2 акумулятори по 3000 мА·год (кожен — на повний день); заряджання ≈ 3,5 год', '2 × 3000 mAh batteries (each for a full day); charge ≈ 3.5 h'), src: ['stp-espire'] },
@@ -343,8 +343,8 @@ export const POWERED: CItem[] = [
       load: { t: b('Статичне 19 ft·lb (25,8 Н·м)', 'Static 19 ft·lb (25.8 N·m)'), src: ['fill-e2-man'] },
       lock: { t: NS },
       swing: { t: NS },
-      control: { t: b('Керування перемикачем (конфігурації 1–2) або розпізнавання патернів Coapt (3–4); вхід керування ліктем — 2-контактний роз’єм', 'Switch control (configs 1–2) or Coapt pattern recognition (3–4); elbow control input – 2-pin connector'), src: ['fill-e2-man'] },
-      compat: { t: b('Термінальні пристрої з вбудованим контролером, сумісні з ProPlus: MC ProPlus, TASKA, Zeus, i-limb, bebionic; опційно ротатор MC ProWrist або Standard', 'ProPlus-compatible in-hand controller devices: MC ProPlus, TASKA, Zeus, i-limb, bebionic; optional MC ProWrist or Standard rotator'), src: ['fill-e2-man'] },
+      control: { t: b('Керування перемикачем (конфігурації 1–2) або розпізнавання патернів Coapt (3–4); вхід керування ліктем — 2-контактний роз’єм', 'Switch control (configurations 1–2) or Coapt pattern recognition (configurations 3–4); elbow control input – 2-pin connector'), src: ['fill-e2-man'] },
+      compat: { t: b('Термінальні пристрої з вбудованим контролером, сумісні з ProPlus: MC ProPlus, TASKA, Zeus, i-Limb, bebionic; опційно ротатор MC ProWrist або Standard', 'ProPlus-compatible in-hand controller devices: MC ProPlus, TASKA, Zeus, i-Limb, bebionic; optional MC ProWrist or Standard rotator'), src: ['fill-e2-man'] },
       power: { t: NS },
       app: { t: NS },
       temp: { t: b('−5…+60 °C', '−5…+60 °C'), src: ['fill-e2-man'] },
@@ -358,7 +358,7 @@ export const POWERED: CItem[] = [
     id: 'p-utah',
     name: 'Utah Arm U3 / U3+',
     maker: 'Fillauer · Motion Control',
-    note: b('U3+ відрізняється безшумним вільним розгойдуванням (без витрати заряду) і подвійною системою замка з безшумним фрикційним гальмом.', 'U3+ differs by silent freeswing (no battery draw) and a dual lock system with a silent friction brake.'),
+    note: b('U3+ відрізняється безшумним вільним розгойдуванням (без витрати заряду) і подвійною системою замка з безшумним фрикційним гальмом.', 'The U3+ differs in its silent free swing (no battery draw) and its dual locking system with a silent friction brake.'),
     cells: {
       mass: { t: b('913 г без кисті (посібник 2025)', '913 g without hand (2025 manual)'), src: ['fill-u3-man'], flag: b('Порівняльна таблиця 2025: 904 г; брошура U3 2020: 900 г (див. розбіжності).', '2025 comparison: 904 g; 2020 U3 brochure: 900 g (see discrepancies).') },
       range: { t: b('135°', '135°'), src: ['fill-u3-man', 'fill-utah-cmp'] },
@@ -366,9 +366,9 @@ export const POWERED: CItem[] = [
       lift: { t: b('1 кг у термінальному пристрої за повністю зарядженого акумулятора', '1 kg in the terminal device with a fully charged battery'), src: ['fill-u3-man', 'fill-utah-cmp'] },
       load: { t: b('22,7 кг у заблокованому стані (посібник); штифтовий замок 22 кг / 50 lb (порівняльна таблиця)', '22.7 kg locked (manual); pin lock 22 kg / 50 lb (comparison)'), src: ['fill-u3-man', 'fill-utah-cmp'] },
       lock: { t: b('U3+: безступінчасто (тихий фрикційний замок + високонавантажувальний штифт); U3: 22 положення; опційно — блокування перемикачем на бандажі', 'U3+: infinite (silent friction lock + high-load pin); U3: 22 positions; optional harness-operated switch lock'), src: ['fill-utah-cmp', 'fill-u3p-web'] },
-      swing: { t: b('U3 і U3+: розгинання з вільним розгойдуванням; U3+: безшумне вільне розгойдування без витрати заряду', 'U3 and U3+: extension with freeswing; U3+: silent freeswing with no battery draw'), src: ['fill-utah-cmp', 'fill-u3p-web'] },
+      swing: { t: b('U3 і U3+: розгинання з вільним розгойдуванням; U3+: безшумне вільне розгойдування без витрати заряду', 'U3 and U3+: extension with free swing; U3+: silent free swing with no battery draw'), src: ['fill-utah-cmp', 'fill-u3p-web'] },
       control: { t: b('ЕМГ (1 або 2 канали, Myo/One, Triad) або альтернативи: лінійні потенціометри, перемикачі, сенсорні панелі, FSR; перемикання між кистю та зап’ястям — одночасним скороченням м’язів; Coapt або IBT (розпізнавання патернів) — зазначити під час замовлення', 'EMG (single/dual site, Myo/One, Triad) or alternatives: linear potentiometers, switches, touch pads, FSR; hand/wrist switching by co-contraction; Coapt or IBT pattern recognition – specify at ordering'), src: ['fill-u3-man', 'fill-utah-cmp'] },
-      compat: { t: b('«Практично всі кисті на ринку» (ETD, TASKA, i-limb, bebionic, Zeus, Ability); несумісний із Michelangelo і AxonHook; ротатори Motor Direct і ProWrist', '‘Virtually all hands on the market’ (ETD, TASKA, i-limb, bebionic, Zeus, Ability); not compatible with Michelangelo or AxonHook; Motor Direct and ProWrist rotators'), src: ['fill-utah-cmp', 'fill-u3-man'] },
+      compat: { t: b('«Практично всі кисті на ринку» (ETD, TASKA, i-Limb, bebionic, Zeus, Ability); несумісний із Michelangelo і AxonHook; ротатори Motor Direct і ProWrist', '‘Virtually all hands on the market’ (ETD, TASKA, i-Limb, bebionic, Zeus, Ability); not compatible with Michelangelo or AxonHook; Motor Direct and ProWrist rotators'), src: ['fill-utah-cmp', 'fill-u3-man'] },
       power: { t: b('Li-Ion 1100 мА·год, подвійне живлення +7,2 / −4,8 В (разом 12 В); макс. струм 4 А (посібник)', 'Li-ion 1100 mAh, dual supply +7.2 / −4.8 V (12 V total); max. current 4 A (manual)'), src: ['fill-u3-man'], flag: b('Порівняльна таблиця й брошури: 1150 мА·год.', 'Comparison and brochures: 1150 mAh.') },
       app: { t: b('Bluetooth і USB (опційно)', 'Bluetooth and USB (optional)'), src: ['fill-utah-cmp'] },
       temp: { t: b('0…44 °C', '0…44 °C'), src: ['fill-u3-man', 'fill-utah-cmp'] },
@@ -381,7 +381,7 @@ export const POWERED: CItem[] = [
 ];
 
 export const ELB_DISCREPANCIES: { product: string; text: L; src: string[] }[] = [
-  { product: 'Utah Arm U3 / U3+', src: ['fill-u3-man', 'fill-utah-cmp', 'fill-u3-br'], text: b('Маса: 913 г без кисті (посібник протезиста Rev D, 03-2025), 904 г (порівняльна таблиця 2025), 900 г (брошура U3 Base, 2020). Акумулятор: 1100 мА·год (посібник) проти 1150 мА·год (порівняльна таблиця, брошура). Передпліччя: 20–27 см (посібник) проти стандартних 24,75 см і мінімальних 20,32 см (таблиця). У таблиці 2025 температура транспортування й зберігання подана як «0–44 °C, 32–140 °F» (одиниці не відповідають одна одній), у посібнику — −18…60 °C. У Компараторі — посібник протезиста; інші значення — у позначках.', 'Mass: 913 g without hand (Prosthetist Manual Rev D, 03-2025), 904 g (2025 comparison), 900 g (U3 Base brochure, 2020). Battery: 1100 mAh (manual) vs 1150 mAh (comparison, brochure). Forearm: 20–27 cm (manual) vs standard 24.75 cm and minimum 20.32 cm (comparison). The 2025 comparison gives transport/storage temperature as ‘0–44 °C, 32–140 °F’ (the units do not match), the manual −18…60 °C. The Comparator uses the prosthetist manual; other values are flagged.') },
+  { product: 'Utah Arm U3 / U3+', src: ['fill-u3-man', 'fill-utah-cmp', 'fill-u3-br'], text: b('Маса: 913 г без кисті (посібник протезиста Rev D, 03-2025), 904 г (порівняльна таблиця 2025), 900 г (брошура U3 Base, 2020). Акумулятор: 1100 мА·год (посібник) проти 1150 мА·год (порівняльна таблиця, брошура). Передпліччя: 20–27 см (посібник) проти стандартних 24,75 см і мінімальних 20,32 см (таблиця). У таблиці 2025 температура транспортування й зберігання подана як «0–44 °C, 32–140 °F» (одиниці не відповідають одна одній), у посібнику — −18…60 °C. У Компараторі — посібник протезиста; інші значення — у позначках.', 'Mass: 913 g without hand (Prosthetist Manual Rev D, 03-2025), 904 g (2025 comparison), 900 g (U3 Base brochure, 2020). Battery: 1100 mAh (manual) vs 1150 mAh (comparison, brochure). Forearm: 20–27 cm (manual) vs standard 24.75 cm and minimum 20.32 cm (comparison). The 2025 comparison gives transport/storage temperature as ‘0–44 °C, 32–140 °F’ (the units do not match), whereas the manual gives −18…60 °C. The Comparator uses the prosthetist manual; other values are flagged.') },
   { product: 'Hosmer E-200 / E-200HD', src: ['fill-e200', 'fill-chart'], text: b('Посібник (2021): 340 г і 369 г; таблиця ліктів Fillauer (06-2023): 350 г і 372 г. Кількість положень фіксації збігається (11 і 9). У Компараторі — новіша таблиця 2023 року.', 'Manual (2021): 340 g and 369 g; Fillauer elbow chart (06-2023): 350 g and 372 g. Lock positions agree (11 and 9). The Comparator uses the newer 2023 chart.') },
   { product: 'Motion E2', src: ['fill-e2-man', 'fill-e2-sell', 'cascade-e2'], text: b('Посібник 2026 (Rev.4): лікоть 472 г, хід 120°. Sell sheet 2024: 439 г (розмір medium). Сторінка дистриб’ютора: хід 135°, 15,5–16 oz. У Компараторі — посібник 2026 року.', '2026 manual (Rev.4): elbow 472 g, excursion 120°. 2024 sell sheet: 439 g (size medium). Distributor page: excursion 135°, 15.5–16 oz. The Comparator uses the 2026 manual.') },
   { product: 'ErgoArm 12K42 / 12K44 / 12K50', src: ['ob-ergo-ifu', 'ob-12k42', 'ob-12k44', 'ob-12k50-pro'], text: b('Сторінки продукту: передпліччя «можна вкоротити до 305 мм» (і 230 Н — «за довжини передпліччя 305 мм»); IFU: «мінімальна довжина передпліччя після вкорочення — 220 мм, виміряно від осі ліктя». Точки відліку, імовірно, різні; наведено обидва. Масу подано одним діапазоном ≈ 550–710 г для всієї лінійки без розбивки за моделлю. Для кільця 45 мм сторінка 12K42 вказує кисть 6¾–7¼, сторінки 12K44 / 12K50 — 7–7¼.', 'Product pages: the forearm ‘can be shortened to a length of 305 mm’ (and 230 N ‘at a forearm length of 305 mm’); IFU: ‘the minimum length of the forearm must be 220 mm after shortening (measured from the elbow axle)’. The reference points probably differ; both are shown. Mass is given as one range ≈ 550–710 g for the whole line, without a per-model breakdown. For the 45 mm ring, the 12K42 page gives hand size 6¾–7¼, the 12K44 / 12K50 pages 7–7¼.') },
@@ -389,7 +389,7 @@ export const ELB_DISCREPANCIES: { product: string; text: L; src: string[] }[] = 
 ];
 
 export const ELB_QUEUE: { name: string | L; text: L }[] = [
-  { name: 'Ottobock ErgoArm 12K41', text: b('Базова модель без AFB; не входила в запит — можемо додати.', 'Base model without AFB; not in the request – can be added.') },
+  { name: 'Ottobock ErgoArm 12K41', text: b('Базова модель без AFB; до цього раунду не включена — можемо додати.', 'Base model without AFB; not included in this round – can be added.') },
   { name: 'Espire Basic; Motion E2+', text: b('Для Espire Basic у брошурі немає характеристик; для Motion E2+ дистриб’ютор подає «TBD», документа виробника не знайшли.', 'No specifications for Espire Basic in the brochure; for Motion E2+ the distributor lists ‘TBD’, no manufacturer document found.') },
   { name: b('LTI Boston Elbow та інші', 'LTI Boston Elbow and others'), text: b('У цьому раунді не перевіряли. Додамо за запитом.', 'Not checked in this round. Can be added on request.') },
 ];

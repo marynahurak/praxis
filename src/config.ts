@@ -25,7 +25,7 @@ export const SITE = {
     en: {
       name: 'Maryna Hurak',
       short: 'Hurak M.',
-      role: 'Prosthetist-Orthotist, ISPO Associate Prosthetist',
+      role: 'Prosthetist/orthotist, ISPO Associate Prosthetist',
       affiliation: 'Upper Limb Prosthetics Department, Superhumans War Trauma Center',
       initials: 'MH',
     },
@@ -55,7 +55,7 @@ export const SECTIONS = {
     },
     en: {
       title: 'Prosthetics',
-      desc: 'Upper and lower limb prosthetics: the residual limb–socket interface, control and suspension systems, components, osseointegration and digital fabrication.',
+      desc: 'Upper- and lower-limb prosthetics: the residual limb–socket interface, control and suspension systems, components, osseointegration and digital fabrication.',
       subs: ['Upper limb', 'Lower limb', 'Osseointegration', 'Digital fabrication'],
     },
   },
@@ -163,7 +163,7 @@ export const t = {
     search: {
       title: 'Пошук',
       lead: 'Пошук охоплює назви та повний текст статей.',
-      fallback: 'Пошук стане доступним після публікації сайту.',
+      fallback: 'Пошук тимчасово недоступний. Спробуйте оновити сторінку пізніше.',
     },
     article: {
       crumbs: 'Навігаційний ланцюжок',
@@ -179,7 +179,7 @@ export const t = {
       limitations: 'Обмеження',
       terms: 'Ключові терміни',
       toc: 'Зміст',
-      termsTitle: 'Терміни UA / EN',
+      termsTitle: 'Терміни та визначення',
       levels: 'Рівні впевненості',
       discussTitle: 'Обговорення цієї статті',
       discussText: 'Запитання, заперечення та клінічні випадки колег — у спільноті Praxis у Telegram.',
@@ -265,7 +265,7 @@ export const t = {
     search: {
       title: 'Search',
       lead: 'Search covers titles and the full text of articles.',
-      fallback: 'Search becomes available once the site is published.',
+      fallback: 'Search is temporarily unavailable. Please reload the page later.',
     },
     article: {
       crumbs: 'Breadcrumbs',
@@ -281,7 +281,7 @@ export const t = {
       limitations: 'Limitations',
       terms: 'Key terms',
       toc: 'Contents',
-      termsTitle: 'Terms EN / UA',
+      termsTitle: 'Terms and definitions',
       levels: 'Confidence levels',
       discussTitle: 'Discuss this article',
       discussText: 'Questions, objections and clinical cases from colleagues are discussed in the Praxis community on Telegram.',

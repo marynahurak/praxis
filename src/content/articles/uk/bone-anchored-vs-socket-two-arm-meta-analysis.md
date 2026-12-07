@@ -20,6 +20,11 @@ terms:
   - { uk: "межі куксоприймача", en: "socket trim lines" }
   - { uk: "ширина кроку", en: "step width" }
   - { uk: "остеоперцепція", en: "osseoperception" }
+  - { uk: "тест «Встань і йди» на час", en: "Timed Up and Go, TUG" }
+  - { uk: "опитувальник для осіб із трансфеморальною ампутацією", en: "Questionnaire for Persons with a Transfemoral Amputation, Q-TFA" }
+  - { uk: "шкала впевненості в утриманні рівноваги під час повсякденної діяльності", en: "Activities-specific Balance Confidence scale, ABC" }
+  - { uk: "опитувальник мобільності з протезом", en: "Prosthetic Mobility Questionnaire, PMQ 2.0" }
+  - { uk: "міжнародний реєстр протоколів систематичних оглядів", en: "PROSPERO" }
 references:
   - text: "Tan Sue Wei J, Low WX, Bretherton C. Clinical outcomes of bone-anchored versus socket-suspended prostheses in individuals with transfemoral amputation: a systematic review and meta-analysis of two-arm comparative studies. Orthop Surg. 2026;18(8):1545–1562. PMID: 42390277; PMCID: PMC13399259."
     doi: "10.1111/os.70369"

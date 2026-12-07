@@ -335,7 +335,7 @@ const TDS: [string, string, string][] = [['spring', ui.tdSpring, ui.tdSpringDesc
             <div><dt>{ui.pass.cite}</dt><dd class="cite">{ui.cite(META.version, author.short)} {ui.avail} {pageUrl}</dd></div>
           </dl>
           <div>
-            <p class="hh"><span>log</span>{ui.changelog}</p>
+            <p class="hh">{ui.changelog}</p>
             <ol class="clog">{CHANGELOG.map((c) => <li><span class="cl-v">v{c.v}</span><span class="cl-d">{fmtDay(c.date)}</span><p>{c.text[lang]}</p></li>)}</ol>
             <p class="fine">{ui.versioning}</p>
             <p class="fine">{ui.coi}</p>

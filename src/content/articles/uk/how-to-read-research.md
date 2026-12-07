@@ -12,6 +12,12 @@ terms:
   - { uk: "квазіекспериментальне дослідження", en: "quasi-experimental study" }
   - { uk: "ризик систематичної похибки", en: "risk of bias" }
   - { uk: "сукупність доказів", en: "body of evidence" }
+  - { uk: "система GRADE", en: "GRADE approach" }
+  - { uk: "рівні доказовості Оксфордського центру доказової медицини", en: "Oxford CEBM Levels of Evidence" }
+  - { uk: "опитувальник мобільності користувачів протезів", en: "Prosthetic Limb Users Survey of Mobility, PLUS-M" }
+  - { uk: "опитувальник оцінювання протеза", en: "Prosthesis Evaluation Questionnaire, PEQ" }
+  - { uk: "опитування користувачів ортезів і протезів", en: "Orthotics and Prosthetics Users’ Survey, OPUS" }
+  - { uk: "шкали досвіду ампутації та протезування Трініті", en: "Trinity Amputation and Prosthesis Experience Scales, TAPES" }
 references:
   - text: "Shekelle PG, Woolf SH, Eccles M, Grimshaw J. Developing guidelines. BMJ. 1999;318(7183):593."
     doi: "10.1136/bmj.318.7183.593"

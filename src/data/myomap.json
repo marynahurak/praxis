@@ -76,7 +76,7 @@
    "date": "2026-11-22",
    "text": {
     "uk": "Окрема повноекранна інтерактивна мапа; сторінка-довідник у новому дизайні; симулятор із чотирма хватами та перемиканням хватів одночасним скороченням м’язів (Kerver et al., 2023); масштабна лінійка на кожній проєкції й зрізі; паспорт методології, журнал змін і ліцензія CC BY-NC-ND 4.0.",
-    "en": "Separate full-screen interactive map; redesigned guide page; simulator with four grips and co-contraction switching (Kerver et al., 2023); scale bar on every view and section; methodology passport, changelog and CC BY-NC-ND 4.0 licence."
+    "en": "Separate full-screen interactive map; redesigned guide page; simulator with four grips and co-contraction switching (Kerver et al., 2023); scale bar on every view and section; methodology and version information, changelog and CC BY-NC-ND 4.0 licence."
    }
   },
   {
@@ -150,7 +150,7 @@
    },
    "desc": {
     "uk": "Електроди розміщують по колу залишкової кінцівки, і алгоритм розпізнає загальну картину активності, а не амплітуду одного м’яза (Scheme & Englehart, 2011). Вирішальне значення має здатність пацієнта стабільно відтворювати різні, добре розрізнювані патерни скорочення. На поперечному зрізі можна розмістити 8 каналів по колу.",
-    "en": "Electrodes go around the circumference of the residual limb, and the algorithm recognises the overall pattern of activity rather than one muscle's amplitude (Scheme & Englehart, 2011). What matters most is the patient's ability to reproduce distinct, clearly distinguishable contraction patterns consistently. On the cross-section you can place 8 channels around the circumference."
+    "en": "Electrodes go around the circumference of the residual limb, and the algorithm recognises the overall pattern of activity rather than one muscle’s amplitude (Scheme & Englehart, 2011). What matters most is the patient’s ability to reproduce distinct, clearly distinguishable contraction patterns consistently. On the cross-section you can place 8 channels around the circumference."
    }
   },
   "tmr": {
@@ -218,7 +218,7 @@
     },
     "pr": {
      "uk": "Поєднання сигналів власних м’язів кисті та м’язів передпліччя з тренуванням у різних положеннях зап’ястка підвищило частоту виконання завдань у людей із частковою ампутацією кисті з 73% до 96% (Adewuyi et al., 2016).",
-     "en": "Combining intrinsic and extrinsic muscle EMG, with training across wrist positions, increased task completion rates in partial-hand amputees from 73% to 96% (Adewuyi et al., 2016)."
+     "en": "Combining intrinsic and extrinsic muscle EMG, with training across wrist positions, increased task completion rates in people with partial hand amputation from 73% to 96% (Adewuyi et al., 2016)."
     },
     "tmr": {
      "uk": "Для цього рівня карту TMR не наведено.",
@@ -536,7 +536,7 @@
    },
    "why": {
     "uk": "Займає центр долонної поверхні та в середній третині частково виходить на поверхню між іншими м’язами-згиначами. Фантомне стискання пальців — інтуїтивна команда «закрити».",
-    "en": "Occupies the centre of the volar surface and partly surfaces between the other flexors in the middle third. Phantom finger flexion is an intuitive 'close' command."
+    "en": "Occupies the centre of the volar surface and partly surfaces between the other flexors in the middle third. Phantom finger flexion is an intuitive ‘close’ command."
    },
    "cmd": {
     "uk": "Стиснути пальці в кулак (фантомно).",
@@ -665,7 +665,7 @@
    },
    "syn": {
     "uk": "круглий пронатор",
-    "en": "round pronator"
+    "en": ""
    },
    "why": {
     "uk": "Лежить лише в проксимальній третині передпліччя, косо до променевої кістки; у короткій залишковій кінцівці опиняється біля краю куксоприймача. Як основне місце для керування в клінічній практиці його використовують рідко.",
@@ -755,7 +755,7 @@
    },
    "why": {
     "uk": "Разом із коротким променевим м’язом-розгиначем утворює тильно-променеву групу. Фантомне розгинання зап’ястка — інтуїтивна команда «розкрити».",
-    "en": "With ECRB it forms the dorsoradial group. Phantom wrist extension is an intuitive 'open' command."
+    "en": "With ECRB it forms the dorsoradial group. Phantom wrist extension is an intuitive ‘open’ command."
    },
    "cmd": {
     "uk": "Розігнути кисть у зап’ясті з відведенням у променевий бік (фантомно).",
@@ -841,7 +841,7 @@
    },
    "why": {
     "uk": "Центр тильної поверхні. Фантомне розкриття кисті дає виразний сигнал; це класичне місце для команди «розкрити».",
-    "en": "Centre of the dorsal surface. Phantom hand opening produces a distinct signal; a classic site for the 'open' command."
+    "en": "Centre of the dorsal surface. Phantom hand opening produces a distinct signal; a classic site for the ‘open’ command."
    },
    "cmd": {
     "uk": "Розкрити кисть і випрямити пальці (фантомно).",
@@ -1161,7 +1161,7 @@
    },
    "syn": {
     "uk": "супінатор",
-    "en": "supinator"
+    "en": ""
    },
    "why": {
     "uk": "Лише в проксимальній третині, глибоко навколо променевої кістки; ізольований поверхневий сигнал малоймовірний.",
@@ -1192,7 +1192,7 @@
    },
    "syn": {
     "uk": "квадратний пронатор",
-    "en": "square pronator"
+    "en": ""
    },
    "why": {
     "uk": "Найглибший м’яз дистальної чверті передпліччя, вкритий сухожилками; для поверхневої ЕМГ недоступний.",
@@ -1716,7 +1716,7 @@
    "latin": "m. adductor pollicis",
    "origin": {
     "uk": "Коса голівка — основи II–III п’ясткових кісток і головчаста кістка; поперечна — передня поверхня III п’ясткової кістки.",
-    "en": "Oblique head: bases of metacarpals II–III and capitate; transverse head: anterior third metacarpal."
+    "en": "Oblique head: bases of metacarpals II–III and capitate; transverse head: anterior surface of the third metacarpal."
    },
    "insertion": {
     "uk": "Присередня основа проксимальної фаланги великого пальця.",
@@ -1843,7 +1843,7 @@
    },
    "why": {
     "uk": "Перший тильний міжкістковий м’яз між I та II п’ястковими кістками — найбільший і поверхневий; решта лежать під сухожилками м’язів-розгиначів.",
-    "en": "The first dorsal interosseous between metacarpals I and II is the largest and superficial; the others lie under the extensor tendons."
+    "en": "The first dorsal interosseous between metacarpals I and II is the largest and most superficial; the others lie beneath the extensor tendons."
    },
    "cmd": {
     "uk": "Розвести пальці або відвести вказівний палець до великого (фантомно чи реально).",
@@ -2153,7 +2153,7 @@
     "level": "moderate",
     "text": {
      "uk": "Середній розмір доступної поверхні.",
-     "en": "A medium accessible surface."
+     "en": "A medium-sized accessible surface."
     }
    }
   },
@@ -2830,7 +2830,7 @@
    },
    "x": {
     "uk": "Два контакти електрода над черевцем «бачать» сигнал м’яза по-різному, а завади (мережа 50 Гц, ЕКГ, рух) — однаково. Підсилювач віднімає одне від іншого: спільні завади гасяться, сигнал м’яза лишається.",
-    "en": "The electrode's two contacts over the belly 'see' the muscle signal differently but interference (50 Hz mains, ECG, motion) equally. The amplifier subtracts one from the other: common interference cancels and the muscle signal remains."
+    "en": "The electrode’s two contacts over the belly ‘see’ the muscle signal differently but interference (50 Hz mains, ECG, motion) equally. The amplifier subtracts one from the other: common interference cancels and the muscle signal remains."
    }
   },
   {

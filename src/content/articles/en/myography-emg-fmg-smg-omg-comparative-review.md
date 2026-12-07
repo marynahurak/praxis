@@ -24,7 +24,7 @@ terms:
   - { uk: "цільова м’язова реіннервація", en: "targeted muscle reinnervation, TMR" }
   - { uk: "регенеративний інтерфейс периферичного нерва", en: "regenerative peripheral nerve interface, RPNI" }
   - { uk: "наративний огляд", en: "narrative review" }
-question: "Which metric do you consider a fair basis for comparing myography techniques: classification accuracy, a functional test score, or the number of days without recalibration? And would you call a technique 'promising' before it has been worn inside a socket?"
+question: "Which metric do you consider a fair basis for comparing myography techniques: classification accuracy, a functional test score, or the number of days without recalibration? And would you call a technique ‘promising’ before it has been worn inside a socket?"
 references:
   - text: "Yusuf DK, Okeke NH, Gandu PT, Uzorchukwu MU, Patel YK, Nwobodo CJ, Ogbonna ET, Umbugadu G, Otumala EI, Amodu I, Gandu HN. Comparative evaluation of myography techniques for prosthetic hand control. Cureus. 2026;18(8):e114966. PMID: 42769922; PMCID: PMC13591441."
     doi: "10.7759/cureus.114966"
@@ -81,7 +81,7 @@ The figure on which this review's main conclusion rests is 99.7%. That was the m
 
 ### Four ways to read intent
 
-EMG intercepts the command itself – the electrical signal travelling to the muscle fibres. FMG, SMG and OMG register the consequence of that command: how the muscles change in shape, volume and stiffness. That difference determines what each technique can mistake for a signal.
+EMG captures the command itself – the electrical activity of the muscle fibres that motor neurons set off. FMG, SMG and OMG register the consequence of that command: how the muscles change in shape, volume and stiffness. That difference determines what each technique can mistake for a signal.
 
 | Technique | What it measures | Depth | Typical vulnerabilities (per the review) |
 |---|---|---|---|

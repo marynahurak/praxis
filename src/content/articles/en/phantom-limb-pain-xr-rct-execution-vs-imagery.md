@@ -1,5 +1,5 @@
 ---
-title: "The 'active placebo' that cut phantom limb pain by 68%: how to read the extended-reality RCT"
+title: "The ‘active placebo’ that cut phantom limb pain by 68%: how to read the extended-reality RCT"
 description: "A multicentre, double-blind RCT in Pain compared executing and imagining phantom movements in extended reality. It found no advantage for the experimental treatment, and its conclusion that both methods work rests on within-group change. I examine what randomisation establishes here and what it does not."
 category: research
 section: rehabilitation
@@ -27,8 +27,10 @@ terms:
   - { uk: "регресія до середнього", en: "regression to the mean" }
   - { uk: "викривлене подання результатів", en: "spin" }
   - { uk: "терапевтичний альянс", en: "therapeutic alliance" }
+  - { uk: "загальне враження пацієнта про зміну стану", en: "Patient Global Impression of Change, PGIC" }
+  - { uk: "відношення шансів", en: "odds ratio, OR" }
 references:
-  - text: "Lendaro E, Van der Sluis CK, Hermansson L, Bunketorp-Käll L, Burger H, Keesom E, Widehammar C, Munoz-Novoa M, McGuire BE, O'Reilly P, Earley EJ, Iqbal S, Kristoffersen MB, Stockselius A, Gudmundson L, Hill W, Diers M, Turner KL, Weiss T, Ortiz-Catalan M. Extended reality used in the treatment of phantom limb pain: a multicenter, double-blind, randomized controlled trial. Pain. 2025;166(3):571–586. PMID: 39250328; PMCID: PMC11808706."
+  - text: "Lendaro E, Van der Sluis CK, Hermansson L, Bunketorp-Käll L, Burger H, Keesom E, Widehammar C, Munoz-Novoa M, McGuire BE, O’Reilly P, Earley EJ, Iqbal S, Kristoffersen MB, Stockselius A, Gudmundson L, Hill W, Diers M, Turner KL, Weiss T, Ortiz-Catalan M. Extended reality used in the treatment of phantom limb pain: a multicenter, double-blind, randomized controlled trial. Pain. 2025;166(3):571–586. PMID: 39250328; PMCID: PMC11808706."
     doi: "10.1097/j.pain.0000000000003384"
   - text: "Lendaro E, Hermansson L, Burger H, Van der Sluis CK, McGuire BE, Pilch M, et al. Phantom motor execution as a treatment for phantom limb pain: protocol of an international, double-blind, randomised controlled clinical trial. BMJ Open. 2018;8(7):e021039."
     doi: "10.1136/bmjopen-2017-021039"
@@ -117,7 +119,7 @@ The only comparison protected by randomisation is PME versus PMI, and it is null
 
 ### 2. The headline figure depends on the scale
 
-‘64–68%’ refers to PRI, that is, to the number and severity of pain descriptors, not to intensity. On NRS the reduction at the end of treatment was 44.0% (PME) and 31.1% (PMI). At six months, NRS intensity had fallen by only 0.44 points in the PME arm and had risen by 0.13 points in the PMI arm compared with baseline. Time-weighted pain distribution (WPD) was also close to baseline (5.9% and 3.7%), whereas PRI remained 42–45% lower.
+‘64–68%’ refers to PRI, that is, to the number and severity of pain descriptors, not to intensity. On NRS the reduction at the end of treatment was 44.0% (PME) and 31.1% (PMI). At six months, NRS intensity had fallen by only 0.44 points in the PME arm and had risen by 0.13 points in the PMI arm compared with baseline. The Weighted Pain Distribution (WPD) was also close to baseline (5.9% and 3.7%), whereas PRI remained 42–45% lower.
 
 In my reading, what changed most durably was *how* participants described their pain rather than *how strong* it was. PRI was pre-specified as the primary outcome, so this is not a question of analytic honesty. But a reader will easily take ‘pain fell by two thirds’ to mean a fall in intensity, and the data do not show that.
 

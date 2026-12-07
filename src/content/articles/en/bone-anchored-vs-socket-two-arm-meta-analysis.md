@@ -6,7 +6,7 @@ section: prosthetics
 pubDate: 2026-11-22
 confidence: low
 studyType: "Critical appraisal of a systematic review and meta-analysis (Tan Sue Wei et al., 2026; PROSPERO CRD420251137214): 12 cross-sectional two-arm studies; GRADE certainty of evidence very low to low"
-limitations: "The appraisal is based on the open-access full text of the review (CC BY 4.0). Data from individual primary studies are reported as given in the review's tables; the primary papers were not appraised separately. Biomechanical explanations are mechanistic reasoning and are labelled as such in the text."
+limitations: "The appraisal is based on the open-access full text of the review (CC BY 4.0). Data from individual primary studies are reported as given in the review’s tables; the primary papers were not appraised separately. Biomechanical explanations are mechanistic reasoning and are labelled as such in the text."
 tags: ["osseointegration", "direct skeletal attachment", "transfemoral amputation", "meta-analysis", "critical appraisal"]
 terms:
   - { uk: "протез із кістковою фіксацією", en: "bone-anchored prosthesis, BAP" }
@@ -20,6 +20,11 @@ terms:
   - { uk: "межі куксоприймача", en: "socket trim lines" }
   - { uk: "ширина кроку", en: "step width" }
   - { uk: "остеоперцепція", en: "osseoperception" }
+  - { uk: "тест «Встань і йди» на час", en: "Timed Up and Go, TUG" }
+  - { uk: "опитувальник для осіб із трансфеморальною ампутацією", en: "Questionnaire for Persons with a Transfemoral Amputation, Q-TFA" }
+  - { uk: "шкала впевненості в утриманні рівноваги під час повсякденної діяльності", en: "Activities-specific Balance Confidence scale, ABC" }
+  - { uk: "опитувальник мобільності з протезом", en: "Prosthetic Mobility Questionnaire, PMQ 2.0" }
+  - { uk: "міжнародний реєстр протоколів систематичних оглядів", en: "PROSPERO" }
 references:
   - text: "Tan Sue Wei J, Low WX, Bretherton C. Clinical outcomes of bone-anchored versus socket-suspended prostheses in individuals with transfemoral amputation: a systematic review and meta-analysis of two-arm comparative studies. Orthop Surg. 2026;18(8):1545–1562. PMID: 42390277; PMCID: PMC13399259."
     doi: "10.1111/os.70369"
@@ -70,7 +75,7 @@ The authors of the 2026 review explain the greater range of motion differently, 
 
 **Step width.** A wider base of support is a classic compensation in transfemoral prosthesis users: the femur shifts within the soft tissues inside the socket, and the medial wall presses into the perineal region. With direct skeletal attachment the femur is rigidly coupled to the prosthesis, so the need for this compensation may decrease.
 
-Here I differ from the authors in emphasis. They interpret a narrower step as something that may enhance stability. Biomechanically, in my view, it is more accurate to say that a narrower step indicates less need to widen the base of support, rather than being an independent source of stability.
+Here I differ from the authors in emphasis. They interpret a narrower step as something that may enhance stability. Biomechanically, in my view, a narrower step is better read as a sign of less need to widen the base of support than as an independent source of stability.
 
 **Osseoperception.** Soft tissue and the liner act as a low-pass filter: they damp high-frequency vibration before it reaches the bone. A titanium fixture attached directly to bone transmits vibration with less attenuation. This is consistent with the finding of Häggström et al.: bone-anchored prosthesis users detected vibration at 125 and 250 Hz better, whereas there was no difference at lower frequencies. Where exactly this sensation originates, and whether it improves balance, has not been established; the review authors also consider the clinical significance of this result unclear.
 
@@ -188,7 +193,7 @@ The underlying idea – comparing independent groups rather than before-and-afte
 
 *This is my personal interpretation of the data, not a clinical guideline.*
 
-In my personal view, this review does not diminish osseointegration; it clarifies where it belongs. I see it as a solution for people for whom a socket does not work, not an ‘upgrade’ for someone who already walks well with one. Before referral, therefore, the team should document that socket options have genuinely been exhausted; I proposed a minimum documentation set in [my analysis of the state pilot project](../state-funded-osseointegration-ukraine/).
+In my view, this review does not diminish osseointegration; it clarifies where it belongs. I see it as a solution for people for whom a socket does not work, not an ‘upgrade’ for someone who already walks well with one. Before referral, therefore, the team should document that socket options have genuinely been exhausted; I proposed a minimum documentation set in [my analysis of the state pilot project](../state-funded-osseointegration-ukraine/).
 
 It is just as important to be honest with the patient about expectations. These data do not promise better TUG or gait speed than with a well-fitted socket. As I see it, the possible gains lie elsewhere: greater hip range of motion, more comfortable sitting, osseoperception and freedom from socket–skin interface problems. They have to be weighed against a permanent stoma and the risk of infection.
 

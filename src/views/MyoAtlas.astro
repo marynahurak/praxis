@@ -222,7 +222,7 @@ const SEC_SHORT = SEC_SHORT_L[lang];
           {Object.entries(D.muscles).map(([k, m]: [string, any]) => (
             <article class="card-x card-m" data-card={k} hidden>
               <p class="role-badge"></p>
-              <h2 class="card-h">{tx(m.name)}{m.syn && <span class="syn"> ({tx(m.syn)})</span>}</h2>
+              <h2 class="card-h">{tx(m.name)}{m.syn && tx(m.syn) && <span class="syn"> ({tx(m.syn)})</span>}</h2>
               <p class="latin">{m.latin}{lang === 'uk' && <span class="en-n"> · {m.name.en}</span>}</p>
               {m.schematic && <p class="schem-note">{ui.schematic}</p>}
               <div class="card-actions">

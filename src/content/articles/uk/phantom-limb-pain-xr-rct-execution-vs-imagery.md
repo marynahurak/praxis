@@ -27,6 +27,8 @@ terms:
   - { uk: "регресія до середнього", en: "regression to the mean" }
   - { uk: "викривлене подання результатів", en: "spin" }
   - { uk: "терапевтичний альянс", en: "therapeutic alliance" }
+  - { uk: "загальне враження пацієнта про зміну стану", en: "Patient Global Impression of Change, PGIC" }
+  - { uk: "відношення шансів", en: "odds ratio, OR" }
 references:
   - text: "Lendaro E, Van der Sluis CK, Hermansson L, Bunketorp-Käll L, Burger H, Keesom E, Widehammar C, Munoz-Novoa M, McGuire BE, O'Reilly P, Earley EJ, Iqbal S, Kristoffersen MB, Stockselius A, Gudmundson L, Hill W, Diers M, Turner KL, Weiss T, Ortiz-Catalan M. Extended reality used in the treatment of phantom limb pain: a multicenter, double-blind, randomized controlled trial. Pain. 2025;166(3):571–586. PMID: 39250328; PMCID: PMC11808706."
     doi: "10.1097/j.pain.0000000000003384"

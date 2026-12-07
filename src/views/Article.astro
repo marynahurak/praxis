@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import ConfidenceBadge from '../components/ConfidenceBadge.astro';
 import Icon from '../components/Icon.astro';
+import { glossaryDef } from '../data/glossary';
 import { CATEGORIES, CONFIDENCE, CONFIDENCE_KEYS, EVIDENCE_LEVELS, SECTIONS, SITE, t, type Lang } from '../config';
 import { articleUrl, formatDate, getAllArticles, getArticles, inSection, langOf, localePath, readingTime, slugOf, type Article } from '../utils';
 
@@ -240,12 +241,16 @@ const jsonLd = {
             <section class="card box" aria-labelledby="terms-title">
               <h2 id="terms-title" class="eyebrow eyebrow--muted">{a.termsTitle}</h2>
               <dl class="terms">
-                {d.terms.map((term) => (
-                  <div>
-                    <dt>{lang === 'uk' ? term.uk : term.en}</dt>
-                    <dd class="mono">{lang === 'uk' ? term.en : term.uk}</dd>
-                  </div>
-                ))}
+                {d.terms.map((term) => {
+                  const def = term.def ?? glossaryDef(term.en, lang);
+                  return (
+                    <div>
+                      <dt lang={lang}>{lang === 'uk' ? term.uk : term.en}</dt>
+                      <dd class="mono eq" lang={lang === 'uk' ? 'en' : 'uk'}>{lang === 'uk' ? term.en : term.uk}</dd>
+                      {def && <dd class="def">{def}</dd>}
+                    </div>
+                  );
+                })}
               </dl>
             </section>
           )
@@ -410,6 +415,11 @@ const jsonLd = {
     .side {
       position: sticky;
       top: 24px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      padding-right: 4px;
     }
   }
   .demo {
@@ -576,6 +586,12 @@ const jsonLd = {
     margin: 2px 0 0;
     font-size: 13px;
     color: var(--muted);
+  }
+  .terms dd.def {
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-2);
   }
   .levels {
     list-style: none;

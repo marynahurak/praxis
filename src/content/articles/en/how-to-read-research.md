@@ -12,6 +12,12 @@ terms:
   - { uk: "квазіекспериментальне дослідження", en: "quasi-experimental study" }
   - { uk: "ризик систематичної похибки", en: "risk of bias" }
   - { uk: "сукупність доказів", en: "body of evidence" }
+  - { uk: "система GRADE", en: "GRADE approach" }
+  - { uk: "рівні доказовості Оксфордського центру доказової медицини", en: "Oxford CEBM Levels of Evidence" }
+  - { uk: "опитувальник мобільності користувачів протезів", en: "Prosthetic Limb Users Survey of Mobility, PLUS-M" }
+  - { uk: "опитувальник оцінювання протеза", en: "Prosthesis Evaluation Questionnaire, PEQ" }
+  - { uk: "опитування користувачів ортезів і протезів", en: "Orthotics and Prosthetics Users’ Survey, OPUS" }
+  - { uk: "шкали досвіду ампутації та протезування Трініті", en: "Trinity Amputation and Prosthesis Experience Scales, TAPES" }
 references:
   - text: "Shekelle PG, Woolf SH, Eccles M, Grimshaw J. Developing guidelines. BMJ. 1999;318(7183):593."
     doi: "10.1136/bmj.318.7183.593"
@@ -59,7 +65,7 @@ The fundamental difference is that the classic scheme ranks evidence by study de
 
 Our field relies predominantly on the lower levels of the evidence pyramid. This is not a sign of negligence but an objective reality. Randomising a prosthetic intervention and blinding participants is almost impossible; samples are small and heterogeneous; and withholding a device from a patient for the sake of a control group is unethical. Most of the evidence in our field therefore comes from cohort and comparative studies, case series and expert consensus.
 
-The conclusion is not that 'our science is poor' but the opposite: the ability to critically appraise lower-level evidence is a core professional skill for prosthetists-orthotists. This is precisely why lower-level studies, including non-experimental descriptive studies (level III), have real value when they are appraised correctly.
+The conclusion is not that 'our science is poor' but the opposite: the ability to critically appraise lower-level evidence is a core professional skill for prosthetists and orthotists. This is precisely why lower-level studies, including non-experimental descriptive studies (level III), have real value when they are appraised correctly.
 
 ## Checklist: appraising any source with five questions
 

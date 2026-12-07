@@ -33,7 +33,7 @@ export const CHANGELOG: { v: string; date: string; text: L }[] = [
     date: '2026-12-04',
     text: b(
       'Нова категорія «Ротатори зап’ястя» (пілот — електричні): Ottobock AxonRotation 9S503 і 10S17, Össur i-Limb Wrist, Fillauer MC ProWrist і MC Standard (Motor Direct). Поле «Будівельна довжина» з умовами вимірювання; 4 розбіжності в документах виробників.',
-      'New category ‘Wrist rotators’ (pilot: electric): Ottobock AxonRotation 9S503 and 10S17, Össur i-Limb Wrist, Fillauer MC ProWrist and MC Standard (Motor Direct). ‘Build length’ field with what was measured; 4 discrepancies in manufacturer documents.',
+      'New category ‘Wrist rotators’ (pilot: electric): Ottobock AxonRotation 9S503 and 10S17, Össur i-Limb Wrist, Fillauer MC ProWrist and MC Standard (Motor Direct). ‘Build length’ field specifying what was measured; 4 discrepancies in manufacturer documents.',
     ),
   },
   {
@@ -41,7 +41,7 @@ export const CHANGELOG: { v: string; date: string; text: L }[] = [
     date: '2026-12-04',
     text: b(
       'Нова категорія «Керування та електроди»: 5 систем керування (Coapt, Fillauer, Ottobock) і 6 електродів / електродних систем. Сумісність показано лише як заявлено виробником. Steeper — у черзі (немає документа на сайті виробника).',
-      'New category ‘Control & electrodes’: 5 control systems (Coapt, Fillauer, Ottobock) and 6 electrodes / electrode systems. Compatibility shown only as declared by the manufacturer. Steeper queued (no document on the manufacturer\'s site).',
+      'New category ‘Control & electrodes’: 5 control systems (Coapt, Fillauer, Ottobock) and 6 electrodes / electrode systems. Compatibility shown only as declared by the manufacturer. Steeper queued (no document on the manufacturer’s site).',
     ),
   },
   {
@@ -75,7 +75,7 @@ export const SOURCES: Source[] = [
   { id: 'covvi-tm', kind: 'mfr-doc', text: 'COVVI Ltd. The COVVI Hand – Technical Manual. CV-000918-TC, Revision 8.', url: 'https://www.covvi.com/wp-content/uploads/documents/Technical-Manual-UK.pdf' },
   { id: 'covvi-web', kind: 'mfr-web', text: 'COVVI Ltd. COVVI Hand – Technical Specifications (web page).', url: 'https://www.covvi.com/covvi-hand/product-overview/' },
   { id: 'covvi-br', kind: 'mfr-doc', text: 'COVVI Ltd. COVVI Hand – Sales Brochure. CV-000916-SL, Revision 6.', url: 'https://www.covvi.com/wp-content/uploads/documents/Sales-Brochure-UK.pdf' },
-  { id: 'esper-eh1-pdf', kind: 'mfr-doc', text: 'Esper Bionics. Esper Hand – Technical information (PDF, 3 pp.; the manufacturer\'s file name marks it as needing an update). Manufacturer document supplied to clinicians; not published online.', url: '' },
+  { id: 'esper-eh1-pdf', kind: 'mfr-doc', text: 'Esper Bionics. Esper Hand – Technical information (PDF, 3 pp.; the manufacturer’s file name marks it as needing an update). Manufacturer document supplied to clinicians; not published online.', url: '' },
   { id: 'esper-eh2-pdf', kind: 'mfr-doc', text: 'Esper Bionics. Esper Hand 2 – Technical information (PDF, 3 pp., December 2025). Manufacturer document supplied to clinicians; not published online.', url: '' },
   { id: 'esper-spec', kind: 'mfr-web', text: 'Esper Bionics. Esper Hand 2 Technical Specifications (web page, 27 Jul 2026).', url: 'https://www.esperbionics.com/blog/esper-hand-2-technical-specifications' },
   { id: 'ossur-cat', kind: 'mfr-doc', text: 'Össur. i-Limb Quantum – catalogue pages, Össur Touch Solutions (en-US).', url: 'https://media.ossur.com/ossur-dam/image/upload/product-documents-global/i-Limb_Quantum_Catalog_en-us.pdf' },
@@ -109,7 +109,7 @@ export const SOURCES: Source[] = [
 export type WristCat = 'qd' | 'flex' | 'lp' | 'na';
 export interface Variant {
   size: string;
-  wrist: string; // як називає виробник
+  wrist: string | L; // як називає виробник
   cat: WristCat;
   mass: number; // г, як заявлено (без рукавички, якщо не вказано інше)
   src: string[];
@@ -252,7 +252,7 @@ export const HANDS: Product[] = [
       length: { t: b('Загальна довжина кисті 183 / 195 мм; з QDW 208 / 220 мм; з SWC 190 / 204 мм (S / L)', 'Overall hand length 183 / 195 mm; with QDW 208 / 220 mm; with SWC 190 / 204 mm (S / L)'), src: ['esper-spec'] },
       opening: { t: b('78 / 100 мм (S / L)', '78 / 100 mm (S / L)'), src: ['esper-spec'] },
       grips: { t: b('8 стандартних + до 24 власних у Esper+; до 6 активних (Basic Kit)', '8 standard + up to 24 custom in Esper+; up to 6 active (Basic Kit)'), src: ['esper-spec'], flag: b('У PDF виробника (грудень 2025): «необмежена кількість власних хватів».', 'Manufacturer PDF (December 2025): ‘unlimited custom grips’.') },
-      force: { t: b('S / L: силовий (кулак) 15 / 30 Н; щипковий 6 / 12 Н; триточковий 10 / 16 Н; ключовий 4 / 9 Н. Режим Power Grip: «пляшка» 57 / 112 Н (внутрішній протокол випробувань виробника)', 'S / L: power (fist) 15 / 30 N; precision pinch 6 / 12 N; tripod 10 / 16 N; key 4 / 9 N. Power Grip mode: bottle 57 / 112 N (manufacturer\'s internal test report)'), src: ['esper-spec'] },
+      force: { t: b('S / L: силовий (кулак) 15 / 30 Н; щипковий 6 / 12 Н; триточковий 10 / 16 Н; ключовий 4 / 9 Н. Режим Power Grip: «пляшка» 57 / 112 Н (внутрішній протокол випробувань виробника)', 'S / L: power (fist) 15 / 30 N; precision pinch 6 / 12 N; tripod 10 / 16 N; key 4 / 9 N. Power Grip mode: bottle 57 / 112 N (manufacturer’s internal test report)'), src: ['esper-spec'] },
       speed: { t: b('Від розкриття до повного силового хвату 0,99 с', 'Open to full power grip 0.99 s'), src: ['esper-spec'] },
       loads: { t: b('Статичне перенесення 30 / 35 кг; динамічне 20 / 25 кг; натиск через кісточки 30 кг; один палець (динамічно) 10 кг (S / L)', 'Static carry 30 / 35 kg; dynamic 20 / 25 kg; push-down through knuckles 30 kg; single finger (dynamic) 10 kg (S / L)'), src: ['esper-spec'] },
       thumb: { t: b('Так: 2 ступені свободи, моторизоване відведення/приведення (сайт); у PDF — моторизована опозиція, пасивне перепозиціонування', 'Yes: 2 DOF, motorised abduction/adduction (website); PDF – powered opposition, passive repositioning'), src: ['esper-spec', 'esper-eh2-pdf'] },
@@ -323,7 +323,7 @@ export const HANDS: Product[] = [
       mass: { t: b('Однакова для M і L', 'Same for M and L'), src: ['ossur-cat', 'ossur-tm'] },
       length: { t: NS },
       opening: { t: NS },
-      grips: { t: b('24 запрограмовані + до 12 власних (My Grips) — разом до 36', '24 preprogrammed + up to 12 custom (My Grips) – up to 36 in total'), src: ['ossur-br', 'ossur-cat'] },
+      grips: { t: b('24 запрограмовані + до 12 власних (My Grips) — разом до 36', '24 pre-programmed + up to 12 custom (My Grips) – up to 36 in total'), src: ['ossur-br', 'ossur-cat'] },
       force: { t: b('Абсолютне значення не вказано; функції Vari-grip і Speed Boost — до +30% сили та швидкості', 'No absolute value stated; Vari-grip and Speed Boost – up to +30% force and speed'), src: ['ossur-cat'] },
       speed: { t: b('Від повного розкриття до закриття 0,8 с', 'Full open to full close 0.8 s'), src: ['ossur-tm'] },
       loads: { t: b('Кисть (статично) 40 кг (XS) / 90 кг (S–L); палець 20 кг (XS) / 48 кг (S–L)', 'Hand (static) 40 kg (XS) / 90 kg (S–L); finger 20 kg (XS) / 48 kg (S–L)'), src: ['ossur-cat'], flag: b('У технічному посібнику для XS надруковано «220 кг / 44 lb»; у каталозі — 20 кг / 44 lb.', 'The technical manual prints ‘220 kg / 44 lb’ for XS; the catalogue gives 20 kg / 44 lb.') },
@@ -378,11 +378,11 @@ export const HANDS: Product[] = [
     name: 'Michelangelo (8E500)',
     maker: 'Ottobock · AxonBus',
     note: b('Інтегрований згинальний шарнір зап’ястя (гнучкий режим AxonWrist). Для якої комплектації вказано масу, не зазначено.', 'Integrated flexion wrist joint (AxonWrist flexible mode). The configuration for the stated mass is not specified.'),
-    variants: [{ size: '7¾″', wrist: 'не вказано / not stated', cat: 'na', mass: 510, src: ['ob-m500'] }],
+    variants: [{ size: '7¾″', wrist: b('не вказано', 'not stated'), cat: 'na', mass: 510, src: ['ob-m500'] }],
     cells: {
       sizes: { t: b('Один розмір: 7¾″', 'One size: 7¾″'), src: ['ob-m500'] },
       wrists: { t: b('Інтегроване згинання зап’ястя; підходить для транскарпального, трансрадіального й трансгумерального рівнів', 'Integrated wrist flexion; for transcarpal, transradial and transhumeral fittings'), src: ['ob-m500-b2b'] },
-      mass: { t: b('510 г', '510 g'), src: ['ob-m500'] },
+      mass: { t: b('Конфігурацію зап’ястя не вказано', 'Wrist configuration not stated'), src: ['ob-m500'] },
       length: { t: NS },
       opening: { t: b('120 мм', '120 mm'), src: ['ob-m500'] },
       grips: { t: b('7 положень кисті / хватів', '7 hand positions / grips'), src: ['ob-m500-fr'] },
@@ -405,12 +405,12 @@ export const HANDS: Product[] = [
     maker: 'Ottobock',
     note: b('Документи на сторінці виробника підписано «Michelangelo hand 2». Керування — myosmart plus (до 8 електродів) або myosmart.', 'Documents on the manufacturer page are labelled ‘Michelangelo hand 2’. Control: myosmart plus (up to 8 electrodes) or myosmart.'),
     variants: [
-      { size: 'S', wrist: 'не вказано / not stated', cat: 'na', mass: 390, src: ['ob-m5'] },
-      { size: 'M', wrist: 'не вказано / not stated', cat: 'na', mass: 410, src: ['ob-m5'] },
+      { size: 'S', wrist: b('не вказано', 'not stated'), cat: 'na', mass: 390, src: ['ob-m5'] },
+      { size: 'M', wrist: b('не вказано', 'not stated'), cat: 'na', mass: 410, src: ['ob-m5'] },
     ],
     cells: {
       sizes: { t: b('S, M', 'S, M'), src: ['ob-m5'] },
-      wrists: { t: b('4 модульні зап’ястя; можливе поєднання з демпфованим згинанням', '4 modular wrists; can be combined with a dampened wrist flex'), src: ['ob-m5'] },
+      wrists: { t: b('4 модульні зап’ястя; можливе поєднання з демпфованим згинанням', '4 modular wrists; can be combined with a damped flexion wrist'), src: ['ob-m5'] },
       mass: { t: b('390 / 410 г (S / M); комплектацію зап’ястя не вказано', '390 / 410 g (S / M); wrist configuration not stated'), src: ['ob-m5'] },
       length: { t: NS },
       opening: { t: b('100 / 110 мм (S / M)', '100 / 110 mm (S / M)'), src: ['ob-m5'] },
@@ -445,7 +445,7 @@ export const HANDS: Product[] = [
       mass: { t: b('Кисть із зап’ястям відповідного типу', 'Hand with the given wrist'), src: ['taska-spec'] },
       length: { t: b('Довжина кисті: S 172 (QDW) / 168 (LP) мм; M 180 / 176 мм', 'Hand length: S 172 (QDW) / 168 (LP) mm; M 180 / 176 mm'), src: ['taska-spec'] },
       opening: { t: b('100 / 110 мм (S / M)', '100 / 110 mm (S / M)'), src: ['taska-spec'] },
-      grips: { t: b('18 запрограмованих + 5 слотів для власних', '18 preprogrammed + 5 custom slots'), src: ['taska-cmp'] },
+      grips: { t: b('18 запрограмованих + 5 слотів для власних', '18 pre-programmed + 5 custom slots'), src: ['taska-cmp'] },
       force: { t: b('Великий палець до 29 Н; палець до 23 Н', 'Thumb up to 29 N; finger up to 23 N'), src: ['taska-spec'] },
       speed: { t: b('Палець 0,7 с (120°/с); великий палець 0,52 с; ротатор великого пальця 0,55 с', 'Finger 0.7 s (120°/s); thumb 0.52 s; thumb rotator 0.55 s'), src: ['taska-spec'] },
       loads: { t: b('Максимальне навантаження для перенесення 25 кг', 'Maximum carry load 25 kg'), src: ['taska-spec'], flag: b('Попередня ревізія специфікації (E, 11-2025) і сторінка порівняння на сайті: 20 кг.', 'Earlier spec revision (E, 11-2025) and the website comparison page: 20 kg.') },
@@ -463,7 +463,7 @@ export const HANDS: Product[] = [
     id: 'vincent5',
     name: 'VINCENTevolution5',
     maker: 'Vincent Systems GmbH (DE)',
-    note: b('Технічну специфікацію виробника (PDF) отримати не вдалося; дані — з бази REHADAT і тексту виробника на OTWorld. Нижча впевненість.', 'The manufacturer\'s specification PDF could not be retrieved; data are from the REHADAT database and the manufacturer\'s OTWorld text. Lower confidence.'),
+    note: b('Технічну специфікацію виробника (PDF) отримати не вдалося; дані — з бази REHADAT і тексту виробника на OTWorld. Нижча впевненість.', 'The manufacturer’s specification PDF could not be retrieved; data are from the REHADAT database and the manufacturer’s OTWorld text. Lower confidence.'),
     massRange: { min: 400, max: 594, src: ['rehadat-v5'], note: b('400–594 г залежно від розміру й моделі; варіанти не деталізовано', '400–594 g depending on size and model; configurations not itemised') },
     variants: [],
     cells: {
@@ -565,7 +565,7 @@ export const FIELDS: { k: FieldKey; label: L; hint: L }[] = [
   { k: 'ip', label: b('Захист IP', 'IP rating'), hint: b('IEC 60529. Перша цифра — пил, друга — вода; X — не випробовували.', 'IEC 60529. First digit – dust, second – water; X – not tested.') },
   { k: 'voltage', label: b('Напруга живлення', 'Supply voltage'), hint: b('Робочий діапазон або номінал.', 'Operating range or nominal.') },
   { k: 'temp', label: b('Робоча температура', 'Operating temperature'), hint: b('Діапазон експлуатації за документацією.', 'Operating range per documentation.') },
-  { k: 'warranty', label: b('Гарантія', 'Warranty'), hint: b('Базова гарантія виробника; розширення — окремо. Умови залежать від країни й дистриб’ютора.', 'Manufacturer\'s base warranty; extensions separately. Terms vary by country and distributor.') },
+  { k: 'warranty', label: b('Гарантія', 'Warranty'), hint: b('Базова гарантія виробника; розширення — окремо. Умови залежать від країни й дистриб’ютора.', 'Manufacturer’s base warranty; extensions separately. Terms vary by country and distributor.') },
   { k: 'app', label: b('Застосунок', 'App'), hint: b('Програмне забезпечення для налаштування.', 'Configuration software.') },
 ];
 
@@ -577,7 +577,7 @@ export const DISCREPANCIES: { product: string; text: L; src: string[] }[] = [
   { product: 'COVVI Hand', src: ['covvi-tm', 'covvi-web'], text: b('Сайт виробника: «0,6 с від повного розкриття до закриття». Технічний посібник (ревізія 8) розписує за хватами: триточковий 0,4 с, ключовий 0,6 с, силовий 0,8 с. Ранніша версія посібника (2023) подавала силу силового хвату 80 Н і одну масу 570 г; чинні документи — 90 Н і масу для кожного варіанта зап’ястя.', 'Manufacturer website: ‘0.6 s full open to full close’. Technical manual (revision 8) breaks it down by grip: tripod 0.4 s, key 0.6 s, power 0.8 s. An earlier manual (2023) gave 80 N power grip and a single mass of 570 g; current documents give 90 N and a mass per wrist variant.') },
   { product: 'i-Limb Quantum', src: ['ossur-tm', 'ossur-cat'], text: b('Технічний посібник для розміру XS подає граничне навантаження на палець «220 кг / 44 lb» — фунти відповідають 20 кг, як і в каталозі. У Компараторі — 20 кг. Каталог також наводить ємність акумулятора 2000 і 1300 мА·год без прив’язки до моделей, тому ємність не включено.', 'The technical manual prints the XS finger load limit as ‘220 kg / 44 lb’ – the pounds correspond to 20 kg, as in the catalogue. The Comparator uses 20 kg. The catalogue also lists battery capacities of 2000 and 1300 mAh without mapping them to models, so capacity is omitted.') },
   { product: 'TASKA CX', src: ['taska-spec', 'taska-spec-e', 'taska-cmp'], text: b('Ревізія H специфікації (08-2026) — максимальне навантаження для перенесення 25 кг; ревізія E (11-2025) і сторінка порівняння на сайті — 20 кг. У Компараторі — найновіша ревізія (25 кг) із позначкою.', 'Spec sheet revision H (08-2026) gives a maximum carry load of 25 kg; revision E (11-2025) and the website comparison page give 20 kg. The Comparator uses the latest revision (25 kg), flagged.') },
-  { product: 'VINCENTevolution5', src: ['rehadat-v5'], text: b('Посилання на технічну специфікацію та таблицю розмірів на сайті виробника перенаправляють на файловий хостинг, недоступний для перевірки. Значення взято з бази REHADAT (вона сама позначає дані як «без гарантії») — тому впевненість нижча.', 'The specification and size-chart links on the manufacturer\'s site redirect to file hosting we could not verify. Values are taken from the REHADAT database (which itself labels the data ‘without guarantee’) – hence lower confidence.') },
+  { product: 'VINCENTevolution5', src: ['rehadat-v5'], text: b('Посилання на технічну специфікацію та таблицю розмірів на сайті виробника перенаправляють на файловий хостинг, недоступний для перевірки. Значення взято з бази REHADAT (вона сама позначає дані як «без гарантії») — тому впевненість нижча.', 'The specification and size-chart links on the manufacturer’s site redirect to file hosting we could not verify. Values are taken from the REHADAT database (which itself labels the data ‘without guarantee’) – hence lower confidence.') },
 ];
 
 export const QUEUE: { name: string; text: L }[] = [

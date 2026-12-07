@@ -25,6 +25,7 @@ const pick = <X,>(h: X, c: X, r: X, e: X): X => (isH ? h : isC ? c : isR ? r : e
 const other = lang === 'uk' ? 'en' : 'uk';
 const uk = lang === 'uk';
 const T = (x: L | null | undefined) => (x ? x[lang] : '');
+const N = (x: string | L) => (typeof x === 'string' ? x : x[lang]);
 const SRC = pick(SOURCES, CONTROL_SOURCES, ROT_SOURCES, ELB_SOURCES);
 const srcNo = Object.fromEntries(SRC.map((s, i) => [s.id, i + 1]));
 const DISC = pick(DISCREPANCIES, CONTROL_DISCREPANCIES, ROT_DISCREPANCIES, ELB_DISCREPANCIES);
@@ -67,7 +68,7 @@ const SEC_TITLE: Record<string, L> = {
   't-pow': { uk: 'Електропривод згинання', en: 'Powered flexion' },
   dict: { uk: 'Словник полів', en: 'Field dictionary' },
   disc: { uk: 'Розбіжності в документах виробників', en: 'Discrepancies in manufacturer documents' },
-  pass: { uk: 'Паспорт і методологія', en: 'Passport and methodology' },
+  pass: { uk: 'Паспорт і методологія', en: 'Tool information and methodology' },
   src: { uk: 'Джерела', en: 'Sources' },
 };
 
@@ -104,21 +105,21 @@ const ui = uk
             '«Не вказано» означає, що в доступних публічних документах значення немає. Ми не робимо наближених оцінок і не домислюємо даних.',
             'Сумісність — лише як заявлено виробником. Якщо два виробники описують ту саму пару компонентів, наводимо заяву кожного з джерелом.',
             'Пропорційне керування окремими сигналами (1–4 електроди) і розпізнавання патернів (масив до 8 електродів + алгоритм класифікації) — різні принципи. Кількість електродів не є мірою якості керування.',
-            `Смуга пропускання й мережевий фільтр залежать від версії електрода: в Україні мережева частота — 50 Гц. ⚠ і розбіжності — у розділі ${num('disc')}.`,
+            `Смуга пропускання й мережевий фільтр залежать від версії електрода: в Україні мережева частота — 50 Гц. Позначки ⚠ і розбіжності пояснено в розділі ${num('disc')}.`,
           ],
       howR: [
         'Кожна клітинка — це те, що написав виробник, із номером джерела [n]. «Не вказано» — значення немає в доступних публічних документах; ми нічого не домислюємо.',
         'Будівельну довжину виробники визначають по-різному: довжина корпусу, висота, «додатковий простір». Перш ніж порівнювати, прочитайте, що саме виміряно. Для довгої трансрадіальної залишкової кінцівки й вичленування в зап’ястку це вирішальний параметр.',
         'Ротатор може мати власний мікропроцесор або працювати лише з контролером «вище за ланцюгом» (лікоть, окремий контролер). Від цього залежить, з якою системою його можна поєднати.',
         'Швидкість і крутний момент наведено за умов виробника (напруга, холостий хід). Без спільного протоколу ці числа безпосередньо не порівнянні.',
-        `Сумісність — лише як заявлено виробником. ⚠ і розбіжності — у розділі ${num('disc')}.`,
+        `Сумісність — лише як заявлено виробником. Позначки ⚠ і розбіжності пояснено в розділі ${num('disc')}.`,
       ],
       howE: [
         'Кожна клітинка — це те, що написав виробник, із номером джерела [n]. «Не вказано» — значення немає в доступних публічних документах; ми нічого не домислюємо.',
         `Лікті розділено за джерелом згинання: механічне (тягове, гібридне, з електронним замком; розділ ${num('t-mech')}) та електропривод (розділ ${num('t-pow')}).`,
         'Граничне навантаження в заблокованому стані — це межа міцності, а не робоча вантажопідйомність. Активний підйом електроприводом виробники подають у кг, Н або Н·м — ці числа безпосередньо не порівнянні.',
         'Довжину передпліччя вимірюють від різних точок (вісь ліктя, центр ліктя, весь лікоть) — точку відліку вказано в клітинці.',
-        `Сумісність — лише як заявлено виробником. ⚠ і розбіжності — у розділі ${num('disc')}.`,
+        `Сумісність — лише як заявлено виробником. Позначки ⚠ і розбіжності пояснено в розділі ${num('disc')}.`,
       ],
       atlas: ['Механіку пропорційного керування й розпізнавання патернів, локалізацію міоточок і доказову базу пояснено в', 'атласі локалізації міоточок (Інструмент 01)'],
       show: 'Показати:',
@@ -151,7 +152,7 @@ const ui = uk
       },
       verH: 'Версія і журнал змін',
       citeH: 'Як цитувати',
-      cite: `Гурак М. Компаратор: технічна мапа компонентів протезів верхньої кінцівки${pick('', '. Категорія «Керування та електроди»', '. Категорія «Ротатори зап’ястя»', '. Категорія «Ліктьові шарніри»')}. Версія ${META.version} [Інтернет]. Praxis; 2026 [цитовано ${fmtDay(META.updated)}]. Доступно: ${pageUrl}`,
+      cite: `Гурак М. Компаратор: технічна мапа компонентів протезів верхньої кінцівки${pick('', '. Категорія «Керування та електроди»', '. Категорія «Ротатори зап’ястя»', '. Категорія «Ліктьові шарніри»')}. Версія ${META.version} [Інтернет]. Praxis; 2026 [цитовано ${fmtDay(META.updated)}]. Доступно за посиланням: ${pageUrl}`,
       accessed: 'звернення',
       toTop: 'До порівняння ↑',
     }
@@ -187,21 +188,21 @@ const ui = uk
             '‘Not stated’ means the value is absent from the public documents available. We do not estimate or fill in data.',
             'Compatibility only as declared by the manufacturer. Where two manufacturers describe the same pairing, each statement is given with its source.',
             'Proportional control by individual signals (1–4 electrodes) and pattern recognition (an array of up to 8 electrodes + a classification algorithm) are different principles. Electrode count is not a measure of control quality.',
-            `Bandwidth and mains filtering depend on the electrode version: mains frequency in Ukraine is 50 Hz. ⚠ and discrepancies are in section ${num('disc')}.`,
+            `Bandwidth and mains filtering depend on the electrode version: mains frequency in Ukraine is 50 Hz. Flags (⚠) and discrepancies are explained in section ${num('disc')}.`,
           ],
       howR: [
-        'Every cell is what the manufacturer wrote, with a source number [n]. ‘Not stated’ means the value is absent from the public documents available; we estimate nothing.',
-        'Manufacturers define build length differently: housing length, height, ‘additional space’. Read what was measured before comparing. For a long transradial residual limb or wrist disarticulation this is the deciding parameter.',
+        'Every cell is what the manufacturer wrote, with a source number [n]. ‘Not stated’ means the value is absent from the public documents available. We do not estimate or fill in data.',
+        'Manufacturers define build length differently: housing length, height, ‘additional space’. Read what was measured before comparing. For a long transradial residual limb or wrist disarticulation, this is the decisive parameter.',
         'A rotator may have its own microprocessor or work only with an ‘upstream’ controller (elbow, separate controller). This determines which system it can be combined with.',
-        'Speed and torque are given under the manufacturer\'s conditions (voltage, no load). Without a common protocol these figures are not directly comparable.',
-        `Compatibility only as declared by the manufacturer. ⚠ and discrepancies are in section ${num('disc')}.`,
+        'Speed and torque are given under the manufacturer’s conditions (voltage, no load). Without a common protocol these figures are not directly comparable.',
+        `Compatibility only as declared by the manufacturer. Flags (⚠) and discrepancies are explained in section ${num('disc')}.`,
       ],
       howE: [
-        'Every cell is what the manufacturer wrote, with a source number [n]. ‘Not stated’ means the value is absent from the public documents available; we estimate nothing.',
+        'Every cell is what the manufacturer wrote, with a source number [n]. ‘Not stated’ means the value is absent from the public documents available. We do not estimate or fill in data.',
         `Elbows are split by the source of flexion: mechanical (body-powered, hybrid, electronic lock; section ${num('t-mech')}) and powered (section ${num('t-pow')}).`,
         'The locked load limit is a strength limit, not a working lift capacity. Manufacturers give powered active lift in kg, N or N·m – these figures are not directly comparable.',
         'Forearm length is measured from different reference points (elbow axle, elbow centre, whole elbow) – the reference point is given in the cell.',
-        `Compatibility only as declared by the manufacturer. ⚠ and discrepancies are in section ${num('disc')}.`,
+        `Compatibility only as declared by the manufacturer. Flags (⚠) and discrepancies are explained in section ${num('disc')}.`,
       ],
       atlas: ['The mechanics of proportional control and pattern recognition, myosite localisation and the evidence base are explained in the', 'myosite localisation atlas (Tool 01)'],
       show: 'Show:',
@@ -225,20 +226,21 @@ const ui = uk
             : isR
               ? 'Pilot: electric wrist rotators with public manufacturer technical documentation or a manufacturer product page. Copies of documents on third-party platforms are not used. Passive rotation adapters and friction wrists – a possible separate subcategory. Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'
               : 'Elbow units for transhumeral and higher levels – body-powered, hybrid and powered – from Ottobock, Fillauer (Hosmer, Motion Control) and Steeper, with public manufacturer documentation. A manufacturer document hosted by a distributor or a trade-fair site is labelled in the source description. Order within each table is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'],
-        rules: ['Data rules', 'Source priority: manufacturer document (IFU, technical manual, spec sheet) → manufacturer web page → database or distributor (labelled). Where one manufacturer\'s documents conflict, we use the newer one and show the discrepancy. No aggregators or AI encyclopaedias. Figures are not recalculated or rounded; units as in the source. Compatibility only as declared by the manufacturer. All sources accessed on ' + fmtDay(META.accessed) + '.'],
+        rules: ['Data rules', 'Source priority: manufacturer document (IFU, technical manual, spec sheet) → manufacturer web page → database or distributor (labelled). Where one manufacturer’s documents conflict, we use the newer one and show the discrepancy. No aggregators or AI encyclopaedias. Figures are not recalculated or rounded; units as in the source. Compatibility only as declared by the manufacturer. All sources accessed on ' + fmtDay(META.accessed) + '.'],
         status: ['Status', 'Beta. No independent data audit or manufacturer feedback yet.'],
         reply: ['Right of reply', 'Manufacturers and distributors can submit corrections with a link to a public document via the contacts on the About page. Corrections are recorded in the changelog.'],
         coi: ['Conflict of interest', `The author works in the Upper Limb Prosthetics Department of the Superhumans War Trauma Center, which fits components from several manufacturers, including some listed here. The author has no financial relationships with manufacturers; manufacturers had no role in preparing the Comparator.`],
         legal: ['Names and images', 'Product names are trademarks of their owners and are used for identification only. No manufacturer photos or logos are used; all images are Praxis schematics.'],
-        lic: ['Licence', 'The Comparator\'s structure, texts and graphics: CC BY-NC-ND 4.0. Factual data belong to the manufacturers\' documentation.'],
+        lic: ['Licence', 'The Comparator’s structure, texts and graphics: CC BY-NC-ND 4.0. Factual data belong to the manufacturers’ documentation.'],
       },
       verH: 'Version and changelog',
       citeH: 'How to cite',
-      cite: `Hurak M. Comparator: a technical map of upper-limb prosthetic components${pick('', '. Category "Control & electrodes"', '. Category "Wrist rotators"', '. Category "Elbows"')}. Version ${META.version} [Internet]. Praxis; 2026 [cited ${fmtDay(META.updated)}]. Available from: ${pageUrl}`,
+      cite: `Hurak M. Comparator: a technical map of upper-limb prosthetic components${pick('', '. Category ‘Control & electrodes’', '. Category ‘Wrist rotators’', '. Category ‘Elbows’')}. Version ${META.version} [Internet]. Praxis; 2026 [cited ${fmtDay(META.updated)}]. Available from: ${pageUrl}`,
       accessed: 'accessed',
       toTop: 'Back to comparison ↑',
     };
-const pageTitle = isH ? `${ui.title}: ${ui.sub}` : `${ui.title} · ${T(catInfo.label)}: ${ui.sub}`;
+const subInline = lang === 'en' ? ui.sub.charAt(0).toLowerCase() + ui.sub.slice(1) : ui.sub;
+const pageTitle = isH ? `${ui.title}: ${subInline}` : `${ui.title} · ${T(catInfo.label)}: ${subInline}`;
 
 // ---------- mass chart geometry (hands)
 const X0 = 170, X1 = 640, MIN = 300, MAX = 720, ROW = 46, TOP = 26;
@@ -255,12 +257,12 @@ for (const tb of TABLES) {
   for (const p of tb.items) {
     if (isH) {
       const h = p as unknown as (typeof HANDS)[number];
-      for (const v of h.variants) csvRows.push([tname, h.name, h.maker, `mass_g [${v.size} / ${v.wrist}]`, String(v.mass), refs(v.src)]);
-      if (h.massRange) csvRows.push([tname, h.name, h.maker, 'mass_g [range]', `${h.massRange.min}–${h.massRange.max}`, refs(h.massRange.src)]);
+      for (const v of h.variants) csvRows.push([tname, N(h.name), h.maker, `mass_g [${v.size} / ${N(v.wrist)}]`, String(v.mass), refs(v.src)]);
+      if (h.massRange) csvRows.push([tname, N(h.name), h.maker, 'mass_g [range]', `${h.massRange.min}–${h.massRange.max}`, refs(h.massRange.src)]);
     }
     for (const f of tb.fields) {
       const c = p.cells[f.k];
-      csvRows.push([tname, p.name, p.maker, f.label.en, c?.t ? c.t[lang] : 'not stated', refs(c?.src)]);
+      csvRows.push([tname, N(p.name), p.maker, f.label.en, c?.t ? c.t[lang] : 'not stated', refs(c?.src)]);
     }
   }
 }
@@ -479,14 +481,14 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
         <div class="chips-bar" role="group" aria-label={ui.show} data-group={tb.key}>
           <span class="cb-l">{ui.show}</span>
           <button type="button" class="chip chip-all" data-all aria-pressed="true">{ui.all}</button>
-          {tb.items.map((p) => <button type="button" class="chip" data-toggle={p.id} aria-pressed="true">{p.name}</button>)}
+          {tb.items.map((p) => <button type="button" class="chip" data-toggle={p.id} aria-pressed="true">{N(p.name)}</button>)}
         </div>
         <div class="tbl-wrap card">
           <table class={`cmp ${isH ? '' : 'cmp-c'}`}>
             <thead>
               <tr>
                 <th scope="col" class="fcol">{ui.field}</th>
-                {tb.items.map((p) => <th scope="col" data-p={p.id}><span class="pn">{p.name}</span><span class="pm">{p.maker}</span></th>)}
+                {tb.items.map((p) => <th scope="col" data-p={p.id}><span class="pn">{N(p.name)}</span><span class="pm">{p.maker}</span></th>)}
               </tr>
             </thead>
             <tbody>
@@ -496,7 +498,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
                   {tb.items.map((p) => {
                     const c = p.cells[f.k];
                     const ms = (p.variants ?? []).map((v) => v.mass);
-                    const range = f.k === 'mass' && ms.length ? `${Math.min(...ms)}–${Math.max(...ms)} ${ui.g}` : '';
+                    const range = f.k === 'mass' && ms.length ? `${Math.min(...ms) === Math.max(...ms) ? Math.min(...ms) : `${Math.min(...ms)}–${Math.max(...ms)}`} ${ui.g}` : '';
                     return (
                       <td data-p={p.id} class={c?.t ? '' : 'is-ns'}>
                         {range && <strong class="mrange">{range}</strong>}
@@ -542,7 +544,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
                 const ms = p.variants.map((v) => v.mass);
                 return (
                   <g class="crow" data-p={p.id}>
-                    <text class="cl" x={X0 - 14} y={y + 4} text-anchor="end">{p.name}</text>
+                    <text class="cl" x={X0 - 14} y={y + 4} text-anchor="end">{N(p.name)}</text>
                     {p.massRange ? (
                       <g>
                         <rect x={sx(p.massRange.min)} y={y - 7} width={sx(p.massRange.max) - sx(p.massRange.min)} height="14" rx="7" fill="url(#hatch)" stroke="#8db0ff" stroke-opacity=".6" />
@@ -552,7 +554,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
                       <g>
                         <line class="rng" x1={sx(Math.min(...ms))} y1={y} x2={sx(Math.max(...ms))} y2={y} />
                         {p.variants.map((v) => (
-                          <circle cx={sx(v.mass)} cy={y} r="6" fill={CAT_COLOR[v.cat]} fill-opacity=".9" stroke="#05070b" stroke-width="1.5"><title>{`${p.name} · ${v.size} · ${v.wrist}: ${v.mass} ${ui.g}`}</title></circle>
+                          <circle cx={sx(v.mass)} cy={y} r="6" fill={CAT_COLOR[v.cat]} fill-opacity=".9" stroke="#05070b" stroke-width="1.5"><title>{`${N(p.name)} · ${v.size} · ${N(v.wrist)}: ${v.mass} ${ui.g}`}</title></circle>
                         ))}
                         <text class="cn" x={sx(Math.max(...ms)) + 10} y={y + 4}>{Math.min(...ms) === Math.max(...ms) ? Math.min(...ms) : `${Math.min(...ms)}–${Math.max(...ms)}`}</text>
                       </g>
@@ -581,7 +583,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
                   p.variants.length
                     ? p.variants.map((v) => (
                         <tr data-p={p.id}>
-                          <td>{p.name}</td><td>{v.size}</td><td>{v.wrist}</td>
+                          <td>{N(p.name)}</td><td>{v.size}</td><td>{N(v.wrist)}</td>
                           <td><i class="dot" style={`background:${CAT_COLOR[v.cat]}`}></i>{T(WRIST_CAT[v.cat]).split(' (')[0]}</td>
                           <td class="num">{v.mass}</td>
                           <td>{v.src.map((s) => <a href={`#src-${srcNo[s]}`}>[{srcNo[s]}]</a>)}</td>
@@ -589,7 +591,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
                       ))
                     : [
                         <tr data-p={p.id}>
-                          <td>{p.name}</td><td>—</td><td>—</td><td>—</td>
+                          <td>{N(p.name)}</td><td>—</td><td>—</td><td>—</td>
                           <td class="num">{p.massRange?.min}–{p.massRange?.max}</td>
                           <td>{p.massRange?.src.map((s) => <a href={`#src-${srcNo[s]}`}>[{srcNo[s]}]</a>)}</td>
                         </tr>,
@@ -625,14 +627,14 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
         ))}
       </ul>
       <h3 class="h3">{ui.queueH}</h3>
-      <ul class="queue">{QUE.map((q) => <li><b>{typeof q.name === 'string' ? q.name : T(q.name)}</b>{lang === 'uk' ? ' — ' : ' – '}{T(q.text)}</li>)}</ul>
+      <ul class="queue">{QUE.map((q) => <li><b>{N(q.name)}.</b> {T(q.text)}</li>)}</ul>
     </section>
 
     <!-- ============================================================ PASSPORT -->
     <section id="s-pass" class="sec container">
       <h2 class="hh">{num('pass')} <span>{T(SEC_TITLE.pass)}</span></h2>
       <dl class="pass card">
-        <div><dt>{uk ? 'Назва' : 'Title'}</dt><dd>{ui.title}: {ui.sub}{isH ? '' : ` · ${T(catInfo.label)}`}</dd></div>
+        <div><dt>{uk ? 'Назва' : 'Title'}</dt><dd>{ui.title}: {subInline}{isH ? '' : ` · ${T(catInfo.label)}`}</dd></div>
         <div><dt>{uk ? 'Версія' : 'Version'}</dt><dd>{META.version} · {T(META.status)} · {uk ? 'оновлено' : 'updated'} {fmtDay(META.updated)}</dd></div>
         <div><dt>{uk ? 'Авторка' : 'Author'}</dt><dd>{author.name} · <a href={SITE.orcidUrl}>ORCID {SITE.orcid}</a></dd></div>
         {Object.values(ui.pass).map(([k, v]) => <div><dt>{k}</dt><dd>{k === ui.pass.reply[0] ? <>{v} <a href={`${localePath(lang, 'about/')}#contact`}>{uk ? 'Контакти →' : 'Contacts →'}</a></> : v}</dd></div>)}

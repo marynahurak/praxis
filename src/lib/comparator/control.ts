@@ -49,7 +49,7 @@ export const CONTROL_SOURCES: Source[] = [
 
 export interface CItem {
   id: string;
-  name: string;
+  name: string | L;
   maker: string;
   note?: L;
   cells: Record<string, Cell>;
@@ -66,13 +66,13 @@ export const SYS_FIELDS: CField[] = [
   { k: 'inputs', label: b('Входи / електроди', 'Inputs / electrodes'), hint: b('Скільки й яких сигналів система приймає, за документацією.', 'How many and which signals the system accepts, per documentation.') },
   { k: 'level', label: b('Рівень протезування', 'Fitting level'), hint: b('Для яких рівнів призначено, якщо вказано.', 'Levels it is intended for, if stated.') },
   { k: 'electrodes', label: b('Електроди системи', 'System electrodes'), hint: b('Тип електродів, з якими працює система, за документацією.', 'Electrode type used with the system, per documentation.') },
-  { k: 'compat', label: b('Заявлена сумісність', 'Declared compatibility'), hint: b('Лише як заявлено виробником; Praxis сумісність не перевіряв. Перед поєднанням компонентів звіряйтеся з чинними IFU обох виробників.', 'Only as declared by the manufacturer; not verified by Praxis. Before combining components, check both manufacturers\' current IFUs.') },
+  { k: 'compat', label: b('Заявлена сумісність', 'Declared compatibility'), hint: b('Лише як заявлено виробником; Praxis сумісність не перевіряв. Перед поєднанням компонентів звіряйтеся з чинними IFU обох виробників.', 'Only as declared by the manufacturer; not verified by Praxis. Before combining components, check both manufacturers’ current IFUs.') },
   { k: 'training', label: b('Налаштування / навчання', 'Set-up / training'), hint: b('Як система «вчиться» або налаштовується.', 'How the system is trained or adjusted.') },
   { k: 'app', label: b('Застосунок / ПЗ', 'App / software'), hint: b('Програмне забезпечення для налаштування.', 'Configuration software.') },
   { k: 'power', label: b('Живлення', 'Power'), hint: b('Напруга або джерело живлення.', 'Voltage or power source.') },
   { k: 'size', label: b('Розміри / маса', 'Size / mass'), hint: b('Контролера, як заявлено.', 'Of the controller, as declared.') },
   { k: 'reg', label: b('Регуляторні записи', 'Regulatory records'), hint: b('Публічні записи, які ми знайшли (FDA 510(k), GUDID). Відсутність запису тут не означає, що його немає.', 'Public records we found (FDA 510(k), GUDID). Absence here does not mean that no record exists.') },
-  { k: 'warranty', label: b('Гарантія', 'Warranty'), hint: b('Базова гарантія виробника.', 'Manufacturer\'s base warranty.') },
+  { k: 'warranty', label: b('Гарантія', 'Warranty'), hint: b('Базова гарантія виробника.', 'Manufacturer’s base warranty.') },
 ];
 
 export const SYSTEMS: CItem[] = [
@@ -80,13 +80,13 @@ export const SYSTEMS: CItem[] = [
     id: 'coapt',
     name: 'COMPLETE CONTROL Gen2',
     maker: 'Coapt, LLC',
-    note: b('Технічний посібник виробника на офіційному сайті отримати не вдалося; копій на сторонніх платформах ми не використовували. Дані — із записів FDA і GUDID, довідника VA, сторінки дистриб’ютора та посібника TASKA.', 'We could not retrieve the manufacturer\'s handbook from its official site and did not use third-party copies. Data come from FDA and GUDID records, the VA reference model, a distributor page and the TASKA guide.'),
+    note: b('Технічний посібник виробника на офіційному сайті отримати не вдалося; копій на сторонніх платформах ми не використовували. Дані — із записів FDA і GUDID, довідника VA, сторінки дистриб’ютора та посібника TASKA.', 'We could not retrieve the manufacturer’s handbook from its official site and did not use third-party copies. Data come from FDA and GUDID records, the VA reference model, a distributor page and the TASKA guide.'),
     cells: {
       type: { t: b('Розпізнавання патернів', 'Pattern recognition'), src: ['coapt-510k-b'] },
       inputs: { t: b('8 шкірних електродів у куксоприймачі', '8 skin electrodes inside the socket'), src: ['coapt-va'] },
       level: { t: b('Лише зовнішнє протезування верхньої кінцівки; керування кистю, зап’ястям, ліктем і/або плечем', 'External upper-limb fittings only; control of hand, wrist, elbow and/or shoulder'), src: ['coapt-510k-b', 'coapt-va'] },
       electrodes: { t: b('Купольні електроди Coapt (Dome, ControlSeal) — див. таблицю електродів', 'Coapt dome electrodes (Dome, ControlSeal) – see the electrodes table'), src: ['coapt-cs'] },
-      compat: { t: b('«Більшість пристроїв провідних виробників» як plug-and-play; валідовано для конкретного переліку ліктів, зап’ясть і кистей, наведеного в посібнику користувача. TASKA заявляє роботу TASKA HandGen1/Gen2/CX з Coapt Gen1/Gen2', '‘Most major manufacturers\' devices’ as plug-and-play; validated for a specific set of elbows, wrists and hands listed in the user manual. TASKA declares that TASKA HandGen1/Gen2/CX work with Coapt Gen1/Gen2'), src: ['coapt-510k', 'taska-coapt'] },
+      compat: { t: b('«Більшість пристроїв провідних виробників» як plug-and-play; валідовано для конкретного переліку ліктів, зап’ясть і кистей, наведеного в посібнику користувача. TASKA заявляє роботу TASKA HandGen1/Gen2/CX з Coapt Gen1/Gen2', '‘Most major manufacturers’ devices’ as plug-and-play; validated for a specific set of elbows, wrists and hands listed in the user manual. TASKA declares that TASKA HandGen1/Gen2/CX work with Coapt Gen1/Gen2'), src: ['coapt-510k', 'taska-coapt'] },
       training: { t: b('Калібрування розпізнавання патернів (перевірено у стендових випробуваннях для 510(k))', 'Pattern recognition calibration (covered by the bench testing for the 510(k))'), src: ['coapt-510k-b'] },
       app: { t: b('Complete ControlRoom (настільна версія)', 'Complete ControlRoom (desktop edition)'), src: ['coapt-va'] },
       power: { t: b('Додатковий акумулятор не потрібен', 'No additional battery required'), src: ['coapt-510k'] },
@@ -158,7 +158,7 @@ export const SYSTEMS: CItem[] = [
       inputs: { t: b('ЕМГ, лінійний потенціометр, датчик сили або сенсорні панелі; кількість каналів не вказано', 'EMG, linear potentiometer, force sensor or touch pads; number of channels not stated'), src: ['fill-pc2'] },
       level: { t: NS },
       electrodes: { t: b('Передпідсилювачі Triad', 'Triad preamps'), src: ['fill-pc2'] },
-      compat: { t: b('Лише з термінальними пристроями Motor Direct (Standard); може знадобитися Wrist Feature (4010000). Несумісний із Myo/One', 'Only with Motor Direct (Standard) terminal devices; may require the Wrist Feature (4010000). not compatible with Myo/One'), src: ['fill-pc2'] },
+      compat: { t: b('Лише з термінальними пристроями Motor Direct (Standard); може знадобитися Wrist Feature (4010000). Несумісний із Myo/One', 'Only with Motor Direct (Standard) terminal devices; may require the Wrist Feature (4010000). Not compatible with Myo/One'), src: ['fill-pc2'] },
       training: { t: NS },
       app: { t: b('ПЗ входить у комплект (назву не вказано)', 'Software included (name not stated)'), src: ['fill-pc2'] },
       power: { t: b('Різні варіанти акумуляторів', 'Range of battery options'), src: ['fill-pc2'] },
@@ -182,7 +182,7 @@ export const EL_FIELDS: CField[] = [
   { k: 'seal', label: b('Герметичність', 'Sealing'), hint: b('Що виробник заявляє щодо вологи й поту. Ступінь IP — лише якщо вказано.', 'What the manufacturer declares about moisture and sweat. IP rating only if stated.') },
   { k: 'temp', label: b('Робоча температура', 'Operating temperature'), hint: b('Діапазон за документацією.', 'Range per documentation.') },
   { k: 'compat', label: b('Заявлена сумісність', 'Declared compatibility'), hint: b('Лише як заявлено виробником; Praxis сумісність не перевіряв.', 'Only as declared by the manufacturer; not verified by Praxis.') },
-  { k: 'warranty', label: b('Гарантія', 'Warranty'), hint: b('Базова гарантія виробника.', 'Manufacturer\'s base warranty.') },
+  { k: 'warranty', label: b('Гарантія', 'Warranty'), hint: b('Базова гарантія виробника.', 'Manufacturer’s base warranty.') },
 ];
 
 export const ELECTRODES: CItem[] = [
@@ -207,7 +207,7 @@ export const ELECTRODES: CItem[] = [
   },
   {
     id: 'e-13e202',
-    name: '13E202 (вакуумний куксоприймач)',
+    name: b('13E202 (вакуумний куксоприймач)', '13E202 (suction socket)'),
     maker: 'Ottobock',
     cells: {
       kind: { t: b('Електрод, вбудований в еластичну монтажну манжету', 'Electrode embedded in an elastic mounting suspension'), src: ['ob-13e202-d'] },
@@ -226,7 +226,7 @@ export const ELECTRODES: CItem[] = [
   },
   {
     id: 'e-13e400',
-    name: '13E400 / 13E401 (віддалені)',
+    name: b('13E400 / 13E401 (віддалені)', '13E400 / 13E401 (remote)'),
     maker: 'Ottobock',
     cells: {
       kind: { t: b('Віддалений електрод: 13E400 — двополюсний, 13E401 — триполюсний', 'Remote electrode: 13E400 double-pole, 13E401 triple-pole'), src: ['ob-13e400', 'ob-13e401'] },
@@ -273,13 +273,13 @@ export const ELECTRODES: CItem[] = [
       dims: { t: b('Передпідсилювач 1 × ⅝ дюйма. Кабель: ControlSeal — 254 або 457 мм; Snap — 305 мм', 'Preamplifier 1 × ⅝ in. Cable: ControlSeal 254 or 457 mm; Snap 305 mm'), src: ['fill-myo1-news', 'fill-myo1-web', 'fill-myo1-snap'], flag: b('Інша сторінка того самого виробника для Snap-версії вказує «стандартний кабель 18″» — див. розділ розбіжностей.', 'Another page from the same manufacturer gives an ‘18″ standard length cable’ for the Snap version – see discrepancies.') },
       band: { t: NS },
       mains: { t: NS },
-      gain: { t: b('Через Bluetooth у застосунку MAUI (iOS, від iOS 11); виявляє відсутність контакту електрода', 'Via Bluetooth in the MAUI app (iOS, iOS 11 or later); detects lack of electrode contact'), src: ['fill-myo1-man', 'fill-myo1-utah'] },
+      gain: { t: b('Через Bluetooth у застосунку MAUI (iOS, від iOS 11); виявляє відсутність контакту електрода', 'Via Bluetooth in the MAUI app (iOS 11 or later); detects loss of electrode contact'), src: ['fill-myo1-man', 'fill-myo1-utah'] },
       voltage: { t: b('5–20 В DC', '5–20 V DC'), src: ['fill-myo1-man'] },
       mount: { t: b('ControlSeal: стінка куксоприймача 1,9–5,5 мм. Snap: лайнер 3 або 6 мм', 'ControlSeal: socket wall 1.9–5.5 mm. Snap: 3 or 6 mm liner'), src: ['fill-myo1-man', 'fill-myo1-web', 'fill-myo1-snap'] },
       material: { t: NS },
       seal: { t: b('Передпідсилювач — «герметичний»; систему описано як «водонепроникну», ступінь IP не вказано. Посібник: з’єднання з компонентами зап’ястя й акумулятора, імовірно, не водонепроникні', 'Preamplifier described as ‘sealed’, the system as ‘waterproof’; no IP rating stated. Manual: connections to wrist components and battery are likely not waterproof'), src: ['fill-myo1-news', 'fill-myo1-man'] },
       temp: { t: b('−5…+60 °C', '−5…+60 °C'), src: ['fill-myo1-man'] },
-      compat: { t: b('Одно-, дво- й багатоканальне міоелектричне керування; Espire Elbow Pro / Hybrid — через адаптерний кабель EE-MYO-ONE. Несумісна з ProControl 2', 'Single, dual and multi-site myoelectric control; Espire Elbow Pro / Hybrid via adapter cable EE-MYO-ONE. not compatible with ProControl 2'), src: ['fill-myo1-man', 'fill-pc2'] },
+      compat: { t: b('Одно-, дво- й багатоканальне міоелектричне керування; Espire Elbow Pro / Hybrid — через адаптерний кабель EE-MYO-ONE. Несумісна з ProControl 2', 'Single, dual and multi-site myoelectric control; Espire Elbow Pro / Hybrid via adapter cable EE-MYO-ONE. Not compatible with ProControl 2'), src: ['fill-myo1-man', 'fill-pc2'] },
       warranty: { t: b('12 міс. від постачання', '12 months from delivery'), src: ['fill-myo1-man', 'fill-myo1-web'] },
     },
   },
@@ -292,13 +292,13 @@ export const ELECTRODES: CItem[] = [
       dims: { t: b('Передпідсилювач 40 × 16 × 10 мм; масу не вказано', 'Preamplifier 40 × 16 × 10 mm; mass not stated'), src: ['fill-triad'] },
       band: { t: NS },
       mains: { t: b('Заявлено придушення радіочастотних завад і завад 50–60 Гц', 'High RF and 50–60 Hz interference rejection declared'), src: ['fill-triad'] },
-      gain: { t: b('Гвинт у пронумерованому кільці (викрутка); рекомендовано тримати якомога нижче', 'Screw within a numbered ring (screwdriver); keep as low as possible'), src: ['fill-triad'] },
+      gain: { t: b('Гвинт у пронумерованому кільці (викрутка); рекомендовано тримати якомога нижче', 'Adjustment screw within a numbered ring (screwdriver); gain should be kept as low as possible'), src: ['fill-triad'] },
       voltage: { t: NS },
       mount: { t: b('4 варіанти: урівень (силіконова втулка, вакуумні куксоприймачі), поверхнево (тимчасово), Snap на лайнері (3 / 6 мм), віддалено', '4 options: flush (silicone grommet, suction sockets), surface (temporary), Snap on liner (3 / 6 mm), remote'), src: ['fill-triad'] },
       material: { t: NS },
       seal: { t: NS },
       temp: { t: NS },
-      compat: { t: b('Комплекти U3/U3+ (5-pin), ProControl 2 (9-pin), ProPlus (3-pin); приймає 3-контактний плоский кабель «типу Otto Bock»', 'U3/U3+ (5-pin), ProControl 2 (9-pin) and ProPlus (3-pin) kits; accepts Otto Bock-style 3-pin ribbon cable'), src: ['fill-triad'] },
+      compat: { t: b('Комплекти U3/U3+ (5-pin), ProControl 2 (9-pin), ProPlus (3-pin); приймає 3-контактний плоский кабель «типу Ottobock»', 'U3/U3+ (5-pin), ProControl 2 (9-pin) and ProPlus (3-pin) kits; accepts an Ottobock-style 3-pin ribbon cable'), src: ['fill-triad'] },
       warranty: { t: NS },
     },
   },
@@ -309,6 +309,6 @@ export const CONTROL_DISCREPANCIES: { product: string; text: L; src: string[] }[
 ];
 
 export const CONTROL_QUEUE: { name: string; text: L }[] = [
-  { name: 'Steeper ELEC50 / ELEC60', text: b('Технічного документа на офіційному сайті виробника не знайдено (лише копії на сторонніх платформах і сторінки дистриб’юторів). Додамо, щойно буде документ виробника.', 'No technical document on the manufacturer\'s official site (only third-party copies and distributor pages). Will be added once a manufacturer document is available.') },
+  { name: 'Steeper ELEC50 / ELEC60', text: b('Технічного документа на офіційному сайті виробника не знайдено (лише копії на сторонніх платформах і сторінки дистриб’юторів). Додамо, щойно буде документ виробника.', 'No technical document on the manufacturer’s official site (only third-party copies and distributor pages). Will be added once a manufacturer document is available.') },
   { name: 'Össur, Esper, Vincent, TASKA', text: b('Налаштування міосигналів у цих системах виконують застосунки кистей (див. категорію «Кисті», поле «Застосунок»). Окремі електроди додамо після перевірки документів виробників.', 'Myo-signal settings for these systems are handled by the hand apps (see ‘Hands’, App field). Separate electrodes will be added after checking manufacturer documents.') },
 ];

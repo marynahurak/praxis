@@ -5,7 +5,7 @@ category: news
 section: prosthetics
 pubDate: 2026-09-28
 studyType: "News item based on a University of Utah press release"
-limitations: "The results of the take-home trial have not yet been published in a peer-reviewed journal; this account is based on the research team's press release."
+limitations: "The results of the take-home trial have not yet been published in a peer-reviewed journal; this account is based on the research team’s press release."
 tags: ["LUKE Arm", "neural interface", "sensory feedback"]
 terms:
   - { uk: "прямий нервовий інтерфейс", en: "direct nerve interface" }

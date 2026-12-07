@@ -17,6 +17,7 @@ terms:
   - { uk: "розширена фізіологічна пропріоцепція", en: "extended physiological proprioception, EPP" }
   - { uk: "гачковий хват", en: "hook grip" }
   - { uk: "кінчиковий хват", en: "tip pinch" }
+  - { uk: "Саутгемптонська процедура оцінювання кисті", en: "Southampton Hand Assessment Procedure, SHAP" }
 references:
   - text: "Segil JL, Pulver B, Huddle S, Weir RFff, Sliker L. The Point Digit II: mechanical design and testing of a ratcheting prosthetic finger. Mil Med. 2021;186(Suppl 1)."
     url: "https://scholar.colorado.edu/downloads/w0892c466"

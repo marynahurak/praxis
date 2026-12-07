@@ -72,7 +72,7 @@ The price is a percutaneous stoma – a permanently open door between the extern
   - University Hospital of Kharkiv National Medical University;
   - Cherkasy Regional Hospital.
 
-Neither the [procedure](https://www.kmu.gov.ua/npas/deiaki-pytannia-realizatsii-eksperymentalnoho-proektu-shchodo-oplaty-posluh-poviazanykh-s1095070926) nor the Ministry's public explanation sets requirements for the training of prosthetists-orthotists or specifies assessment instruments. They contain only general wording such as 'functional capacity' and 'quality of life', and for the remaining conditions the procedure refers to Ministry of Health Order No. 873 of 26 May 2025. The pilot project covers [25 patients](https://www.kmu.gov.ua/npas/deiaki-pytannia-realizatsii-eksperymentalnoho-proektu-shchodo-oplaty-posluh-poviazanykh-s1095070926) in 2026; at an estimated system cost of UAH 1.2 million, this amounts to UAH 30 million.
+Neither the [procedure](https://www.kmu.gov.ua/npas/deiaki-pytannia-realizatsii-eksperymentalnoho-proektu-shchodo-oplaty-posluh-poviazanykh-s1095070926) nor the Ministry's public explanation sets requirements for the training of prosthetists/orthotists or specifies assessment instruments. They contain only general wording such as 'functional capacity' and 'quality of life', and for the remaining conditions the procedure refers to Ministry of Health Order No. 873 of 26 May 2025. The pilot project covers [25 patients](https://www.kmu.gov.ua/npas/deiaki-pytannia-realizatsii-eksperymentalnoho-proektu-shchodo-oplaty-posluh-poviazanykh-s1095070926) in 2026; at an estimated system cost of UAH 1.2 million, this amounts to UAH 30 million.
 
 ### Study design
 
@@ -105,7 +105,7 @@ This is a [retrospective cohort study of 49 veterans of the Russian–Ukrainian 
 
 ## Implications for the MDT
 
-**For prosthetists-orthotists.** A report stating that socket-based fitting is not feasible should not be a formality. I propose a minimum documentation package:
+**For prosthetists/orthotists.** A report stating that socket-based fitting is not feasible should not be a formality. I propose a minimum documentation package:
 
 - the number of sockets fabricated, and the types of liners and suspension systems;
 - documented wear time;

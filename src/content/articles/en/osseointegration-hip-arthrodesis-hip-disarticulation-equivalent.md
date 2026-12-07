@@ -27,6 +27,8 @@ terms:
   - { uk: "асептичне розхитування", en: "aseptic loosening" }
   - { uk: "перипротезний перелом", en: "periprosthetic fracture" }
   - { uk: "остеоперцепція", en: "osseoperception" }
+  - { uk: "інформаційна система вимірювання результатів, повідомлених пацієнтом", en: "Patient-Reported Outcomes Measurement Information System, PROMIS" }
+  - { uk: "опитувальник LD-SRS для деформацій кінцівок", en: "Limb Deformity–Scoliosis Research Society score, LD-SRS" }
 references:
   - text: "Page BJ, Fothergill I, Kenton JO, Reif T, Hoellwarth JS, Rozbruch SR. Osseointegration Limb Replacement in a Patient with Hip Disarticulation Equivalent: A Case Report. JBJS Case Connect. 2026;16(4):e26.00259. PMID: 43071813; PMCID: PMC13787541. Licence CC BY-NC-ND 4.0."
     doi: "10.2106/JBJS.CC.26.00259"

@@ -21,7 +21,8 @@ const articles = defineCollection({
     studyType: z.string().optional(),
     limitations: z.string().optional(),
     tags: z.array(z.string()).default([]),
-    terms: z.array(z.object({ uk: z.string(), en: z.string() })).default([]),
+    // def — власне визначення для цієї статті (інакше береться з src/data/glossary.ts за англійським терміном).
+    terms: z.array(z.object({ uk: z.string(), en: z.string(), def: z.string().optional() })).default([]),
     question: z.string().optional(),
     references: z
       .array(
