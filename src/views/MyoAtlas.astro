@@ -1,7 +1,7 @@
 ---
 // Повноекранна інтерактивна мапа «Атласу локалізації міоточок та конфігурації sEMG-електродів».
 // Тексти й дані — src/lib/myomap.ts та src/data/myomap.json; поведінка — src/scripts/myomap-client.ts.
-// Анатомія: BodyParts3D © DBCLS, CC BY 4.0 (атрибуція обов'язкова — див. рядок у нижній панелі мапи).
+// Анатомія: BodyParts3D © DBCLS, CC BY 4.0 (атрибуція обов’язкова — див. рядок у нижній панелі мапи).
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { type Lang } from '../config';
@@ -22,7 +22,7 @@ const SHORT: Record<string, { uk: string; en: string }> = {
   int: { uk: 'Інтегрований', en: 'Integrated' },
   suction: { uk: 'Вакуумний', en: 'Suction' },
   remote: { uk: 'Віддалений', en: 'Remote' },
-  dome: { uk: 'Куполи', en: 'Domes' },
+  dome: { uk: 'Купольні', en: 'Domes' },
 };
 const ROLE_KEYS = ['primary', 'secondary', 'caution', 'conditional', 'deep', 'context'];
 // шкала: найбільший «круглий» відрізок, що займає не більше 28% ширини схеми

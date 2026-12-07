@@ -10,7 +10,7 @@ terms:
   - { uk: "рандомізоване контрольоване дослідження (РКД)", en: "randomised controlled trial, RCT" }
   - { uk: "метааналіз", en: "meta-analysis" }
   - { uk: "квазіекспериментальне дослідження", en: "quasi-experimental study" }
-  - { uk: "систематична похибка", en: "risk of bias" }
+  - { uk: "ризик систематичної похибки", en: "risk of bias" }
   - { uk: "сукупність доказів", en: "body of evidence" }
 references:
   - text: "Shekelle PG, Woolf SH, Eccles M, Grimshaw J. Developing guidelines. BMJ. 1999;318(7183):593."
@@ -25,29 +25,29 @@ Every day we come across statements such as 'a study has shown…', 'the manufac
 
 ## Levels of evidence
 
-**Ia** — meta-analysis of randomised controlled trials (RCTs).
+**Ia** – meta-analysis of randomised controlled trials (RCTs).
 
-**Ib** — at least one RCT.
+**Ib** – at least one RCT.
 
-**IIa** — at least one well-designed controlled study without randomisation.
+**IIa** – at least one well-designed controlled study without randomisation.
 
-**IIb** — at least one well-designed quasi-experimental study of another type.
+**IIb** – at least one well-designed quasi-experimental study of another type.
 
-**III** — well-designed non-experimental descriptive studies: comparative studies, correlation studies and case-control studies.
+**III** – well-designed non-experimental descriptive studies: comparative studies, correlation studies and case-control studies.
 
-**IV** — expert committee reports, or the opinions or clinical experience of respected authorities.
+**IV** – expert committee reports, or the opinions or clinical experience of respected authorities.
 
 ## Grades of recommendation
 
 The AHCPR classification (1992) distinguishes three grades:
 
-**A** (levels Ia, Ib) — recommendations are based on good-quality, consistent studies that include at least one RCT.
+**A** (levels Ia, Ib) – recommendations are based on good-quality, consistent studies that include at least one RCT.
 
-**B** (levels IIa, IIb, III) — recommendations are based on well-conducted non-randomised studies.
+**B** (levels IIa, IIb, III) – recommendations are based on well-conducted non-randomised studies.
 
-**C** (level IV) — recommendations are made in the absence of directly applicable studies of good quality.
+**C** (level IV) – recommendations are made in the absence of directly applicable studies of good quality.
 
-*Sources: levels of evidence — Shekelle PG, Woolf SH, Eccles M, Grimshaw J. Developing guidelines. BMJ. 1999;318(7183):593. Grades of recommendation A–C — classification of the US Agency for Health Care Policy and Research (AHCPR, 1992).*
+*Sources: levels of evidence – Shekelle PG, Woolf SH, Eccles M, Grimshaw J. Developing guidelines. BMJ. 1999;318(7183):593. Grades of recommendation A–C – classification of the US Agency for Health Care Policy and Research (AHCPR, 1992).*
 
 ## How relevant is this hierarchy today?
 

@@ -62,7 +62,7 @@ const SEC_TITLE: Record<string, L> = {
   variants: { uk: 'Варіанти комплектації', en: 'Configurations' },
   't-sys': { uk: 'Системи керування', en: 'Control systems' },
   't-el': { uk: 'Електроди', en: 'Electrodes' },
-  't-rot': { uk: 'Електричні ротатори зап\'ястя', en: 'Electric wrist rotators' },
+  't-rot': { uk: 'Електричні ротатори зап’ястя', en: 'Electric wrist rotators' },
   't-mech': { uk: 'Механічне згинання (тягові, гібридні, з електронним замком)', en: 'Mechanical flexion (body-powered, hybrid, electronic lock)' },
   't-pow': { uk: 'Електропривод згинання', en: 'Powered flexion' },
   dict: { uk: 'Словник полів', en: 'Field dictionary' },
@@ -76,14 +76,14 @@ const ui = uk
       code: 'Praxis · Інструмент 03',
       title: 'Компаратор',
       sub: 'Технічна мапа компонентів протезів верхньої кінцівки',
-      lead: 'Заявлені виробниками характеристики, зведені в одну систему координат: кожне значення — з посиланням на документ, кожна розбіжність — на виду. Це не рейтинг і не каталог: тут немає «найкращого», є лише те, що виробник написав, і умови, за яких він це виміряв.',
+      lead: 'Заявлені виробниками характеристики, зведені в одну систему координат: кожне значення — з посиланням на документ, кожна розбіжність — на видноті. Це не рейтинг і не каталог: тут немає «найкращого», є лише те, що виробник написав, і умови, за яких він це виміряв.',
       back: 'Інструменти',
       spec: isH
         ? [['Категорія', 'Кисті'], ['Моделей · варіантів', `${HANDS.length} · ${nVariants}`], ['Джерела', `${SRC.length} документів і сторінок`], ['Дані станом на', fmtDay(META.accessed)]]
         : isC
           ? [['Категорія', 'Керування та електроди'], ['Систем · електродів', `${SYSTEMS.length} · ${ELECTRODES.length}`], ['Джерела', `${SRC.length} документів і записів`], ['Дані станом на', fmtDay(META.accessed)]]
           : isR
-            ? [['Категорія', 'Ротатори зап\'ястя'], ['Електричних ротаторів', `${ROTATORS.length}`], ['Джерела', `${SRC.length} документів і сторінок`], ['Дані станом на', fmtDay(META.accessed)]]
+            ? [['Категорія', 'Ротатори зап’ястя'], ['Електричних ротаторів', `${ROTATORS.length}`], ['Джерела', `${SRC.length} документів і сторінок`], ['Дані станом на', fmtDay(META.accessed)]]
             : [['Категорія', 'Ліктьові шарніри'], ['Механічних · з електроприводом', `${MECH.length} · ${POWERED.length}`], ['Джерела', `${SRC.length} документів і сторінок`], ['Дані станом на', fmtDay(META.accessed)]],
       noteH: 'Перш ніж користуватися',
       note: isH
@@ -94,64 +94,64 @@ const ui = uk
       how: isH
         ? [
             'Кожна клітинка — це те, що написав виробник, із номером джерела [n]. Натисніть номер, щоб перейти до документа.',
-            '«Не вказано» означає, що в доступних публічних документах значення немає. Ми не оцінюємо й не добудовуємо дані.',
-            `⚠ позначає розбіжність між документами одного виробника. Пояснення — в розділі ${num('disc')}.`,
-            'Довжину, силу хвату й швидкість виробники вимірюють по-різному. Порівнювати ці числа напряму не можна — читайте умови в клітинці.',
-            `Маса залежить від зап'ястя: та сама кисть зі швидкознімним, фрикційним чи згинальним зап'ястям важить по-різному (див. ${num('mass')}).`,
+            '«Не вказано» означає, що в доступних публічних документах значення немає. Ми не робимо наближених оцінок і не домислюємо даних.',
+            `⚠ позначає розбіжність між документами одного виробника. Пояснення — у розділі ${num('disc')}.`,
+            'Довжину, силу хвату й швидкість виробники вимірюють по-різному. Порівнювати ці числа безпосередньо не можна — читайте умови в клітинці.',
+            `Маса залежить від зап’ястя: та сама кисть зі швидкознімним, фрикційним чи згинальним зап’ястям важить по-різному (див. ${num('mass')}).`,
           ]
         : [
             'Кожна клітинка — це те, що написав виробник (або що зазначено в публічному регуляторному записі), із номером джерела [n].',
-            '«Не вказано» означає, що в доступних публічних документах значення немає. Ми не оцінюємо й не добудовуємо дані.',
+            '«Не вказано» означає, що в доступних публічних документах значення немає. Ми не робимо наближених оцінок і не домислюємо даних.',
             'Сумісність — лише як заявлено виробником. Якщо два виробники описують ту саму пару компонентів, наводимо заяву кожного з джерелом.',
             'Пропорційне керування окремими сигналами (1–4 електроди) і розпізнавання патернів (масив до 8 електродів + алгоритм класифікації) — різні принципи. Кількість електродів не є мірою якості керування.',
             `Смуга пропускання й мережевий фільтр залежать від версії електрода: в Україні мережева частота — 50 Гц. ⚠ і розбіжності — у розділі ${num('disc')}.`,
           ],
       howR: [
-        'Кожна клітинка — це те, що написав виробник, із номером джерела [n]. «Не вказано» — значення немає в доступних публічних документах; ми нічого не оцінюємо.',
-        'Будівельну довжину виробники визначають по-різному: довжина корпусу, висота, «додатковий простір». Перш ніж порівнювати, прочитайте, що саме виміряно. Для довгої трансрадіальної залишкової кінцівки й вичленування в зап\'ястку це вирішальний параметр.',
+        'Кожна клітинка — це те, що написав виробник, із номером джерела [n]. «Не вказано» — значення немає в доступних публічних документах; ми нічого не домислюємо.',
+        'Будівельну довжину виробники визначають по-різному: довжина корпусу, висота, «додатковий простір». Перш ніж порівнювати, прочитайте, що саме виміряно. Для довгої трансрадіальної залишкової кінцівки й вичленування в зап’ястку це вирішальний параметр.',
         'Ротатор може мати власний мікропроцесор або працювати лише з контролером «вище за ланцюгом» (лікоть, окремий контролер). Від цього залежить, з якою системою його можна поєднати.',
-        'Швидкість і крутний момент наведено за умов виробника (напруга, холостий хід). Без спільного протоколу ці числа не порівнювані напряму.',
+        'Швидкість і крутний момент наведено за умов виробника (напруга, холостий хід). Без спільного протоколу ці числа безпосередньо не порівнянні.',
         `Сумісність — лише як заявлено виробником. ⚠ і розбіжності — у розділі ${num('disc')}.`,
       ],
       howE: [
-        'Кожна клітинка — це те, що написав виробник, із номером джерела [n]. «Не вказано» — значення немає в доступних публічних документах; ми нічого не оцінюємо.',
+        'Кожна клітинка — це те, що написав виробник, із номером джерела [n]. «Не вказано» — значення немає в доступних публічних документах; ми нічого не домислюємо.',
         `Лікті розділено за джерелом згинання: механічне (тягове, гібридне, з електронним замком; розділ ${num('t-mech')}) та електропривод (розділ ${num('t-pow')}).`,
-        'Граничне навантаження в заблокованому стані — це межа міцності, а не робоча вантажопідйомність. Активний підйом електроприводом виробники подають у кг, Н або Н·м — ці числа напряму не порівнювані.',
+        'Граничне навантаження в заблокованому стані — це межа міцності, а не робоча вантажопідйомність. Активний підйом електроприводом виробники подають у кг, Н або Н·м — ці числа безпосередньо не порівнянні.',
         'Довжину передпліччя вимірюють від різних точок (вісь ліктя, центр ліктя, весь лікоть) — точку відліку вказано в клітинці.',
         `Сумісність — лише як заявлено виробником. ⚠ і розбіжності — у розділі ${num('disc')}.`,
       ],
-      atlas: ['Механіку пропорційного керування й розпізнавання патернів, локалізацію міоточок і доказову базу пояснено в', 'Атласі міографії (Інструмент 01)'],
+      atlas: ['Механіку пропорційного керування й розпізнавання патернів, локалізацію міоточок і доказову базу пояснено в', 'атласі локалізації міоточок (Інструмент 01)'],
       show: 'Показати:',
       all: 'Усі',
       field: 'Параметр',
       ns: 'не вказано',
       g: 'г',
-      massAxis: 'Маса кисті із зап\'ястям, г',
+      massAxis: 'Маса кисті із зап’ястям, г',
       rangeNote: 'діапазон без деталізації',
-      vHead: ['Модель', 'Розмір', 'Зап\'ястя', 'Категорія', 'Маса, г', 'Джерело'],
+      vHead: ['Модель', 'Розмір', 'Зап’ястя', 'Категорія', 'Маса, г', 'Джерело'],
       csv: 'Завантажити дані (CSV)',
-      fHead: ['Поле', 'Що означає і як читати'],
+      fHead: ['Поле', 'Що означає й як читати'],
       discLead: 'Ми не виправляємо документи виробників мовчки. Нижче — розбіжності, знайдені під час збирання даних, і рішення, яке ухвалено в Компараторі.',
       queueH: 'У черзі',
       pass: {
         purpose: ['Призначення', 'Порівняльний довідник заявлених технічних характеристик компонентів протезів верхньої кінцівки для фахівців. Освітній ресурс, не інструмент підтримки клінічних рішень для конкретного пацієнта.'],
         incl: ['Критерії включення', isH
-          ? 'Багатоартикуляційні міоелектричні кисті, з якими працюють фахівці в Україні (дорослі моделі, а також дитячо-юнацька). Модель включаємо, якщо є технічна документація виробника — публічна або надана фахівцям (такі документи позначено). Порядок — алфавітний. Включення не є рекомендацією; відсутність моделі не є оцінкою.'
+          ? 'Багатосуглобові міоелектричні кисті, з якими працюють фахівці в Україні (дорослі моделі, а також дитячо-юнацька). Модель включаємо, якщо є технічна документація виробника — публічна або надана фахівцям (такі документи позначено). Порядок — алфавітний. Включення не є рекомендацією; відсутність моделі не є оцінкою.'
           : isC
             ? 'Системи керування й електроди для міоелектричних протезів верхньої кінцівки, з якими працюють фахівці в Україні. Позицію включаємо, якщо є технічна документація виробника або публічний регуляторний запис (FDA 510(k), GUDID — позначено як «база даних»). Копії документів на сторонніх платформах не використовуємо. Порядок — алфавітний. Включення не є рекомендацією; відсутність позиції не є оцінкою.'
             : isR
-              ? 'Пілот: електричні ротатори зап\'ястя, для яких є публічна технічна документація або сторінка продукту виробника. Копії документів на сторонніх платформах не використовуємо. Пасивні ротаційні адаптери й фрикційні зап\'ястя — можлива окрема підкатегорія. Порядок — алфавітний. Включення не є рекомендацією; відсутність позиції не є оцінкою.'
-              : 'Ліктьові шарніри для трансгумерального рівня й вище — тягові, гібридні та з електроприводом — Ottobock, Fillauer (Hosmer, Motion Control) і Steeper, для яких є публічна документація виробника. Документ виробника, розміщений у дистриб\'ютора або на сайті виставки, позначено в описі джерела. Порядок у межах таблиці — алфавітний. Включення не є рекомендацією; відсутність позиції не є оцінкою.'],
-        rules: ['Правила даних', 'Пріоритет джерел: документ виробника (IFU, технічний посібник, специфікація) → сторінка виробника → база даних або дистриб\'ютор (позначено). Якщо документи одного виробника суперечать, беремо новіший і показуємо розбіжність. Агрегатори й ШІ-енциклопедії не використовуємо. Числа не перераховуємо й не округлюємо; одиниці — як у джерелі. Сумісність — лише як заявлено виробником. Дата звернення до всіх джерел — ' + fmtDay(META.accessed) + '.'],
-        status: ['Статус', 'Бета. Незалежна перевірка даних і зворотний зв\'язок від виробників ще не проводились.'],
-        reply: ['Право на відповідь', 'Виробники й дистриб\'ютори можуть надіслати виправлення з посиланням на публічний документ — через контакти на сторінці «Про Praxis». Виправлення фіксуються в журналі змін.'],
+              ? 'Пілот: електричні ротатори зап’ястя, для яких є публічна технічна документація або сторінка продукту виробника. Копії документів на сторонніх платформах не використовуємо. Пасивні ротаційні адаптери й фрикційні зап’ястя — можлива окрема підкатегорія. Порядок — алфавітний. Включення не є рекомендацією; відсутність позиції не є оцінкою.'
+              : 'Ліктьові шарніри для трансгумерального рівня й вище — тягові, гібридні та з електроприводом — Ottobock, Fillauer (Hosmer, Motion Control) і Steeper, для яких є публічна документація виробника. Документ виробника, розміщений у дистриб’ютора або на сайті виставки, позначено в описі джерела. Порядок у межах таблиці — алфавітний. Включення не є рекомендацією; відсутність позиції не є оцінкою.'],
+        rules: ['Правила даних', 'Пріоритет джерел: документ виробника (IFU, технічний посібник, специфікація) → сторінка виробника → база даних або дистриб’ютор (позначено). Якщо документи одного виробника суперечать, беремо новіший і показуємо розбіжність. Агрегатори й ШІ-енциклопедії не використовуємо. Числа не перераховуємо й не округлюємо; одиниці — як у джерелі. Сумісність — лише як заявлено виробником. Дата звернення до всіх джерел — ' + fmtDay(META.accessed) + '.'],
+        status: ['Статус', 'Бета. Незалежної перевірки даних ще не проведено; зворотного зв’язку від виробників ще не отримано.'],
+        reply: ['Право на відповідь', 'Виробники й дистриб’ютори можуть надіслати виправлення з посиланням на публічний документ — через контакти на сторінці «Про Praxis». Виправлення фіксуються в журналі змін.'],
         coi: ['Конфлікт інтересів', `Авторка працює у відділенні протезування верхніх кінцівок Superhumans War Trauma Center, де застосовують компоненти різних виробників, зокрема частину представлених тут. Авторка не має фінансових відносин із виробниками; виробники не брали участі в підготовці Компаратора.`],
         legal: ['Назви та зображення', 'Назви продуктів — торговельні марки їхніх власників і вжиті лише для ідентифікації. Фото й логотипи виробників не використовуються; усі зображення — схеми Praxis.'],
         lic: ['Ліцензія', 'Структура, тексти й графіка Компаратора — CC BY-NC-ND 4.0. Фактичні дані належать до документації виробників.'],
       },
       verH: 'Версія і журнал змін',
       citeH: 'Як цитувати',
-      cite: `Гурак М. Компаратор: технічна мапа компонентів протезів верхньої кінцівки${pick('', '. Категорія «Керування та електроди»', '. Категорія «Ротатори зап\'ястя»', '. Категорія «Ліктьові шарніри»')}. Версія ${META.version} [Інтернет]. Praxis; 2026 [цитовано ${fmtDay(META.updated)}]. Доступно: ${pageUrl}`,
+      cite: `Гурак М. Компаратор: технічна мапа компонентів протезів верхньої кінцівки${pick('', '. Категорія «Керування та електроди»', '. Категорія «Ротатори зап’ястя»', '. Категорія «Ліктьові шарніри»')}. Версія ${META.version} [Інтернет]. Praxis; 2026 [цитовано ${fmtDay(META.updated)}]. Доступно: ${pageUrl}`,
       accessed: 'звернення',
       toTop: 'До порівняння ↑',
     }
@@ -159,7 +159,7 @@ const ui = uk
       code: 'Praxis · Tool 03',
       title: 'Comparator',
       sub: 'A technical map of upper-limb prosthetic components',
-      lead: 'Manufacturer-declared specifications brought into one frame of reference: every value linked to its document, every discrepancy in plain view. This is neither a ranking nor a catalogue: there is no "best" here, only what the manufacturer wrote and the conditions under which it was measured.',
+      lead: 'Manufacturer-declared specifications brought into one frame of reference: every value linked to its document, every discrepancy in plain view. This is neither a ranking nor a catalogue: there is no ‘best’ here, only what the manufacturer wrote and the conditions under which it was measured.',
       back: 'Tools',
       spec: isH
         ? [['Category', 'Hands'], ['Models · configurations', `${HANDS.length} · ${nVariants}`], ['Sources', `${SRC.length} documents and pages`], ['Data as of', fmtDay(META.accessed)]]
@@ -177,33 +177,33 @@ const ui = uk
       how: isH
         ? [
             'Every cell is what the manufacturer wrote, with a source number [n]. Select the number to go to the document.',
-            '"Not stated" means the value is absent from the public documents available. We do not estimate or fill in data.',
+            '‘Not stated’ means the value is absent from the public documents available. We do not estimate or fill in data.',
             `⚠ marks a discrepancy between documents from the same manufacturer. Explanations are in section ${num('disc')}.`,
-            'Manufacturers measure length, grip force and speed differently. These figures cannot be compared directly — read the conditions in the cell.',
+            'Manufacturers measure length, grip force and speed differently. These figures cannot be compared directly – read the conditions in the cell.',
             `Mass depends on the wrist: the same hand with a quick-disconnect, friction or flexion wrist weighs differently (see ${num('mass')}).`,
           ]
         : [
             'Every cell is what the manufacturer wrote (or what a public regulatory record states), with a source number [n].',
-            '"Not stated" means the value is absent from the public documents available. We do not estimate or fill in data.',
+            '‘Not stated’ means the value is absent from the public documents available. We do not estimate or fill in data.',
             'Compatibility only as declared by the manufacturer. Where two manufacturers describe the same pairing, each statement is given with its source.',
             'Proportional control by individual signals (1–4 electrodes) and pattern recognition (an array of up to 8 electrodes + a classification algorithm) are different principles. Electrode count is not a measure of control quality.',
             `Bandwidth and mains filtering depend on the electrode version: mains frequency in Ukraine is 50 Hz. ⚠ and discrepancies are in section ${num('disc')}.`,
           ],
       howR: [
-        'Every cell is what the manufacturer wrote, with a source number [n]. "Not stated" means the value is absent from the public documents available; we estimate nothing.',
-        'Manufacturers define build length differently: housing length, height, "additional space". Read what was measured before comparing. For a long transradial residual limb or wrist disarticulation this is the deciding parameter.',
-        'A rotator may have its own microprocessor or work only with an "upstream" controller (elbow, separate controller). This determines which system it can be combined with.',
+        'Every cell is what the manufacturer wrote, with a source number [n]. ‘Not stated’ means the value is absent from the public documents available; we estimate nothing.',
+        'Manufacturers define build length differently: housing length, height, ‘additional space’. Read what was measured before comparing. For a long transradial residual limb or wrist disarticulation this is the deciding parameter.',
+        'A rotator may have its own microprocessor or work only with an ‘upstream’ controller (elbow, separate controller). This determines which system it can be combined with.',
         'Speed and torque are given under the manufacturer\'s conditions (voltage, no load). Without a common protocol these figures are not directly comparable.',
         `Compatibility only as declared by the manufacturer. ⚠ and discrepancies are in section ${num('disc')}.`,
       ],
       howE: [
-        'Every cell is what the manufacturer wrote, with a source number [n]. "Not stated" means the value is absent from the public documents available; we estimate nothing.',
+        'Every cell is what the manufacturer wrote, with a source number [n]. ‘Not stated’ means the value is absent from the public documents available; we estimate nothing.',
         `Elbows are split by the source of flexion: mechanical (body-powered, hybrid, electronic lock; section ${num('t-mech')}) and powered (section ${num('t-pow')}).`,
-        'The locked load limit is a strength limit, not a working lift capacity. Manufacturers give powered active lift in kg, N or N·m — these figures are not directly comparable.',
-        'Forearm length is measured from different reference points (elbow axle, elbow centre, whole elbow) — the reference point is given in the cell.',
+        'The locked load limit is a strength limit, not a working lift capacity. Manufacturers give powered active lift in kg, N or N·m – these figures are not directly comparable.',
+        'Forearm length is measured from different reference points (elbow axle, elbow centre, whole elbow) – the reference point is given in the cell.',
         `Compatibility only as declared by the manufacturer. ⚠ and discrepancies are in section ${num('disc')}.`,
       ],
-      atlas: ['The mechanics of proportional control and pattern recognition, myosite localisation and the evidence base are explained in the', 'Myography atlas (Tool 01)'],
+      atlas: ['The mechanics of proportional control and pattern recognition, myosite localisation and the evidence base are explained in the', 'myosite localisation atlas (Tool 01)'],
       show: 'Show:',
       all: 'All',
       field: 'Parameter',
@@ -219,12 +219,12 @@ const ui = uk
       pass: {
         purpose: ['Purpose', 'A comparative reference of declared technical specifications of upper-limb prosthetic components for professionals. An educational resource, not a decision-support tool for an individual patient.'],
         incl: ['Inclusion criteria', isH
-          ? 'Multi-articulating myoelectric hands used by professionals in Ukraine (adult models and one paediatric/youth model). A model is included if manufacturer technical documentation exists — public or supplied to clinicians (such documents are labelled). Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'
+          ? 'Multi-articulating myoelectric hands used by professionals in Ukraine (adult models and one paediatric/youth model). A model is included if manufacturer technical documentation exists – public or supplied to clinicians (such documents are labelled). Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'
           : isC
-            ? 'Control systems and electrodes for myoelectric upper-limb prostheses used by professionals in Ukraine. An item is included if manufacturer technical documentation or a public regulatory record exists (FDA 510(k), GUDID — labelled "database"). Copies of documents on third-party platforms are not used. Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'
+            ? 'Control systems and electrodes for myoelectric upper-limb prostheses used by professionals in Ukraine. An item is included if manufacturer technical documentation or a public regulatory record exists (FDA 510(k), GUDID – labelled ‘database’). Copies of documents on third-party platforms are not used. Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'
             : isR
-              ? 'Pilot: electric wrist rotators with public manufacturer technical documentation or a manufacturer product page. Copies of documents on third-party platforms are not used. Passive rotation adapters and friction wrists — a possible separate subcategory. Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'
-              : 'Elbow units for transhumeral and higher levels — body-powered, hybrid and powered — from Ottobock, Fillauer (Hosmer, Motion Control) and Steeper, with public manufacturer documentation. A manufacturer document hosted by a distributor or a trade-fair site is labelled in the source description. Order within each table is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'],
+              ? 'Pilot: electric wrist rotators with public manufacturer technical documentation or a manufacturer product page. Copies of documents on third-party platforms are not used. Passive rotation adapters and friction wrists – a possible separate subcategory. Order is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'
+              : 'Elbow units for transhumeral and higher levels – body-powered, hybrid and powered – from Ottobock, Fillauer (Hosmer, Motion Control) and Steeper, with public manufacturer documentation. A manufacturer document hosted by a distributor or a trade-fair site is labelled in the source description. Order within each table is alphabetical. Inclusion is not a recommendation; absence is not an assessment.'],
         rules: ['Data rules', 'Source priority: manufacturer document (IFU, technical manual, spec sheet) → manufacturer web page → database or distributor (labelled). Where one manufacturer\'s documents conflict, we use the newer one and show the discrepancy. No aggregators or AI encyclopaedias. Figures are not recalculated or rounded; units as in the source. Compatibility only as declared by the manufacturer. All sources accessed on ' + fmtDay(META.accessed) + '.'],
         status: ['Status', 'Beta. No independent data audit or manufacturer feedback yet.'],
         reply: ['Right of reply', 'Manufacturers and distributors can submit corrections with a link to a public document via the contacts on the About page. Corrections are recorded in the changelog.'],
@@ -287,7 +287,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
         </div>
         <figure class="hero-art">
           {isH ? (
-            <svg viewBox="0 0 360 330" role="img" aria-label={uk ? 'Узагальнена схема протезної кисті з позначенням довжини, ширини долоні, розкриття та інтерфейсу зап\'ястя' : 'Generic prosthetic hand schematic showing length, palm width, opening and wrist interface'}>
+            <svg viewBox="0 0 360 330" role="img" aria-label={uk ? 'Узагальнена схема протезної кисті з позначенням довжини, ширини долоні, розкриття та інтерфейсу зап’ястя' : 'Generic prosthetic hand schematic showing length, palm width, opening and wrist interface'}>
               <defs>
                 <linearGradient id="cxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db0ff" stop-opacity=".22" /><stop offset="1" stop-color="#2756b8" stop-opacity=".06" /></linearGradient>
                 <marker id="cxa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8db0ff" /></marker>
@@ -353,7 +353,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
               </g>
               <g class="td" fill="url(#cxg2)" stroke="#8db0ff" stroke-width="1.4"><rect x="340" y="140" width="28" height="46" rx="8" /><line x1="349" y1="140" x2="349" y2="128" /><line x1="359" y1="140" x2="359" y2="124" /></g>
               <g class="lbl">
-                <text x="84" y="22" text-anchor="middle" class="t">{uk ? 'пропорційне · 2 сайти' : 'proportional · 2 sites'}</text>
+                <text x="84" y="22" text-anchor="middle" class="t">{uk ? 'пропорційне · 2 канали' : 'proportional · 2 sites'}</text>
                 <text x="84" y="174" text-anchor="middle" class="t2">{uk ? 'розпізнавання патернів · 8' : 'pattern recognition · 8'}</text>
                 <text x="271" y="149" text-anchor="middle" class="s">{uk ? 'контролер' : 'controller'}</text>
                 <text x="354" y="204" text-anchor="middle" class="s">TD</text>
@@ -362,7 +362,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
               </g>
             </svg>
           ) : isR ? (
-            <svg viewBox="0 0 380 330" role="img" aria-label={uk ? 'Узагальнена схема: електричний ротатор між ламінаційним кільцем гільзи передпліччя та швидкознімним зап\'ястям кисті; позначено будівельну довжину L і напрямок пронації та супінації' : 'Generic schematic: an electric rotator between the forearm socket lamination ring and the quick-disconnect wrist of the hand; build length L and the direction of pronation and supination are marked'}>
+            <svg viewBox="0 0 380 330" role="img" aria-label={uk ? 'Узагальнена схема: електричний ротатор між ламінаційним кільцем куксоприймача передпліччя та швидкознімним зап’ястям кисті; позначено будівельну довжину L і напрямок пронації та супінації' : 'Generic schematic: an electric rotator between the forearm socket lamination ring and the quick-disconnect wrist of the hand; build length L and the direction of pronation and supination are marked'}>
               <defs>
                 <linearGradient id="cxg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db0ff" stop-opacity=".22" /><stop offset="1" stop-color="#2756b8" stop-opacity=".06" /></linearGradient>
                 <marker id="cxa3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8db0ff" /></marker>
@@ -392,16 +392,16 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
               <g class="lbl">
                 <text x="206" y="84" text-anchor="middle">L</text>
                 <text x="206" y="66" text-anchor="middle" class="s">{uk ? 'будівельна довжина' : 'build length'}</text>
-                <text x="80" y="240" text-anchor="middle" class="s">{uk ? 'гільза передпліччя' : 'forearm socket'}</text>
+                <text x="80" y="240" text-anchor="middle" class="s">{uk ? 'куксоприймач передпліччя' : 'forearm socket'}</text>
                 <text x="153" y="110" text-anchor="middle" class="s">{uk ? 'кільце' : 'ring'}</text>
                 <text x="258" y="222" text-anchor="middle" class="t">QD</text>
                 <text x="312" y="232" text-anchor="middle" class="s">{uk ? 'кисть' : 'hand'}</text>
                 <text x="206" y="276" text-anchor="middle" class="t2">{uk ? 'пронація / супінація' : 'pronation / supination'}</text>
-                <text x="206" y="300" text-anchor="middle" class="s">{uk ? 'контролер: вбудований або «вище за ланцюгом»' : 'controller: built-in or "upstream"'}</text>
+                <text x="206" y="300" text-anchor="middle" class="s">{uk ? 'контролер: вбудований або «вище за ланцюгом»' : 'controller: built-in or ‘upstream’'}</text>
               </g>
             </svg>
           ) : (
-            <svg viewBox="0 0 380 330" role="img" aria-label={uk ? 'Узагальнена схема ліктьового шарніра: гільза плеча, поворотний диск (ротація над ліктем), вісь ліктя з замком або приводом, передпліччя; позначено діапазон згинання θ і довжину передпліччя F від осі' : 'Generic elbow schematic: upper-arm socket, turntable (rotation above the elbow), elbow axle with lock or drive, forearm; flexion range θ and forearm length F from the axle are marked'}>
+            <svg viewBox="0 0 380 330" role="img" aria-label={uk ? 'Узагальнена схема ліктьового шарніра: куксоприймач плеча, поворотний диск (ротація над ліктем), вісь ліктя із замком або приводом, передпліччя; позначено діапазон згинання θ і довжину передпліччя F від осі' : 'Generic elbow schematic: upper-arm socket, turntable (rotation above the elbow), elbow axle with lock or drive, forearm; flexion range θ and forearm length F from the axle are marked'}>
               <defs>
                 <linearGradient id="cxg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db0ff" stop-opacity=".22" /><stop offset="1" stop-color="#2756b8" stop-opacity=".06" /></linearGradient>
                 <marker id="cxa5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8db0ff" /></marker>
@@ -424,7 +424,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
                 <line x1="334" y1="176" x2="334" y2="212" stroke-dasharray="3 3" />
               </g>
               <g class="lbl">
-                <text x="170" y="60" class="s">{uk ? 'гільза плеча' : 'upper-arm socket'}</text>
+                <text x="170" y="60" class="s">{uk ? 'куксоприймач плеча' : 'upper-arm socket'}</text>
                 <text x="164" y="112" class="t">{uk ? 'поворотний диск' : 'turntable'}</text>
                 <text x="164" y="127" class="s">{uk ? 'ротація над ліктем' : 'rotation above the elbow'}</text>
                 <text x="272" y="165" text-anchor="middle" class="s">{uk ? 'передпліччя' : 'forearm'}</text>
@@ -441,8 +441,8 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
             : isC
               ? (uk ? 'Схема Praxis: шлях сигналу від поверхневих електродів до контролера й термінального пристрою (TD). Узагальнено; розташування електродів — умовне, не клінічна рекомендація.' : 'Praxis schematic: the signal path from surface electrodes to the controller and terminal device (TD). Generic; electrode positions are illustrative, not a clinical recommendation.')
               : isR
-                ? (uk ? 'Схема Praxis: ротатор між ламінаційним кільцем гільзи та швидкознімним зап\'ястям (QD) кисті. L — будівельна довжина, яку ротатор займає в передпліччі. Узагальнено, не конкретний продукт.' : 'Praxis schematic: the rotator sits between the socket lamination ring and the quick-disconnect (QD) wrist of the hand. L is the build length the rotator occupies in the forearm. Generic, not a specific product.')
-                : (uk ? 'Схема Praxis: що вимірюють поля категорії — діапазон згинання θ, довжину передпліччя F від осі, фіксацію на осі, ротацію над ліктем. Узагальнено, не конкретний продукт.' : 'Praxis schematic: what the category fields measure — flexion range θ, forearm length F from the axle, locking at the axle, rotation above the elbow. Generic, not a specific product.')}</figcaption>
+                ? (uk ? 'Схема Praxis: ротатор між ламінаційним кільцем куксоприймача передпліччя та швидкознімним зап’ястям (QD) кисті. L — будівельна довжина, яку ротатор займає в передпліччі. Узагальнено, не конкретний продукт.' : 'Praxis schematic: the rotator sits between the socket lamination ring and the quick-disconnect (QD) wrist of the hand. L is the build length the rotator occupies in the forearm. Generic, not a specific product.')
+                : (uk ? 'Схема Praxis: що вимірюють поля категорії — діапазон згинання θ, довжину передпліччя F від осі, фіксацію на осі, ротацію над ліктем. Узагальнено, не конкретний продукт.' : 'Praxis schematic: what the category fields measure – flexion range θ, forearm length F from the axle, locking at the axle, rotation above the elbow. Generic, not a specific product.')}</figcaption>
         </figure>
         <dl class="spec">{ui.spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <div class="note"><p class="note-h">{ui.noteH}</p><p>{ui.note}</p></div>
@@ -566,7 +566,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
               {(Object.keys(WRIST_CAT) as WristCat[]).map((k) => <span><i style={`background:${CAT_COLOR[k]}`}></i>{T(WRIST_CAT[k])}</span>)}
               <span><i class="hatch"></i>{uk ? 'лише діапазон (без варіантів)' : 'range only (no configurations)'}</span>
             </figcaption>
-            <p class="chart-note">{uk ? 'Наведіть на точку, щоб побачити розмір і зап\'ястя. Маса — як заявлено виробником; TASKA CX має вбудоване згинання в усіх варіантах. Довжину на графіку не показано: виробники визначають її по-різному.' : 'Hover a point to see size and wrist. Mass as declared by the manufacturer; TASKA CX has built-in flexion in every variant. Length is not plotted: manufacturers define it differently.'}</p>
+            <p class="chart-note">{uk ? 'Наведіть на точку, щоб побачити розмір і зап’ястя. Маса — як заявлено виробником; TASKA CX має вбудоване згинання в усіх варіантах. Довжину на графіку не показано: виробники визначають її по-різному.' : 'Hover a point to see size and wrist. Mass as declared by the manufacturer; TASKA CX has built-in flexion in every variant. Length is not plotted: manufacturers define it differently.'}</p>
           </figure>
         </section>
 
@@ -625,7 +625,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
         ))}
       </ul>
       <h3 class="h3">{ui.queueH}</h3>
-      <ul class="queue">{QUE.map((q) => <li><b>{q.name}</b> — {T(q.text)}</li>)}</ul>
+      <ul class="queue">{QUE.map((q) => <li><b>{typeof q.name === 'string' ? q.name : T(q.name)}</b>{lang === 'uk' ? ' — ' : ' – '}{T(q.text)}</li>)}</ul>
     </section>
 
     <!-- ============================================================ PASSPORT -->
@@ -638,7 +638,7 @@ const eight = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => ell(84, 238, 58, 4
         {Object.values(ui.pass).map(([k, v]) => <div><dt>{k}</dt><dd>{k === ui.pass.reply[0] ? <>{v} <a href={`${localePath(lang, 'about/')}#contact`}>{uk ? 'Контакти →' : 'Contacts →'}</a></> : v}</dd></div>)}
       </dl>
       <h3 class="h3">{ui.verH}</h3>
-      <ul class="log">{CHANGELOG.map((c) => <li><span class="mono">v{c.v} · {fmtDay(c.date)}</span> — {T(c.text)}</li>)}</ul>
+      <ul class="log">{CHANGELOG.map((c) => <li><span class="mono">v{c.v} · {fmtDay(c.date)}</span>{lang === 'uk' ? ' — ' : ' – '}{T(c.text)}</li>)}</ul>
       <h3 class="h3">{ui.citeH}</h3>
       <p class="cite mono">{ui.cite}</p>
     </section>

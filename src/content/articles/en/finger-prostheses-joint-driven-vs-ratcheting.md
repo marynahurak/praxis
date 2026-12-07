@@ -1,5 +1,5 @@
 ---
-title: "A finger that moves or a finger that holds? Naked Prosthetics and Point Designs — and why the brand is not the point"
+title: "A finger that moves or a finger that holds? Naked Prosthetics and Point Designs – and why the brand is not the point"
 description: "There are no head-to-head studies of two widely used mechanical systems for partial hand amputation. There is, however, an answer to a different question: which control principle suits a particular hand."
 category: discussion
 section: prosthetics
@@ -10,7 +10,7 @@ limitations: "No head-to-head comparisons of the systems were identified. The av
 tags: ["partial hand amputation", "finger prostheses", "Naked Prosthetics", "Point Designs"]
 terms:
   - { uk: "часткова ампутація кисті", en: "partial hand amputation, PHA" }
-  - { uk: "п'ястково-фаланговий суглоб", en: "metacarpophalangeal joint, MCP" }
+  - { uk: "п’ястково-фаланговий суглоб", en: "metacarpophalangeal joint, MCP" }
   - { uk: "проксимальний міжфаланговий суглоб", en: "proximal interphalangeal joint, PIP" }
   - { uk: "протез пальця з приводом від суглоба", en: "joint-driven body-powered digit" }
   - { uk: "пасивний палець із храповим механізмом", en: "passive ratcheting digit" }
@@ -77,7 +77,7 @@ It resembles the ratchet of a winch: the mechanism holds a load that the muscles
 | Amputation level | Active residual joint | Options |
 |---|---|---|
 | Middle or distal phalanx (II–V), functional PIP | Yes | PIPDriver |
-| Proximal phalanx (II–V), functional MCP, sufficient length for the ring | Yes | MCPDriver or Point Partial (amputation near the PIP) — **this is where the real choice arises** |
+| Proximal phalanx (II–V), functional MCP, sufficient length for the ring | Yes | MCPDriver or Point Partial (amputation near the PIP) – **this is where the real choice arises** |
 | At the MCP level or more proximal (II–V) | No | Point Digit / Digit Mini, GripLock |
 | Thumb, proximal phalanx, functional MCP | Yes | ThumbDriver |
 
@@ -113,7 +113,7 @@ Tellingly, Naked Prosthetics also makes the passive GripLock: even the manufactu
 
 **Population context**
 
-- **Silicone prosthesis** (n = 42): hand function on the SHAP barely changed. Tip pinch strength decreased from 40.4 to 34.4 (p = 0.029), whereas power grip strength did not change ([Kuret et al., 2016](https://doi.org/10.1177/0309364615596064)).
+- **Silicone prosthesis** (n = 42): hand function on the SHAP barely changed. Mean tip pinch strength decreased from 40.4 to 34.4 (units are not given in the paper's table; p = 0.029), whereas power grip strength did not change ([Kuret et al., 2016](https://doi.org/10.1177/0309364615596064)).
 - **Employment:** fewer than half of people with partial hand amputation returned to the same job; fewer than a third regularly wore a silicone prosthesis at work ([Burger et al., 2007](https://doi.org/10.1080/09638280701320763)).
 - **Prosthetic provision** (n = 60): among those who attended hand therapy, only 37.1% received a prosthesis. The mean DASH score was 50.3, and 25% of patients subsequently developed finger stiffness ([Allen et al., PSRC 2026 abstract](https://zenodo.org/records/20088337)).
 - **Psychological burden** (n = 305): compared with more proximal levels of limb loss, partial hand amputation was associated with higher odds of pain interfering with daily life and of a positive PTSD screen ([Kearns et al., 2018](https://pubmed.ncbi.nlm.nih.gov/29553789/)). For patients with combat injuries, this is a clinical priority in its own right.

@@ -67,7 +67,7 @@
    "v": "2.1.1",
    "date": "2026-11-22",
    "text": {
-    "uk": "Виправлення даних: у 3D-моделі сітка довгого долонного м'яза містить і долонний апоневроз, який раніше враховувався як черевце. Апоневроз позначено як сухожилкову зону (зону слабкого сигналу), а рекомендоване місце на передній поверхні передпліччя перенесено з долоні на черевце м'яза в проксимальній третині передпліччя. Логіка вибору місць і критерії оцінки не змінилися.",
+    "uk": "Виправлення даних: у 3D-моделі сітка довгого долонного м’яза містить і долонний апоневроз, який раніше враховувався як черевце. Апоневроз позначено як сухожилкову зону (зону слабкого сигналу), а рекомендоване місце на передній поверхні передпліччя перенесено з долоні на черевце м’яза в проксимальній третині передпліччя. Логіка вибору місць і критерії оцінювання не змінилися.",
     "en": "Data correction: in the 3D model, the palmaris longus mesh also contains the palmar aponeurosis, which had been treated as muscle belly. The aponeurosis is now marked as a tendinous (weak-signal) zone, and the recommended site on the anterior forearm has moved from the palm to the muscle belly in the proximal third of the forearm. The site-selection logic and evaluation criteria are unchanged."
    }
   },
@@ -75,7 +75,7 @@
    "v": "2.1.0",
    "date": "2026-11-22",
    "text": {
-    "uk": "Окрема повноекранна інтерактивна мапа; сторінка-довідник у новому дизайні; симулятор із чотирма хватами та перемиканням коскороченням (Kerver et al., 2023); масштабна лінійка на кожній проєкції й зрізі; паспорт методології, журнал змін і ліцензія CC BY-NC-ND 4.0.",
+    "uk": "Окрема повноекранна інтерактивна мапа; сторінка-довідник у новому дизайні; симулятор із чотирма хватами та перемиканням хватів одночасним скороченням м’язів (Kerver et al., 2023); масштабна лінійка на кожній проєкції й зрізі; паспорт методології, журнал змін і ліцензія CC BY-NC-ND 4.0.",
     "en": "Separate full-screen interactive map; redesigned guide page; simulator with four grips and co-contraction switching (Kerver et al., 2023); scale bar on every view and section; methodology passport, changelog and CC BY-NC-ND 4.0 licence."
    }
   },
@@ -83,7 +83,7 @@
    "v": "2.0.0",
    "date": "2026-11-22",
    "text": {
-    "uk": "Анатомічний атлас на основі 3D-моделі BodyParts3D: реальні м'язи й кістки, шість поперечних зрізів, сухожилкові зони, електроди в масштабі з автоматичною оцінкою розміщення, розділи про слабкий сигнал, енергоефективність і сигнальний ланцюг.",
+    "uk": "Анатомічний атлас на основі 3D-моделі BodyParts3D: реальні м’язи й кістки, шість поперечних зрізів, сухожилкові зони, електроди в масштабі з автоматичною оцінкою розміщення, розділи про слабкий сигнал, енергоефективність і сигнальний ланцюг.",
     "en": "Anatomical atlas based on the BodyParts3D model: real muscles and bones, six cross-sections, tendinous zones, true-scale electrodes with automatic placement feedback, sections on weak signal, energy efficiency and the signal chain."
    }
   },
@@ -91,7 +91,7 @@
    "v": "1.0.0",
    "date": "2026-11-22",
    "text": {
-    "uk": "Перша публікація: схематична мапа м'язів для чотирьох рівнів ампутації з режимами прямого керування, розпізнавання патернів і TMR.",
+    "uk": "Перша публікація: схематична мапа м’язів для чотирьох рівнів ампутації з режимами прямого керування, розпізнавання патернів і TMR.",
     "en": "First release: schematic muscle map for four amputation levels with direct control, pattern recognition and TMR modes."
    }
   }
@@ -124,7 +124,7 @@
    "en": "Depends on preserved anatomy"
   },
   "deep": {
-   "uk": "Глибокий шар або малодоступний м'яз",
+   "uk": "Глибокий шар або малодоступний м’яз",
    "en": "Deep or poorly accessible muscle"
   },
   "context": {
@@ -139,7 +139,7 @@
     "en": "Direct control"
    },
    "desc": {
-    "uk": "Кожен канал зчитує окремий м'яз або групу, а амплітуда керує швидкістю чи силою руху. Шукайте ізольоване, відтворюване скорочення з мінімальною коактивацією антагоністів; два канали розміщуйте над антагоністами якомога далі один від одного.",
+    "uk": "Кожен канал зчитує окремий м’яз або групу, а амплітуда керує швидкістю чи силою руху. Шукайте ізольоване, відтворюване скорочення з мінімальною коактивацією антагоністів; два канали розміщуйте над антагоністами якомога далі один від одного.",
     "en": "Each channel reads a single muscle or group, and amplitude drives speed or force. Look for an isolated, reproducible contraction with minimal antagonist co-activation; place the two channels over antagonists as far apart as possible."
    }
   },
@@ -149,7 +149,7 @@
     "en": "Pattern recognition"
    },
    "desc": {
-    "uk": "Електроди розміщують по колу залишкової кінцівки, і алгоритм розпізнає загальну картину активності, а не амплітуду одного м'яза (Scheme & Englehart, 2011). Вирішальне значення має здатність пацієнта стабільно відтворювати різні, добре розрізнювані патерни скорочення. На поперечному зрізі можна розмістити 8 каналів по колу.",
+    "uk": "Електроди розміщують по колу залишкової кінцівки, і алгоритм розпізнає загальну картину активності, а не амплітуду одного м’яза (Scheme & Englehart, 2011). Вирішальне значення має здатність пацієнта стабільно відтворювати різні, добре розрізнювані патерни скорочення. На поперечному зрізі можна розмістити 8 каналів по колу.",
     "en": "Electrodes go around the circumference of the residual limb, and the algorithm recognises the overall pattern of activity rather than one muscle's amplitude (Scheme & Englehart, 2011). What matters most is the patient's ability to reproduce distinct, clearly distinguishable contraction patterns consistently. On the cross-section you can place 8 channels around the circumference."
    }
   },
@@ -159,7 +159,7 @@
     "en": "TMR"
    },
    "desc": {
-    "uk": "Цілеспрямована реіннервація м'язів (targeted muscle reinnervation, TMR): нерви залишкової кінцівки переносять на м'язи-мішені, які після реіннервації генерують ЕМГ-сигнал для керування протезом (Kuiken et al., 2009). Класичні орієнтири тут напряму не застосовуються: зони міотестингу визначає операційний протокол, і кожен реіннервований сегмент картують окремо. Штрихуванням позначено можливі м'язи-мішені.",
+    "uk": "Цільова м’язова реіннервація (targeted muscle reinnervation, TMR): нерви залишкової кінцівки переносять на м’язи-мішені, які після реіннервації генерують ЕМГ-сигнал для керування протезом (Kuiken et al., 2009). Класичні орієнтири тут безпосередньо не застосовуються: зони міотестингу визначає операційний протокол, і кожен реіннервований сегмент картують окремо. Штрихуванням позначено можливі м’язи-мішені.",
     "en": "Targeted muscle reinnervation (TMR): residual nerves are transferred to target muscles, which after reinnervation produce EMG for prosthesis control (Kuiken et al., 2009). Classic landmarks do not apply directly: the operative protocol defines myotesting zones, and each reinnervated segment is mapped separately. Hatching marks possible target muscles."
    }
   }
@@ -167,7 +167,7 @@
  "levels": {
   "ph": {
    "title": {
-    "uk": "Часткова кисть",
+    "uk": "Часткова ампутація кисті",
     "en": "Partial hand"
    },
    "views": [
@@ -190,7 +190,7 @@
     {
      "id": "ph_s1",
      "label": {
-      "uk": "Проксимальна частина п'ясткових кісток",
+      "uk": "Проксимальна частина п’ясткових кісток",
       "en": "Proximal metacarpal level"
      }
     }
@@ -208,16 +208,16 @@
     "lumb": "deep"
    },
    "intro": {
-    "uk": "Залежно від рівня ампутації та збережених структур сигнали знімають із власних м'язів кисті (тенар, гіпотенар, перший тильний міжкістковий) або з м'язів передпліччя. Черевця м'язів передпліччя лежать у його проксимальній і середній третинах; дистальніше переважають сухожилки, тож сигнал там слабший (див. трансрадіальний рівень).",
+    "uk": "Залежно від рівня ампутації та збережених структур сигнали знімають із власних м’язів кисті (тенар, гіпотенар, перший тильний міжкістковий) або з м’язів передпліччя. Черевця м’язів передпліччя лежать у його проксимальній і середній третинах; дистальніше переважають сухожилки, тож сигнал там слабший (див. трансрадіальний рівень).",
     "en": "Depending on the amputation level and preserved structures, signals are recorded from the intrinsic hand muscles (thenar, hypothenar, first dorsal interosseous) or from the forearm muscles. Forearm muscle bellies lie in the proximal and middle thirds; distally, tendons predominate and the signal is weaker (see the transradial level)."
    },
    "modeNotes": {
     "direct": {
-     "uk": "Якщо власні м'язи кисті не дають придатного сигналу, використовують м'язи передпліччя. Кріплення електродів на передпліччі може обмежити рухи збереженого зап'ястка; цей компроміс варто обговорити з пацієнтом.",
+     "uk": "Якщо власні м’язи кисті не дають придатного сигналу, використовують м’язи передпліччя. Кріплення електродів на передпліччі може обмежити рухи збереженого зап’ястка; цей компроміс варто обговорити з пацієнтом.",
      "en": "If the intrinsic hand muscles do not provide a usable signal, the forearm muscles are used. Mounting electrodes on the forearm may restrict a preserved wrist; discuss this trade-off with the patient."
     },
     "pr": {
-     "uk": "Поєднання сигналів власних м'язів кисті та м'язів передпліччя з тренуванням у різних положеннях зап'ястка підвищило частоту виконання завдань у людей із частковою ампутацією кисті з 73% до 96% (Adewuyi et al., 2016).",
+     "uk": "Поєднання сигналів власних м’язів кисті та м’язів передпліччя з тренуванням у різних положеннях зап’ястка підвищило частоту виконання завдань у людей із частковою ампутацією кисті з 73% до 96% (Adewuyi et al., 2016).",
      "en": "Combining intrinsic and extrinsic muscle EMG, with training across wrist positions, increased task completion rates in partial-hand amputees from 73% to 96% (Adewuyi et al., 2016)."
     },
     "tmr": {
@@ -227,7 +227,7 @@
    },
    "pitfalls": [
     {
-     "uk": "Рухи зап'ястка змінюють сигнал м'язів передпліччя; тренування в різних положеннях зап'ястка покращує керування (Adewuyi et al., 2017).",
+     "uk": "Рухи зап’ястка змінюють сигнал м’язів передпліччя; тренування в різних положеннях зап’ястка покращує керування (Adewuyi et al., 2017).",
      "en": "Wrist motion alters forearm muscle EMG; training across wrist positions improves control (Adewuyi et al., 2017)."
     },
     {
@@ -303,16 +303,16 @@
     "pq": "deep"
    },
    "intro": {
-    "uk": "Класична пара — група м'язів-розгиначів на тильно-променевій поверхні та група м'язів-згиначів на долонній; фізіологічно вони відповідають розкриттю та закриттю кисті. Електрод розміщують над черевцем у проксимальній і середній третинах: дистальніше м'язи переходять у сухожилки (De Luca, 1997). Перемкніть на поперечний зріз, щоб побачити, як змінюється співвідношення м'язів і сухожилків.",
+    "uk": "Класична пара — група м’язів-розгиначів на тильно-променевій поверхні та група м’язів-згиначів на долонній; фізіологічно вони відповідають розкриттю та закриттю кисті. Електрод розміщують над черевцем у проксимальній і середній третинах: дистальніше м’язи переходять у сухожилки (De Luca, 1997). Перемкніть на поперечний зріз, щоб побачити, як змінюється співвідношення м’язів і сухожилків.",
     "en": "The classic pair is the extensor group on the dorsoradial surface and the flexor group on the volar surface, physiologically corresponding to opening and closing the hand. Electrodes go over the bellies in the proximal and middle thirds: distally the muscles become tendons (De Luca, 1997). Switch to the cross-section to see how the muscle-to-tendon ratio changes."
    },
    "modeNotes": {
     "direct": {
-     "uk": "Для двоканальної схеми зазвичай обирають по одній зоні у групі м'язів-розгиначів і в групі м'язів-згиначів, з максимальною відстанню між ними, щоб зменшити перехресні наводки.",
+     "uk": "Для двоканальної схеми зазвичай обирають по одній зоні у групі м’язів-розгиначів і в групі м’язів-згиначів, з максимальною відстанню між ними, щоб зменшити перехресні наводки.",
      "en": "For a two-channel set-up, one site is usually chosen in the extensor group and one in the flexor group, as far apart as possible to reduce crosstalk."
     },
     "pr": {
-     "uk": "Масив електродів охоплює і м'язи-згиначі, і м'язи-розгиначі; для цього рівня доступні комерційні системи з розпізнаванням патернів.",
+     "uk": "Масив електродів охоплює і м’язи-згиначі, і м’язи-розгиначі; для цього рівня доступні комерційні системи з розпізнаванням патернів.",
      "en": "The electrode array covers both flexors and extensors; commercial pattern recognition systems are available for this level."
     },
     "tmr": {
@@ -322,7 +322,7 @@
    },
    "pitfalls": [
     {
-     "uk": "Плечо-променевий м'яз і довгий променевий м'яз-розгинач зап'ястка активні під час згинання ліктя: перевірте сигнал, коли пацієнт піднімає предмет.",
+     "uk": "Плечо-променевий м’яз і довгий променевий м’яз-розгинач зап’ястка активні під час згинання ліктя: перевірте сигнал, коли пацієнт піднімає предмет.",
      "en": "Brachioradialis and extensor carpi radialis longus are active during elbow flexion: check the signal while the patient lifts an object."
     }
    ]
@@ -377,12 +377,12 @@
     "coraco": "deep"
    },
    "intro": {
-    "uk": "Класичні місця — двоголовий м'яз (згинання ліктя) і триголовий м'яз (розгинання). Що коротша залишкова кінцівка, то більшу роль відіграють м'язи плечового суглоба й тим вищий ризик артефактів від рухів плеча. Для багатофункціонального керування на цьому рівні застосовують TMR (Kuiken et al., 2009).",
+    "uk": "Класичні місця — двоголовий м’яз (згинання ліктя) і триголовий м’яз (розгинання). Що коротша залишкова кінцівка, то більшу роль відіграють м’язи плечового суглоба й то вищий ризик артефактів від рухів плеча. Для багатофункціонального керування на цьому рівні застосовують TMR (Kuiken et al., 2009).",
     "en": "The classic sites are biceps (elbow flexion) and triceps (extension). The shorter the residual limb, the greater the role of the shoulder muscles and the higher the risk of artefacts from shoulder movement. For multifunction control at this level, TMR is used (Kuiken et al., 2009)."
    },
    "modeNotes": {
     "direct": {
-     "uk": "Для двоканальної схеми зазвичай використовують двоголовий і триголовий м'язи; перемикання між кистю та ліктем потребує додаткової стратегії (наприклад, коскорочення).",
+     "uk": "Для двоканальної схеми зазвичай використовують двоголовий і триголовий м’язи; перемикання між кистю та ліктем потребує додаткової стратегії (наприклад, одночасного скорочення м’язів-антагоністів).",
      "en": "A two-channel set-up usually uses biceps and triceps; switching between hand and elbow requires an additional strategy (for example, co-contraction)."
     },
     "pr": {
@@ -390,20 +390,20 @@
      "en": "Without TMR the number of independent signals is limited. TMR creates additional signal sources suitable for pattern recognition (Kuiken et al., 2009)."
     },
     "tmr": {
-     "uk": "М'язами-мішенями слугують м'язи плеча (Kuiken et al., 2009); конкретні сегменти визначає операційний протокол. Пунктиром позначено зони, які потребують окремого картування.",
+     "uk": "М’язами-мішенями слугують м’язи плеча (Kuiken et al., 2009); конкретні сегменти визначає операційний протокол. Пунктиром позначено зони, які потребують окремого картування.",
      "en": "The target muscles are those of the upper arm (Kuiken et al., 2009); the specific segments are defined by the operative protocol. Dashed outlines mark zones that need separate mapping."
     }
    },
    "pitfalls": [
     {
-     "uk": "Рухи плечового суглоба змінюють сигнал дельтоподібного м'яза й довгої голівки триголового; ротація плеча зміщує м'язи під шкірою.",
+     "uk": "Рухи плечового суглоба змінюють сигнал дельтоподібного м’яза й довгої голівки триголового; ротація плеча зміщує м’язи під шкірою.",
      "en": "Shoulder movement alters the deltoid and triceps long head signals; humeral rotation shifts the muscles beneath the skin."
     }
    ]
   },
   "sd": {
    "title": {
-    "uk": "Плечова дезартикуляція",
+    "uk": "Вичленування в плечовому суглобі",
     "en": "Shoulder disarticulation"
    },
    "views": [
@@ -443,12 +443,12 @@
     "rhomb_min": "deep"
    },
    "intro": {
-    "uk": "Після дезартикуляції м'язи, що кріпилися до плечової кістки (великий грудний, найширший м'яз спини, великий круглий, підостьовий, дельтоподібний), втрачають прикріплення: сигнал можна отримати за фантомних команд, але його амплітуда залежить від міопластики чи міодезу та атрофії. Саме тому, що ці м'язи більше не виконують біомеханічної функції, їх використовують як мішені для TMR (Kuiken et al., 2009).",
+    "uk": "Після вичленування м’язи, що кріпилися до плечової кістки (великий грудний, найширший м’яз спини, великий круглий, підостьовий, дельтоподібний), втрачають прикріплення: сигнал можна отримати за фантомних команд, але його амплітуда залежить від міопластики чи міодезу та атрофії. Саме тому, що ці м’язи більше не виконують біомеханічної функції, їх використовують як мішені для TMR (Kuiken et al., 2009).",
     "en": "After disarticulation, muscles that inserted on the humerus (pectoralis major, latissimus dorsi, teres major, infraspinatus, deltoid) lose their insertion: signals can be obtained with phantom commands, but amplitude depends on myoplasty or myodesis and on atrophy. Precisely because these muscles are no longer biomechanically functional, they are used as TMR targets (Kuiken et al., 2009)."
    },
    "modeNotes": {
     "direct": {
-     "uk": "Найчастіше розглядають дві частини великого грудного м'яза спереду та м'язи лопаткової ділянки ззаду; кожну зону перевіряйте міотестом окремо.",
+     "uk": "Найчастіше розглядають дві частини великого грудного м’яза спереду та м’язи лопаткової ділянки ззаду; кожну зону перевіряйте міотестом окремо.",
      "en": "The two heads of pectoralis major anteriorly and the scapular muscles posteriorly are most often considered; test each zone separately."
     },
     "pr": {
@@ -456,13 +456,13 @@
      "en": "Without TMR the number of independent signals is limited. TMR creates additional signal sources suitable for pattern recognition (Kuiken et al., 2009)."
     },
     "tmr": {
-     "uk": "М'язами-мішенями слугують м'язи грудної стінки (Kuiken et al., 2009); конкретні сегменти визначає операційний протокол. Пунктиром позначено зони, які потребують окремого картування.",
+     "uk": "М’язами-мішенями слугують м’язи грудної стінки (Kuiken et al., 2009); конкретні сегменти визначає операційний протокол. Пунктиром позначено зони, які потребують окремого картування.",
      "en": "The target muscles are those of the chest wall (Kuiken et al., 2009); the specific segments are defined by the operative protocol. Dashed outlines mark zones that need separate mapping."
     }
    },
    "pitfalls": [
     {
-     "uk": "Рухи лопатки та тулуба, тиск обв'язки й ременів; на лівому боці грудні м'язи можуть уловлювати наводки ЕКГ.",
+     "uk": "Рухи лопатки та тулуба, тиск плечового бандажа й ременів; на лівому боці грудні м’язи можуть уловлювати наводки ЕКГ.",
      "en": "Scapular and trunk movement, pressure from harnesses and straps; on the left side the pectoral sites may pick up ECG interference."
     }
    ]
@@ -471,7 +471,7 @@
  "muscles": {
   "fcu": {
    "name": {
-    "uk": "Ліктьовий м'яз-згинач зап'ястка",
+    "uk": "Ліктьовий м’яз-згинач зап’ястка",
     "en": "Flexor carpi ulnaris"
    },
    "latin": "m. flexor carpi ulnaris",
@@ -480,7 +480,7 @@
     "en": "Humeral head: medial epicondyle of the humerus; ulnar head: olecranon and posterior border of the ulna."
    },
    "insertion": {
-    "uk": "Горохоподібна кістка, гачок гачкуватої кістки, основа V п'ясткової кістки.",
+    "uk": "Горохоподібна кістка, гачок гачкуватої кістки, основа V п’ясткової кістки.",
     "en": "Pisiform, hook of the hamate, base of the fifth metacarpal."
    },
    "nerve": {
@@ -492,21 +492,21 @@
     "en": "Flexion and adduction (ulnar deviation) of the wrist."
    },
    "why": {
-    "uk": "Поверхневий м'яз уздовж долонно-ліктьового краю з великим черевцем у проксимальній половині передпліччя.",
+    "uk": "Поверхневий м’яз уздовж долонно-ліктьового краю з великим черевцем у проксимальній половині передпліччя.",
     "en": "Superficial along the volar-ulnar border, with a large belly in the proximal half of the forearm."
    },
    "cmd": {
-    "uk": "Зігнути кисть у зап'ясті з відведенням у ліктьовий бік (фантомно).",
+    "uk": "Зігнути кисть у зап’ясті з відведенням у ліктьовий бік (фантомно).",
     "en": "Flex the wrist with ulnar deviation (phantom movement)."
    },
    "xt": {
-    "uk": "Поверхневий і глибокий м'язи-згиначі пальців; ліктьовий м'яз-розгинач зап'ястка біля заднього краю ліктьової кістки.",
+    "uk": "Поверхневий і глибокий м’язи-згиначі пальців; ліктьовий м’яз-розгинач зап’ястка біля заднього краю ліктьової кістки.",
     "en": "Flexor digitorum superficialis and profundus; extensor carpi ulnaris near the posterior border of the ulna."
    },
    "effort": {
     "level": "low",
     "text": {
-     "uk": "Великий поверхневий м'яз: поріг керування досягається за невеликої частки максимального зусилля.",
+     "uk": "Великий поверхневий м’яз: поріг керування досягається за невеликої частки максимального зусилля.",
      "en": "A large superficial muscle: the control threshold is reached at a small fraction of maximal effort."
     }
    },
@@ -514,7 +514,7 @@
   },
   "fds": {
    "name": {
-    "uk": "Поверхневий м'яз-згинач пальців",
+    "uk": "Поверхневий м’яз-згинач пальців",
     "en": "Flexor digitorum superficialis"
    },
    "latin": "m. flexor digitorum superficialis",
@@ -535,7 +535,7 @@
     "en": "Flexion of the middle phalanges of digits II–V; assists wrist flexion."
    },
    "why": {
-    "uk": "Займає центр долонної поверхні та в середній третині частково виходить на поверхню між іншими м'язами-згиначами. Фантомне стискання пальців — інтуїтивна команда «закрити».",
+    "uk": "Займає центр долонної поверхні та в середній третині частково виходить на поверхню між іншими м’язами-згиначами. Фантомне стискання пальців — інтуїтивна команда «закрити».",
     "en": "Occupies the centre of the volar surface and partly surfaces between the other flexors in the middle third. Phantom finger flexion is an intuitive 'close' command."
    },
    "cmd": {
@@ -543,13 +543,13 @@
     "en": "Make a fist (phantom movement)."
    },
    "xt": {
-    "uk": "Глибокий м'яз-згинач пальців під ним; сусідні м'язи-згиначі зап'ястка.",
+    "uk": "Глибокий м’яз-згинач пальців під ним; сусідні м’язи-згиначі зап’ястка.",
     "en": "Flexor digitorum profundus beneath it; adjacent wrist flexors."
    },
    "effort": {
     "level": "low",
     "text": {
-     "uk": "Один із найбільших м'язів передньої групи передпліччя.",
+     "uk": "Один із найбільших м’язів передньої групи передпліччя.",
      "en": "One of the largest muscles of the anterior forearm."
     }
    },
@@ -557,7 +557,7 @@
   },
   "pl": {
    "name": {
-    "uk": "Довгий долонний м'яз",
+    "uk": "Довгий долонний м’яз",
     "en": "Palmaris longus"
    },
    "latin": "m. palmaris longus",
@@ -566,7 +566,7 @@
     "en": "Medial epicondyle of the humerus."
    },
    "insertion": {
-    "uk": "Тримач м'язів-згиначів і долонний апоневроз.",
+    "uk": "Тримач м’язів-згиначів і долонний апоневроз.",
     "en": "Flexor retinaculum and palmar aponeurosis."
    },
    "nerve": {
@@ -578,15 +578,15 @@
     "en": "Wrist flexion; tenses the palmar aponeurosis."
    },
    "why": {
-    "uk": "Тонкий поверхневий м'яз з коротким черевцем і довгим сухожилком; у частини людей відсутній. Самостійним місцем для електрода слугує рідко.",
+    "uk": "Тонкий поверхневий м’яз із коротким черевцем і довгим сухожилком; у частини людей відсутній. Самостійним місцем для електрода слугує рідко.",
     "en": "A thin superficial muscle with a short belly and long tendon; absent in some people. Rarely used as a stand-alone site."
    },
    "cmd": {
-    "uk": "Зігнути кисть у зап'ясті, напружуючи долоню (фантомно).",
+    "uk": "Зігнути кисть у зап’ясті, напружуючи долоню (фантомно).",
     "en": "Flex the wrist while tensing the palm (phantom movement)."
    },
    "xt": {
-    "uk": "Променевий м'яз-згинач зап'ястка та поверхневий м'яз-згинач пальців.",
+    "uk": "Променевий м’яз-згинач зап’ястка та поверхневий м’яз-згинач пальців.",
     "en": "Flexor carpi radialis and flexor digitorum superficialis."
    },
    "effort": {
@@ -600,7 +600,7 @@
   },
   "fcr": {
    "name": {
-    "uk": "Променевий м'яз-згинач зап'ястка",
+    "uk": "Променевий м’яз-згинач зап’ястка",
     "en": "Flexor carpi radialis"
    },
    "latin": "m. flexor carpi radialis",
@@ -609,7 +609,7 @@
     "en": "Medial epicondyle of the humerus."
    },
    "insertion": {
-    "uk": "Основа II (і III) п'ясткової кістки.",
+    "uk": "Основа II (і III) п’ясткової кістки.",
     "en": "Base of the second (and third) metacarpal."
    },
    "nerve": {
@@ -621,15 +621,15 @@
     "en": "Flexion and abduction (radial deviation) of the wrist."
    },
    "why": {
-    "uk": "Поверхневий м'яз-згинач у долонно-променевій зоні; добре пальпується в проксимальній третині.",
+    "uk": "Поверхневий м’яз-згинач у долонно-променевій зоні; добре пальпується в проксимальній третині.",
     "en": "A superficial flexor in the volar-radial zone; easy to palpate in the proximal third."
    },
    "cmd": {
-    "uk": "Зігнути кисть у зап'ясті з відведенням у променевий бік (фантомно).",
+    "uk": "Зігнути кисть у зап’ясті з відведенням у променевий бік (фантомно).",
     "en": "Flex the wrist with radial deviation (phantom movement)."
    },
    "xt": {
-    "uk": "Круглий м'яз-привертач (проксимально), поверхневий м'яз-згинач пальців.",
+    "uk": "Круглий м’яз-привертач (проксимально), поверхневий м’яз-згинач пальців.",
     "en": "Pronator teres (proximally), flexor digitorum superficialis."
    },
    "effort": {
@@ -643,7 +643,7 @@
   },
   "pt": {
    "name": {
-    "uk": "Круглий м'яз-привертач",
+    "uk": "Круглий м’яз-привертач",
     "en": "Pronator teres"
    },
    "latin": "m. pronator teres",
@@ -676,13 +676,13 @@
     "en": "Turn the palm down (phantom pronation)."
    },
    "xt": {
-    "uk": "Променевий м'яз-згинач зап'ястка; плечо-променевий м'яз; активність під час згинання ліктя.",
+    "uk": "Променевий м’яз-згинач зап’ястка; плечо-променевий м’яз; активність під час згинання ліктя.",
     "en": "Flexor carpi radialis; brachioradialis; activity during elbow flexion."
    },
    "effort": {
     "level": "high",
     "text": {
-     "uk": "Клінічна практика: пацієнти швидко втомлюються, використовуючи цей м'яз для керування. Механістичне пояснення: невеликий об'єм черевця потребує більшої частки максимального зусилля; спроба пронації в куксоприймачі стає ізометричним зусиллям проти його стінок і може зміщувати куксоприймач разом з електродом.",
+     "uk": "Клінічна практика: пацієнти швидко втомлюються, використовуючи цей м’яз для керування. Механістичне пояснення: невеликий об’єм черевця потребує більшої частки максимального зусилля; спроба пронації в куксоприймачі стає ізометричним зусиллям проти його стінок і може зміщувати куксоприймач разом з електродом.",
      "en": "Clinical practice: patients tire quickly when this muscle is used for control. Mechanistic explanation: the small belly requires a larger fraction of maximal effort; attempted pronation inside the socket becomes an isometric effort against its walls and may rotate the socket together with the electrode."
     }
    },
@@ -690,7 +690,7 @@
   },
   "br": {
    "name": {
-    "uk": "Плечо-променевий м'яз",
+    "uk": "Плечо-променевий м’яз",
     "en": "Brachioradialis"
    },
    "latin": "m. brachioradialis",
@@ -711,7 +711,7 @@
     "en": "Elbow flexion, especially with the forearm in mid-pronation."
    },
    "why": {
-    "uk": "Лежить поверхнево на променевому краї, але передусім згинає лікоть: його сигнал з'являється під час піднімання предметів. Ризик перехресних наводок від сусідніх м'язів-розгиначів зап'ястка високий (Merlo et al., 2021).",
+    "uk": "Лежить поверхнево на променевому краї, але передусім згинає лікоть: його сигнал з’являється під час піднімання предметів. Ризик перехресних наводок від сусідніх м’язів-розгиначів зап’ястка високий (Merlo et al., 2021).",
     "en": "Superficial on the radial border but primarily an elbow flexor: its signal appears when lifting objects. Crosstalk from the adjacent radial wrist extensors is likely (Merlo et al., 2021)."
    },
    "cmd": {
@@ -719,13 +719,13 @@
     "en": "Flex the elbow with the forearm in mid-pronation."
    },
    "xt": {
-    "uk": "Довгий і короткий променеві м'язи-розгиначі зап'ястка; будь-яке згинання ліктя.",
+    "uk": "Довгий і короткий променеві м’язи-розгиначі зап’ястка; будь-яке згинання ліктя.",
     "en": "Extensor carpi radialis longus and brevis; any elbow flexion."
    },
    "effort": {
     "level": "moderate",
     "text": {
-     "uk": "Великий м'яз, але навантажений у повсякденних рухах: небажана активація під час піднімання предметів.",
+     "uk": "Великий м’яз, але навантажений у повсякденних рухах: небажана активація під час піднімання предметів.",
      "en": "A large muscle, but loaded in everyday movement: unwanted activation when lifting objects."
     }
    },
@@ -733,7 +733,7 @@
   },
   "ecrl": {
    "name": {
-    "uk": "Довгий променевий м'яз-розгинач зап'ястка",
+    "uk": "Довгий променевий м’яз-розгинач зап’ястка",
     "en": "Extensor carpi radialis longus"
    },
    "latin": "m. extensor carpi radialis longus",
@@ -742,7 +742,7 @@
     "en": "Distal third of the lateral supracondylar ridge of the humerus."
    },
    "insertion": {
-    "uk": "Тильна поверхня основи II п'ясткової кістки.",
+    "uk": "Тильна поверхня основи II п’ясткової кістки.",
     "en": "Dorsal base of the second metacarpal."
    },
    "nerve": {
@@ -754,21 +754,21 @@
     "en": "Wrist extension and abduction; assists elbow flexion."
    },
    "why": {
-    "uk": "Разом із коротким променевим м'язом-розгиначем утворює тильно-променеву групу. Фантомне розгинання зап'ястка — інтуїтивна команда «розкрити».",
+    "uk": "Разом із коротким променевим м’язом-розгиначем утворює тильно-променеву групу. Фантомне розгинання зап’ястка — інтуїтивна команда «розкрити».",
     "en": "With ECRB it forms the dorsoradial group. Phantom wrist extension is an intuitive 'open' command."
    },
    "cmd": {
-    "uk": "Розігнути кисть у зап'ясті з відведенням у променевий бік (фантомно).",
+    "uk": "Розігнути кисть у зап’ясті з відведенням у променевий бік (фантомно).",
     "en": "Extend the wrist with radial deviation (phantom movement)."
    },
    "xt": {
-    "uk": "Плечо-променевий м'яз; сам бере участь у згинанні ліктя.",
+    "uk": "Плечо-променевий м’яз; сам бере участь у згинанні ліктя.",
     "en": "Brachioradialis; it also assists elbow flexion itself."
    },
    "effort": {
     "level": "low",
     "text": {
-     "uk": "Великий поверхневий м'яз.",
+     "uk": "Великий поверхневий м’яз.",
      "en": "A large superficial muscle."
     }
    },
@@ -776,16 +776,16 @@
   },
   "ecrb": {
    "name": {
-    "uk": "Короткий променевий м'яз-розгинач зап'ястка",
+    "uk": "Короткий променевий м’яз-розгинач зап’ястка",
     "en": "Extensor carpi radialis brevis"
    },
    "latin": "m. extensor carpi radialis brevis",
    "origin": {
-    "uk": "Бічний надвиросток плечової кістки (спільне сухожилля м'язів-розгиначів).",
+    "uk": "Бічний надвиросток плечової кістки (спільний сухожилок м’язів-розгиначів).",
     "en": "Lateral epicondyle of the humerus (common extensor origin)."
    },
    "insertion": {
-    "uk": "Тильна поверхня основи III п'ясткової кістки.",
+    "uk": "Тильна поверхня основи III п’ясткової кістки.",
     "en": "Dorsal base of the third metacarpal."
    },
    "nerve": {
@@ -797,15 +797,15 @@
     "en": "Wrist extension and abduction."
    },
    "why": {
-    "uk": "Лежить поруч із довгим променевим м'язом-розгиначем і глибше від нього; разом вони утворюють надійну зону сигналу розгинання.",
+    "uk": "Лежить поруч із довгим променевим м’язом-розгиначем і глибше від нього; разом вони утворюють надійну зону сигналу розгинання.",
     "en": "Beside and deep to ECRL; together they form a reliable extension signal zone."
    },
    "cmd": {
-    "uk": "Розігнути кисть у зап'ясті (фантомно).",
+    "uk": "Розігнути кисть у зап’ясті (фантомно).",
     "en": "Extend the wrist (phantom movement)."
    },
    "xt": {
-    "uk": "Довгий променевий м'яз-розгинач зап'ястка, м'яз-розгинач пальців.",
+    "uk": "Довгий променевий м’яз-розгинач зап’ястка, м’яз-розгинач пальців.",
     "en": "ECRL, extensor digitorum."
    },
    "effort": {
@@ -819,7 +819,7 @@
   },
   "ed": {
    "name": {
-    "uk": "М'яз-розгинач пальців",
+    "uk": "М’яз-розгинач пальців",
     "en": "Extensor digitorum"
    },
    "latin": "m. extensor digitorum",
@@ -848,13 +848,13 @@
     "en": "Open the hand and straighten the fingers (phantom movement)."
    },
    "xt": {
-    "uk": "Променеві м'язи-розгиначі зап'ястка, м'яз-розгинач мізинця; глибокі м'язи-розгиначі.",
+    "uk": "Променеві м’язи-розгиначі зап’ястка, м’яз-розгинач мізинця; глибокі м’язи-розгиначі.",
     "en": "Radial wrist extensors, extensor digiti minimi; deep extensors."
    },
    "effort": {
     "level": "low",
     "text": {
-     "uk": "Великий поверхневий м'яз із чіткою фантомною командою.",
+     "uk": "Великий поверхневий м’яз із чіткою фантомною командою.",
      "en": "A large superficial muscle with a clear phantom command."
     }
    },
@@ -862,7 +862,7 @@
   },
   "edm": {
    "name": {
-    "uk": "М'яз-розгинач мізинця",
+    "uk": "М’яз-розгинач мізинця",
     "en": "Extensor digiti minimi"
    },
    "latin": "m. extensor digiti minimi",
@@ -883,7 +883,7 @@
     "en": "Extension of the little finger."
    },
    "why": {
-    "uk": "Вузький м'яз між м'язом-розгиначем пальців і ліктьовим м'язом-розгиначем зап'ястка; ізольований сигнал отримати складно.",
+    "uk": "Вузький м’яз між м’язом-розгиначем пальців і ліктьовим м’язом-розгиначем зап’ястка; ізольований сигнал отримати складно.",
     "en": "A narrow muscle between extensor digitorum and ECU; an isolated signal is hard to obtain."
    },
    "cmd": {
@@ -891,7 +891,7 @@
     "en": "Extend the little finger (phantom movement)."
    },
    "xt": {
-    "uk": "М'яз-розгинач пальців, ліктьовий м'яз-розгинач зап'ястка.",
+    "uk": "М’яз-розгинач пальців, ліктьовий м’яз-розгинач зап’ястка.",
     "en": "Extensor digitorum, ECU."
    },
    "effort": {
@@ -905,7 +905,7 @@
   },
   "ecu": {
    "name": {
-    "uk": "Ліктьовий м'яз-розгинач зап'ястка",
+    "uk": "Ліктьовий м’яз-розгинач зап’ястка",
     "en": "Extensor carpi ulnaris"
    },
    "latin": "m. extensor carpi ulnaris",
@@ -914,7 +914,7 @@
     "en": "Lateral epicondyle of the humerus and posterior border of the ulna."
    },
    "insertion": {
-    "uk": "Основа V п'ясткової кістки.",
+    "uk": "Основа V п’ясткової кістки.",
     "en": "Base of the fifth metacarpal."
    },
    "nerve": {
@@ -930,11 +930,11 @@
     "en": "Dorsal-ulnar surface next to the subcutaneous border of the ulna; an alternative extension site if the radial group is damaged."
    },
    "cmd": {
-    "uk": "Розігнути кисть у зап'ясті з відведенням у ліктьовий бік (фантомно).",
+    "uk": "Розігнути кисть у зап’ясті з відведенням у ліктьовий бік (фантомно).",
     "en": "Extend the wrist with ulnar deviation (phantom movement)."
    },
    "xt": {
-    "uk": "М'яз-розгинач мізинця; ліктьовий м'яз-згинач зап'ястка.",
+    "uk": "М’яз-розгинач мізинця; ліктьовий м’яз-згинач зап’ястка.",
     "en": "Extensor digiti minimi; FCU."
    },
    "effort": {
@@ -948,7 +948,7 @@
   },
   "anc": {
    "name": {
-    "uk": "Ліктьовий м'яз",
+    "uk": "Ліктьовий м’яз",
     "en": "Anconeus"
    },
    "latin": "m. anconeus",
@@ -969,20 +969,20 @@
     "en": "Assists elbow extension; stabilises the elbow."
    },
    "why": {
-    "uk": "Малий трикутний м'яз біля ліктьового відростка; активний під час розгинання ліктя, тож для керування кистю небажаний.",
+    "uk": "Малий трикутний м’яз біля ліктьового відростка; активний під час розгинання ліктя, тож для керування кистю небажаний.",
     "en": "A small triangular muscle by the olecranon; active during elbow extension, so undesirable for hand control."
    },
    "effort": {
     "level": "high",
     "text": {
-     "uk": "Малий м'яз-стабілізатор.",
+     "uk": "Малий м’яз-стабілізатор.",
      "en": "A small stabilising muscle."
     }
    }
   },
   "apl": {
    "name": {
-    "uk": "Довгий м'яз-відвідник великого пальця кисті",
+    "uk": "Довгий м’яз-відвідник великого пальця кисті",
     "en": "Abductor pollicis longus"
    },
    "latin": "m. abductor pollicis longus",
@@ -991,7 +991,7 @@
     "en": "Posterior surfaces of the ulna and radius and the interosseous membrane."
    },
    "insertion": {
-    "uk": "Основа I п'ясткової кістки.",
+    "uk": "Основа I п’ясткової кістки.",
     "en": "Base of the first metacarpal."
    },
    "nerve": {
@@ -999,11 +999,11 @@
     "en": "Posterior interosseous nerve."
    },
    "action": {
-    "uk": "Відведення великого пальця в зап'ястково-п'ястковому суглобі.",
+    "uk": "Відведення великого пальця в зап’ястково-п’ястковому суглобі.",
     "en": "Abduction of the thumb at the carpometacarpal joint."
    },
    "why": {
-    "uk": "Лежить глибоко, але в дистальній третині виходить на поверхню між м'язами-розгиначами; там він переважно сухожилковий.",
+    "uk": "Лежить глибоко, але в дистальній третині виходить на поверхню між м’язами-розгиначами; там він переважно сухожилковий.",
     "en": "Deep, but emerges superficially between the extensors in the distal third, where it is largely tendinous."
    },
    "effort": {
@@ -1016,7 +1016,7 @@
   },
   "epb": {
    "name": {
-    "uk": "Короткий м'яз-розгинач великого пальця кисті",
+    "uk": "Короткий м’яз-розгинач великого пальця кисті",
     "en": "Extensor pollicis brevis"
    },
    "latin": "m. extensor pollicis brevis",
@@ -1033,13 +1033,13 @@
     "en": "Posterior interosseous nerve."
    },
    "action": {
-    "uk": "Розгинання великого пальця в п'ястково-фаланговому суглобі.",
+    "uk": "Розгинання великого пальця в п’ястково-фаланговому суглобі.",
     "en": "Extension of the thumb at the metacarpophalangeal joint."
    }
   },
   "epl": {
    "name": {
-    "uk": "Довгий м'яз-розгинач великого пальця кисті",
+    "uk": "Довгий м’яз-розгинач великого пальця кисті",
     "en": "Extensor pollicis longus"
    },
    "latin": "m. extensor pollicis longus",
@@ -1062,7 +1062,7 @@
   },
   "ei": {
    "name": {
-    "uk": "М'яз-розгинач вказівного пальця",
+    "uk": "М’яз-розгинач вказівного пальця",
     "en": "Extensor indicis"
    },
    "latin": "m. extensor indicis",
@@ -1085,7 +1085,7 @@
   },
   "fdp": {
    "name": {
-    "uk": "Глибокий м'яз-згинач пальців",
+    "uk": "Глибокий м’яз-згинач пальців",
     "en": "Flexor digitorum profundus"
    },
    "latin": "m. flexor digitorum profundus",
@@ -1106,13 +1106,13 @@
     "en": "Flexion of the distal phalanges of digits II–V."
    },
    "why": {
-    "uk": "Глибокий шар над ліктьовою кісткою; під час стискання його активність потрапляє в сигнал поверхневих м'язів-згиначів.",
+    "uk": "Глибокий шар над ліктьовою кісткою; під час стискання його активність потрапляє в сигнал поверхневих м’язів-згиначів.",
     "en": "Deep layer over the ulna; during grasping its activity contaminates the superficial flexor signals."
    }
   },
   "fpl": {
    "name": {
-    "uk": "Довгий м'яз-згинач великого пальця кисті",
+    "uk": "Довгий м’яз-згинач великого пальця кисті",
     "en": "Flexor pollicis longus"
    },
    "latin": "m. flexor pollicis longus",
@@ -1139,12 +1139,12 @@
   },
   "sup": {
    "name": {
-    "uk": "М'яз-відвертач",
+    "uk": "М’яз-відвертач",
     "en": "Supinator"
    },
    "latin": "m. supinator",
    "origin": {
-    "uk": "Бічний надвиросток плечової кістки, променева обхідна та кільцева зв'язки, гребінь м'яза-відвертача ліктьової кістки.",
+    "uk": "Бічний надвиросток плечової кістки, променева обхідна та кільцева зв’язки, гребінь м’яза-відвертача ліктьової кістки.",
     "en": "Lateral epicondyle, radial collateral and annular ligaments, supinator crest of the ulna."
    },
    "insertion": {
@@ -1170,7 +1170,7 @@
   },
   "pq": {
    "name": {
-    "uk": "Квадратний м'яз-привертач",
+    "uk": "Квадратний м’яз-привертач",
     "en": "Pronator quadratus"
    },
    "latin": "m. pronator quadratus",
@@ -1195,13 +1195,13 @@
     "en": "square pronator"
    },
    "why": {
-    "uk": "Найглибший м'яз дистальної чверті передпліччя, вкритий сухожилками; для поверхневої ЕМГ недоступний.",
+    "uk": "Найглибший м’яз дистальної чверті передпліччя, вкритий сухожилками; для поверхневої ЕМГ недоступний.",
     "en": "The deepest muscle of the distal quarter, covered by tendons; inaccessible to surface EMG."
    }
   },
   "bb_long": {
    "name": {
-    "uk": "Двоголовий м'яз плеча, довга голівка",
+    "uk": "Двоголовий м’яз плеча, довга голівка",
     "en": "Biceps brachii, long head"
    },
    "latin": "m. biceps brachii, caput longum",
@@ -1210,11 +1210,11 @@
     "en": "Supraglenoid tubercle of the scapula."
    },
    "insertion": {
-    "uk": "Горбистість променевої кістки та апоневроз двоголового м'яза.",
+    "uk": "Горбистість променевої кістки та апоневроз двоголового м’яза.",
     "en": "Radial tuberosity and bicipital aponeurosis."
    },
    "nerve": {
-    "uk": "М'язово-шкірний нерв.",
+    "uk": "М’язово-шкірний нерв.",
     "en": "Musculocutaneous nerve."
    },
    "action": {
@@ -1230,13 +1230,13 @@
     "en": "Flex the elbow (phantom movement)."
    },
    "xt": {
-    "uk": "Коротка голівка; плечовий м'яз під ним; ключична частина дельтоподібного м'яза проксимально.",
+    "uk": "Коротка голівка; плечовий м’яз під ним; ключична частина дельтоподібного м’яза проксимально.",
     "en": "Short head; brachialis beneath; clavicular deltoid proximally."
    },
    "effort": {
     "level": "low",
     "text": {
-     "uk": "Великий поверхневий м'яз.",
+     "uk": "Великий поверхневий м’яз.",
      "en": "A large superficial muscle."
     }
    },
@@ -1247,7 +1247,7 @@
   },
   "bb_short": {
    "name": {
-    "uk": "Двоголовий м'яз плеча, коротка голівка",
+    "uk": "Двоголовий м’яз плеча, коротка голівка",
     "en": "Biceps brachii, short head"
    },
    "latin": "m. biceps brachii, caput breve",
@@ -1256,11 +1256,11 @@
     "en": "Tip of the coracoid process of the scapula."
    },
    "insertion": {
-    "uk": "Горбистість променевої кістки та апоневроз двоголового м'яза.",
+    "uk": "Горбистість променевої кістки та апоневроз двоголового м’яза.",
     "en": "Radial tuberosity and bicipital aponeurosis."
    },
    "nerve": {
-    "uk": "М'язово-шкірний нерв.",
+    "uk": "М’язово-шкірний нерв.",
     "en": "Musculocutaneous nerve."
    },
    "action": {
@@ -1276,13 +1276,13 @@
     "en": "Flex the elbow (phantom movement)."
    },
    "xt": {
-    "uk": "Довга голівка; дзьобо-плечовий м'яз проксимально.",
+    "uk": "Довга голівка; дзьобо-плечовий м’яз проксимально.",
     "en": "Long head; coracobrachialis proximally."
    },
    "effort": {
     "level": "low",
     "text": {
-     "uk": "Великий поверхневий м'яз.",
+     "uk": "Великий поверхневий м’яз.",
      "en": "A large superficial muscle."
     }
    },
@@ -1293,7 +1293,7 @@
   },
   "brachialis": {
    "name": {
-    "uk": "Плечовий м'яз",
+    "uk": "Плечовий м’яз",
     "en": "Brachialis"
    },
    "latin": "m. brachialis",
@@ -1306,7 +1306,7 @@
     "en": "Coronoid process and tuberosity of the ulna."
    },
    "nerve": {
-    "uk": "М'язово-шкірний нерв (частково — променевий).",
+    "uk": "М’язово-шкірний нерв (частково — променевий).",
     "en": "Musculocutaneous nerve (partly radial)."
    },
    "action": {
@@ -1314,7 +1314,7 @@
     "en": "Elbow flexion."
    },
    "why": {
-    "uk": "Переважно під двоголовим м'язом, але з боків дистальної половини плеча підходить до поверхні.",
+    "uk": "Переважно під двоголовим м’язом, але з боків дистальної половини плеча підходить до поверхні.",
     "en": "Mostly beneath biceps, but reaches the surface on both sides of the distal arm."
    },
    "cmd": {
@@ -1322,13 +1322,13 @@
     "en": "Flex the elbow in pronation (phantom movement)."
    },
    "xt": {
-    "uk": "Двоголовий м'яз; плечо-променевий м'яз дистально.",
+    "uk": "Двоголовий м’яз; плечо-променевий м’яз дистально.",
     "en": "Biceps; brachioradialis distally."
    },
    "effort": {
     "level": "moderate",
     "text": {
-     "uk": "Значною мірою вкритий двоголовим м'язом.",
+     "uk": "Значною мірою вкритий двоголовим м’язом.",
      "en": "Largely covered by biceps."
     }
    },
@@ -1339,7 +1339,7 @@
   },
   "tb_long": {
    "name": {
-    "uk": "Триголовий м'яз плеча, довга голівка",
+    "uk": "Триголовий м’яз плеча, довга голівка",
     "en": "Triceps brachii, long head"
    },
    "latin": "m. triceps brachii, caput longum",
@@ -1368,13 +1368,13 @@
     "en": "Extend the elbow (phantom movement) without moving the shoulder."
    },
    "xt": {
-    "uk": "Бічна голівка; великий круглий м'яз проксимально.",
+    "uk": "Бічна голівка; великий круглий м’яз проксимально.",
     "en": "Lateral head; teres major proximally."
    },
    "effort": {
     "level": "low",
     "text": {
-     "uk": "Великий поверхневий м'яз.",
+     "uk": "Великий поверхневий м’яз.",
      "en": "A large superficial muscle."
     }
    },
@@ -1385,7 +1385,7 @@
   },
   "tb_lat": {
    "name": {
-    "uk": "Триголовий м'яз плеча, бічна голівка",
+    "uk": "Триголовий м’яз плеча, бічна голівка",
     "en": "Triceps brachii, lateral head"
    },
    "latin": "m. triceps brachii, caput laterale",
@@ -1414,13 +1414,13 @@
     "en": "Extend the elbow (phantom movement)."
    },
    "xt": {
-    "uk": "Остьова частина дельтоподібного м'яза проксимально; довга голівка.",
+    "uk": "Остьова частина дельтоподібного м’яза проксимально; довга голівка.",
     "en": "Spinal deltoid proximally; long head."
    },
    "effort": {
     "level": "low",
     "text": {
-     "uk": "Великий поверхневий м'яз.",
+     "uk": "Великий поверхневий м’яз.",
      "en": "A large superficial muscle."
     }
    },
@@ -1431,7 +1431,7 @@
   },
   "tb_med": {
    "name": {
-    "uk": "Триголовий м'яз плеча, присередня голівка",
+    "uk": "Триголовий м’яз плеча, присередня голівка",
     "en": "Triceps brachii, medial head"
    },
    "latin": "m. triceps brachii, caput mediale",
@@ -1466,7 +1466,7 @@
   },
   "coraco": {
    "name": {
-    "uk": "Дзьобо-плечовий м'яз",
+    "uk": "Дзьобо-плечовий м’яз",
     "en": "Coracobrachialis"
    },
    "latin": "m. coracobrachialis",
@@ -1479,7 +1479,7 @@
     "en": "Middle third of the medial humerus."
    },
    "nerve": {
-    "uk": "М'язово-шкірний нерв.",
+    "uk": "М’язово-шкірний нерв.",
     "en": "Musculocutaneous nerve."
    },
    "action": {
@@ -1493,7 +1493,7 @@
   },
   "delt_clav": {
    "name": {
-    "uk": "Дельтоподібний м'яз, ключична частина",
+    "uk": "Дельтоподібний м’яз, ключична частина",
     "en": "Deltoid, clavicular part"
    },
    "latin": "m. deltoideus, pars clavicularis",
@@ -1514,7 +1514,7 @@
     "en": "Shoulder flexion and internal rotation."
    },
    "why": {
-    "uk": "Поверхнева, але будь-який рух плечового суглоба змінює її сигнал; після дезартикуляції — лише за умови збереження та іннервації.",
+    "uk": "Поверхнева, але будь-який рух плечового суглоба змінює її сигнал; після вичленування — лише за умови збереження та іннервації.",
     "en": "Superficial, but any shoulder movement alters its signal; after disarticulation only if preserved and innervated."
    },
    "cmd": {
@@ -1524,14 +1524,14 @@
    "effort": {
     "level": "moderate",
     "text": {
-     "uk": "Великий м'яз, але залучений у постуральні рухи плеча.",
+     "uk": "Великий м’яз, але залучений у постуральні рухи плеча.",
      "en": "A large muscle, but involved in postural shoulder movement."
     }
    }
   },
   "delt_acro": {
    "name": {
-    "uk": "Дельтоподібний м'яз, акроміальна частина",
+    "uk": "Дельтоподібний м’яз, акроміальна частина",
     "en": "Deltoid, acromial part"
    },
    "latin": "m. deltoideus, pars acromialis",
@@ -1552,7 +1552,7 @@
     "en": "Shoulder abduction."
    },
    "why": {
-    "uk": "Найтовща частина дельтоподібного м'яза; для короткої залишкової кінцівки — можливе місце з урахуванням рухів плеча.",
+    "uk": "Найтовща частина дельтоподібного м’яза; для короткої залишкової кінцівки — можливе місце з урахуванням рухів плеча.",
     "en": "The thickest part of the deltoid; a possible site for a short residual limb, allowing for shoulder movement."
    },
    "cmd": {
@@ -1562,14 +1562,14 @@
    "effort": {
     "level": "moderate",
     "text": {
-     "uk": "Великий м'яз, але залучений у постуральні рухи плеча.",
+     "uk": "Великий м’яз, але залучений у постуральні рухи плеча.",
      "en": "A large muscle, but involved in postural shoulder movement."
     }
    }
   },
   "delt_spin": {
    "name": {
-    "uk": "Дельтоподібний м'яз, остьова частина",
+    "uk": "Дельтоподібний м’яз, остьова частина",
     "en": "Deltoid, spinal part"
    },
    "latin": "m. deltoideus, pars spinalis",
@@ -1603,12 +1603,12 @@
   },
   "apb": {
    "name": {
-    "uk": "Короткий м'яз-відвідник великого пальця кисті",
+    "uk": "Короткий м’яз-відвідник великого пальця кисті",
     "en": "Abductor pollicis brevis"
    },
    "latin": "m. abductor pollicis brevis",
    "origin": {
-    "uk": "Тримач м'язів-згиначів, горбки човноподібної кістки та кістки-трапеції.",
+    "uk": "Тримач м’язів-згиначів, горбки човноподібної кістки та кістки-трапеції.",
     "en": "Flexor retinaculum, tubercles of the scaphoid and trapezium."
    },
    "insertion": {
@@ -1624,7 +1624,7 @@
     "en": "Thumb abduction."
    },
    "why": {
-    "uk": "Найповерхневіший м'яз підвищення великого пальця (тенара); можливе місце, якщо м'яз та іннервація збережені.",
+    "uk": "Найповерхневіший м’яз підвищення великого пальця (тенара); можливе місце, якщо м’яз та іннервація збережені.",
     "en": "The most superficial thenar muscle; a possible site if the muscle and its innervation are preserved."
    },
    "cmd": {
@@ -1632,25 +1632,25 @@
     "en": "Abduct the thumb away from the palm (phantom or real)."
    },
    "xt": {
-    "uk": "Короткий м'яз-згинач і м'яз-протиставник великого пальця.",
+    "uk": "Короткий м’яз-згинач і м’яз-протиставник великого пальця.",
     "en": "Flexor pollicis brevis and opponens pollicis."
    },
    "effort": {
     "level": "moderate",
     "text": {
-     "uk": "Малий м'яз; сигнал нижчої амплітуди, ніж у м'язів передпліччя.",
+     "uk": "Малий м’яз; сигнал нижчої амплітуди, ніж у м’язів передпліччя.",
      "en": "A small muscle; lower signal amplitude than the forearm muscles."
     }
    }
   },
   "fpb": {
    "name": {
-    "uk": "Короткий м'яз-згинач великого пальця кисті",
+    "uk": "Короткий м’яз-згинач великого пальця кисті",
     "en": "Flexor pollicis brevis"
    },
    "latin": "m. flexor pollicis brevis",
    "origin": {
-    "uk": "Тримач м'язів-згиначів і кістка-трапеція (поверхнева голівка).",
+    "uk": "Тримач м’язів-згиначів і кістка-трапеція (поверхнева голівка).",
     "en": "Flexor retinaculum and trapezium (superficial head)."
    },
    "insertion": {
@@ -1662,7 +1662,7 @@
     "en": "Median nerve (superficial head)."
    },
    "action": {
-    "uk": "Згинання великого пальця в п'ястково-фаланговому суглобі.",
+    "uk": "Згинання великого пальця в п’ястково-фаланговому суглобі.",
     "en": "Flexion of the thumb at the metacarpophalangeal joint."
    },
    "cmd": {
@@ -1672,23 +1672,23 @@
    "effort": {
     "level": "moderate",
     "text": {
-     "uk": "Малий м'яз.",
+     "uk": "Малий м’яз.",
      "en": "A small muscle."
     }
    }
   },
   "op": {
    "name": {
-    "uk": "М'яз-протиставник великого пальця кисті",
+    "uk": "М’яз-протиставник великого пальця кисті",
     "en": "Opponens pollicis"
    },
    "latin": "m. opponens pollicis",
    "origin": {
-    "uk": "Тримач м'язів-згиначів і горбок кістки-трапеції.",
+    "uk": "Тримач м’язів-згиначів і горбок кістки-трапеції.",
     "en": "Flexor retinaculum and tubercle of the trapezium."
    },
    "insertion": {
-    "uk": "Бічний край I п'ясткової кістки.",
+    "uk": "Бічний край I п’ясткової кістки.",
     "en": "Lateral border of the first metacarpal."
    },
    "nerve": {
@@ -1700,7 +1700,7 @@
     "en": "Opposition of the thumb."
    },
    "why": {
-    "uk": "Лежить під коротким м'язом-відвідником; вносить свій внесок у загальний сигнал тенара.",
+    "uk": "Лежить під коротким м’язом-відвідником; додає свою активність до загального сигналу тенара.",
     "en": "Lies beneath abductor pollicis brevis; contributes to the overall thenar signal."
    },
    "cmd": {
@@ -1710,12 +1710,12 @@
   },
   "adp": {
    "name": {
-    "uk": "М'яз-привідник великого пальця кисті",
+    "uk": "М’яз-привідник великого пальця кисті",
     "en": "Adductor pollicis"
    },
    "latin": "m. adductor pollicis",
    "origin": {
-    "uk": "Коса голівка — основи II–III п'ясткових кісток і головчаста кістка; поперечна — передня поверхня III п'ясткової кістки.",
+    "uk": "Коса голівка — основи II–III п’ясткових кісток і головчаста кістка; поперечна — передня поверхня III п’ясткової кістки.",
     "en": "Oblique head: bases of metacarpals II–III and capitate; transverse head: anterior third metacarpal."
    },
    "insertion": {
@@ -1731,13 +1731,13 @@
     "en": "Thumb adduction."
    },
    "why": {
-    "uk": "Глибокий шар долоні; його активність потрапляє в сигнал тенара та першого тильного міжкісткового м'яза.",
+    "uk": "Глибокий шар долоні; його активність потрапляє в сигнал тенара та першого тильного міжкісткового м’яза.",
     "en": "Deep palmar layer; its activity contaminates the thenar and first dorsal interosseous signals."
    }
   },
   "adm": {
    "name": {
-    "uk": "М'яз-відвідник мізинця",
+    "uk": "М’яз-відвідник мізинця",
     "en": "Abductor digiti minimi"
    },
    "latin": "m. abductor digiti minimi",
@@ -1758,7 +1758,7 @@
     "en": "Abduction of the little finger."
    },
    "why": {
-    "uk": "Найповерхневіший м'яз підвищення мізинця (гіпотенара) на ліктьовому краї кисті; може зберігатися, якщо ампутація зачепила лише променеві пальці.",
+    "uk": "Найповерхневіший м’яз підвищення мізинця (гіпотенара) на ліктьовому краї кисті; може зберігатися, якщо ампутація зачепила лише променеві пальці.",
     "en": "The most superficial hypothenar muscle on the ulnar border; may be preserved when only the radial digits were amputated."
    },
    "cmd": {
@@ -1768,19 +1768,19 @@
    "effort": {
     "level": "moderate",
     "text": {
-     "uk": "Малий м'яз.",
+     "uk": "Малий м’яз.",
      "en": "A small muscle."
     }
    }
   },
   "fdmb": {
    "name": {
-    "uk": "Короткий м'яз-згинач мізинця",
+    "uk": "Короткий м’яз-згинач мізинця",
     "en": "Flexor digiti minimi brevis"
    },
    "latin": "m. flexor digiti minimi brevis",
    "origin": {
-    "uk": "Гачок гачкуватої кістки та тримач м'язів-згиначів.",
+    "uk": "Гачок гачкуватої кістки та тримач м’язів-згиначів.",
     "en": "Hook of the hamate and flexor retinaculum."
    },
    "insertion": {
@@ -1792,22 +1792,22 @@
     "en": "Deep branch of the ulnar nerve."
    },
    "action": {
-    "uk": "Згинання мізинця в п'ястково-фаланговому суглобі.",
+    "uk": "Згинання мізинця в п’ястково-фаланговому суглобі.",
     "en": "Flexion of the little finger at the metacarpophalangeal joint."
    }
   },
   "odm": {
    "name": {
-    "uk": "М'яз-протиставник мізинця",
+    "uk": "М’яз-протиставник мізинця",
     "en": "Opponens digiti minimi"
    },
    "latin": "m. opponens digiti minimi",
    "origin": {
-    "uk": "Гачок гачкуватої кістки та тримач м'язів-згиначів.",
+    "uk": "Гачок гачкуватої кістки та тримач м’язів-згиначів.",
     "en": "Hook of the hamate and flexor retinaculum."
    },
    "insertion": {
-    "uk": "Присередній край V п'ясткової кістки.",
+    "uk": "Присередній край V п’ясткової кістки.",
     "en": "Medial border of the fifth metacarpal."
    },
    "nerve": {
@@ -1815,18 +1815,18 @@
     "en": "Deep branch of the ulnar nerve."
    },
    "action": {
-    "uk": "Підтягує V п'ясткову кістку вперед (протиставлення).",
+    "uk": "Підтягує V п’ясткову кістку вперед (протиставлення).",
     "en": "Draws the fifth metacarpal forwards (opposition)."
    }
   },
   "dio": {
    "name": {
-    "uk": "Тильні міжкісткові м'язи",
+    "uk": "Тильні міжкісткові м’язи",
     "en": "Dorsal interossei"
    },
    "latin": "mm. interossei dorsales",
    "origin": {
-    "uk": "Прилеглі поверхні сусідніх п'ясткових кісток (двоголові).",
+    "uk": "Прилеглі поверхні сусідніх п’ясткових кісток (двоголові).",
     "en": "Adjacent sides of neighbouring metacarpals (bipennate)."
    },
    "insertion": {
@@ -1842,7 +1842,7 @@
     "en": "Abduction of digits II–IV from the axis of the middle finger."
    },
    "why": {
-    "uk": "Перший тильний міжкістковий м'яз між I та II п'ястковими кістками — найбільший і поверхневий; решта лежать під сухожилками м'язів-розгиначів.",
+    "uk": "Перший тильний міжкістковий м’яз між I та II п’ястковими кістками — найбільший і поверхневий; решта лежать під сухожилками м’язів-розгиначів.",
     "en": "The first dorsal interosseous between metacarpals I and II is the largest and superficial; the others lie under the extensor tendons."
    },
    "cmd": {
@@ -1852,19 +1852,19 @@
    "effort": {
     "level": "moderate",
     "text": {
-     "uk": "Малий м'яз; найкращий кандидат — перший тильний міжкістковий.",
+     "uk": "Малий м’яз; найкращий кандидат — перший тильний міжкістковий.",
      "en": "A small muscle; the first dorsal interosseous is the best candidate."
     }
    }
   },
   "pio": {
    "name": {
-    "uk": "Долонні міжкісткові м'язи",
+    "uk": "Долонні міжкісткові м’язи",
     "en": "Palmar interossei"
    },
    "latin": "mm. interossei palmares",
    "origin": {
-    "uk": "Долонні поверхні II, IV і V п'ясткових кісток.",
+    "uk": "Долонні поверхні II, IV і V п’ясткових кісток.",
     "en": "Palmar surfaces of metacarpals II, IV and V."
    },
    "insertion": {
@@ -1880,18 +1880,18 @@
     "en": "Adduction of the digits towards the axis of the middle finger."
    },
    "why": {
-    "uk": "Лежать глибоко між п'ястковими кістками; ізольований поверхневий сигнал малоймовірний.",
+    "uk": "Лежать глибоко між п’ястковими кістками; ізольований поверхневий сигнал малоймовірний.",
     "en": "Deep between the metacarpals; an isolated surface signal is unlikely."
    }
   },
   "lumb": {
    "name": {
-    "uk": "Червоподібні м'язи",
+    "uk": "Червоподібні м’язи",
     "en": "Lumbricals"
    },
    "latin": "mm. lumbricales",
    "origin": {
-    "uk": "Сухожилки глибокого м'яза-згинача пальців.",
+    "uk": "Сухожилки глибокого м’яза-згинача пальців.",
     "en": "Tendons of flexor digitorum profundus."
    },
    "insertion": {
@@ -1903,17 +1903,17 @@
     "en": "I–II: median nerve; III–IV: deep branch of the ulnar nerve."
    },
    "action": {
-    "uk": "Згинання в п'ястково-фалангових і розгинання в міжфалангових суглобах.",
+    "uk": "Згинання в п’ястково-фалангових і розгинання в міжфалангових суглобах.",
     "en": "Flexion at the MCP and extension at the interphalangeal joints."
    },
    "why": {
-    "uk": "Малі м'язи серед сухожилків м'язів-згиначів; поверхнева ЕМГ від них практично не реєструється окремо.",
+    "uk": "Малі м’язи серед сухожилків м’язів-згиначів; поверхнева ЕМГ від них практично не реєструється окремо.",
     "en": "Small muscles among the flexor tendons; their surface EMG can hardly be recorded separately."
    }
   },
   "pm_clav": {
    "name": {
-    "uk": "Великий грудний м'яз, ключична частина",
+    "uk": "Великий грудний м’яз, ключична частина",
     "en": "Pectoralis major, clavicular part"
    },
    "latin": "m. pectoralis major, pars clavicularis",
@@ -1934,7 +1934,7 @@
     "en": "Shoulder flexion, adduction and internal rotation."
    },
    "why": {
-    "uk": "Поверхнева під ключицею; окрема від груднинно-реберної частини зона сигналу. Після дезартикуляції втрачає прикріплення до плечової кістки, тож працює за фантомних команд.",
+    "uk": "Поверхнева під ключицею; окрема від груднинно-реберної частини зона сигналу. Після вичленування втрачає прикріплення до плечової кістки, тож працює за фантомних команд.",
     "en": "Superficial below the clavicle; a signal zone separate from the sternocostal part. After disarticulation it loses its humeral insertion and responds to phantom commands."
    },
    "cmd": {
@@ -1942,13 +1942,13 @@
     "en": "Raise the arm forwards (phantom shoulder flexion)."
    },
    "xt": {
-    "uk": "Ключична частина дельтоподібного м'яза; груднинно-реберна частина.",
+    "uk": "Ключична частина дельтоподібного м’яза; груднинно-реберна частина.",
     "en": "Clavicular deltoid; sternocostal part."
    },
    "effort": {
     "level": "low",
     "text": {
-     "uk": "Великий поверхневий м'яз.",
+     "uk": "Великий поверхневий м’яз.",
      "en": "A large superficial muscle."
     }
    },
@@ -1958,7 +1958,7 @@
   },
   "pm_stern": {
    "name": {
-    "uk": "Великий грудний м'яз, груднинно-реберна частина",
+    "uk": "Великий грудний м’яз, груднинно-реберна частина",
     "en": "Pectoralis major, sternocostal part"
    },
    "latin": "m. pectoralis major, pars sternocostalis",
@@ -1993,7 +1993,7 @@
    "effort": {
     "level": "low",
     "text": {
-     "uk": "Великий поверхневий м'яз.",
+     "uk": "Великий поверхневий м’яз.",
      "en": "A large superficial muscle."
     }
    },
@@ -2003,12 +2003,12 @@
   },
   "pm_abd": {
    "name": {
-    "uk": "Великий грудний м'яз, черевна частина",
+    "uk": "Великий грудний м’яз, черевна частина",
     "en": "Pectoralis major, abdominal part"
    },
    "latin": "m. pectoralis major, pars abdominalis",
    "origin": {
-    "uk": "Передня пластинка піхви прямого м'яза живота.",
+    "uk": "Передня пластинка піхви прямого м’яза живота.",
     "en": "Anterior layer of the rectus sheath."
    },
    "insertion": {
@@ -2029,12 +2029,12 @@
   },
   "trap_desc": {
    "name": {
-    "uk": "Трапецієподібний м'яз, низхідна частина",
+    "uk": "Трапецієподібний м’яз, низхідна частина",
     "en": "Trapezius, descending part"
    },
    "latin": "m. trapezius, pars descendens",
    "origin": {
-    "uk": "Верхня каркова лінія, зовнішній потиличний виступ, каркова зв'язка.",
+    "uk": "Верхня каркова лінія, зовнішній потиличний виступ, каркова зв’язка.",
     "en": "Superior nuchal line, external occipital protuberance, nuchal ligament."
    },
    "insertion": {
@@ -2050,7 +2050,7 @@
     "en": "Elevation and upward rotation of the scapula."
    },
    "why": {
-    "uk": "Зберігається незалежно від рівня ампутації, а підйом надпліччя легко виконати свідомо; але цей рух потрібен і в повсякденній діяльності, а ремені обв'язки тиснуть саме на цю зону.",
+    "uk": "Зберігається незалежно від рівня ампутації, а підйом надпліччя легко виконати свідомо; але цей рух потрібен і в повсякденній діяльності, а ремені плечового бандажа тиснуть саме на цю зону.",
     "en": "Preserved regardless of level, and shoulder shrug is easy to perform voluntarily; but the same movement is needed in daily activities, and harness straps press on this area."
    },
    "cmd": {
@@ -2058,7 +2058,7 @@
     "en": "Shrug the shoulder towards the ear (real scapular movement)."
    },
    "xt": {
-    "uk": "Рухи шиї та голови; м'яз-підіймач лопатки.",
+    "uk": "Рухи шиї та голови; м’яз-підіймач лопатки.",
     "en": "Neck and head movement; levator scapulae."
    },
    "effort": {
@@ -2071,7 +2071,7 @@
   },
   "trap_trans": {
    "name": {
-    "uk": "Трапецієподібний м'яз, поперечна частина",
+    "uk": "Трапецієподібний м’яз, поперечна частина",
     "en": "Trapezius, transverse part"
    },
    "latin": "m. trapezius, pars transversa",
@@ -2094,7 +2094,7 @@
   },
   "trap_asc": {
    "name": {
-    "uk": "Трапецієподібний м'яз, висхідна частина",
+    "uk": "Трапецієподібний м’яз, висхідна частина",
     "en": "Trapezius, ascending part"
    },
    "latin": "m. trapezius, pars ascendens",
@@ -2117,7 +2117,7 @@
   },
   "infra": {
    "name": {
-    "uk": "Підостьовий м'яз",
+    "uk": "Підостьовий м’яз",
     "en": "Infraspinatus"
    },
    "latin": "m. infraspinatus",
@@ -2138,7 +2138,7 @@
     "en": "External rotation of the shoulder."
    },
    "why": {
-    "uk": "Поверхнево в підостьовій ямці, частково під трапецієподібним і дельтоподібним м'язами. Після дезартикуляції реагує лише на фантомні команди.",
+    "uk": "Поверхнево в підостьовій ямці, частково під трапецієподібним і дельтоподібним м’язами. Після вичленування реагує лише на фантомні команди.",
     "en": "Superficial in the infraspinous fossa, partly beneath trapezius and deltoid. After disarticulation it responds only to phantom commands."
    },
    "cmd": {
@@ -2146,7 +2146,7 @@
     "en": "Rotate the arm outwards (phantom external rotation)."
    },
    "xt": {
-    "uk": "Малий і великий круглі м'язи; рухи лопатки.",
+    "uk": "Малий і великий круглі м’язи; рухи лопатки.",
     "en": "Teres minor and major; scapular movement."
    },
    "effort": {
@@ -2159,7 +2159,7 @@
   },
   "supra": {
    "name": {
-    "uk": "Надостьовий м'яз",
+    "uk": "Надостьовий м’яз",
     "en": "Supraspinatus"
    },
    "latin": "m. supraspinatus",
@@ -2180,13 +2180,13 @@
     "en": "Shoulder abduction (initial phase)."
    },
    "why": {
-    "uk": "Вкритий трапецієподібним м'язом; ізольований поверхневий сигнал малоймовірний.",
+    "uk": "Вкритий трапецієподібним м’язом; ізольований поверхневий сигнал малоймовірний.",
     "en": "Covered by trapezius; an isolated surface signal is unlikely."
    }
   },
   "teres_maj": {
    "name": {
-    "uk": "Великий круглий м'яз",
+    "uk": "Великий круглий м’яз",
     "en": "Teres major"
    },
    "latin": "m. teres major",
@@ -2207,7 +2207,7 @@
     "en": "Shoulder adduction, extension and internal rotation."
    },
    "why": {
-    "uk": "Біля нижнього кута лопатки; разом із найширшим м'язом спини утворює задню пахвову складку.",
+    "uk": "Біля нижнього кута лопатки; разом із найширшим м’язом спини утворює задню пахвову складку.",
     "en": "Near the inferior angle of the scapula; with latissimus dorsi it forms the posterior axillary fold."
    },
    "cmd": {
@@ -2215,7 +2215,7 @@
     "en": "Move the arm backwards and inwards (phantom movement)."
    },
    "xt": {
-    "uk": "Найширший м'яз спини; рухи лопатки.",
+    "uk": "Найширший м’яз спини; рухи лопатки.",
     "en": "Latissimus dorsi; scapular movement."
    },
    "effort": {
@@ -2228,7 +2228,7 @@
   },
   "teres_min": {
    "name": {
-    "uk": "Малий круглий м'яз",
+    "uk": "Малий круглий м’яз",
     "en": "Teres minor"
    },
    "latin": "m. teres minor",
@@ -2251,7 +2251,7 @@
   },
   "rhomb_maj": {
    "name": {
-    "uk": "Великий ромбоподібний м'яз",
+    "uk": "Великий ромбоподібний м’яз",
     "en": "Rhomboid major"
    },
    "latin": "m. rhomboideus major",
@@ -2272,18 +2272,18 @@
     "en": "Retraction of the scapula."
    },
    "why": {
-    "uk": "Вкритий трапецієподібним м'язом; поверхнева ЕМГ значною мірою відображає трапецієподібний.",
+    "uk": "Вкритий трапецієподібним м’язом; поверхнева ЕМГ значною мірою відображає трапецієподібний.",
     "en": "Covered by trapezius; surface EMG largely reflects trapezius."
    }
   },
   "rhomb_min": {
    "name": {
-    "uk": "Малий ромбоподібний м'яз",
+    "uk": "Малий ромбоподібний м’яз",
     "en": "Rhomboid minor"
    },
    "latin": "m. rhomboideus minor",
    "origin": {
-    "uk": "Каркова зв'язка, остисті відростки C7–T1 хребців.",
+    "uk": "Каркова зв’язка, остисті відростки C7–T1 хребців.",
     "en": "Nuchal ligament, spinous processes of C7–T1."
    },
    "insertion": {
@@ -2301,7 +2301,7 @@
   },
   "serr": {
    "name": {
-    "uk": "Передній зубчастий м'яз",
+    "uk": "Передній зубчастий м’яз",
     "en": "Serratus anterior"
    },
    "latin": "m. serratus anterior",
@@ -2322,13 +2322,13 @@
     "en": "Protraction and upward rotation of the scapula."
    },
    "why": {
-    "uk": "Поверхневий лише на бічній грудній стінці між великим грудним і найширшим м'язами; рухи лопатки та дихання змінюють сигнал.",
+    "uk": "Поверхневий лише на бічній грудній стінці між великим грудним і найширшим м’язами; рухи лопатки та дихання змінюють сигнал.",
     "en": "Superficial only on the lateral chest wall between pectoralis major and latissimus dorsi; scapular movement and breathing alter the signal."
    }
   },
   "lev": {
    "name": {
-    "uk": "М'яз-підіймач лопатки",
+    "uk": "М’яз-підіймач лопатки",
     "en": "Levator scapulae"
    },
    "latin": "m. levator scapulae",
@@ -2351,12 +2351,12 @@
   },
   "scm": {
    "name": {
-    "uk": "Груднинно-ключично-соскоподібний м'яз",
+    "uk": "Груднинно-ключично-соскоподібний м’яз",
     "en": "Sternocleidomastoid"
    },
    "latin": "m. sternocleidomastoideus",
    "origin": {
-    "uk": "Руків'я груднини та присередня третина ключиці.",
+    "uk": "Руків’я груднини та присередня третина ключиці.",
     "en": "Manubrium and medial third of the clavicle."
    },
    "insertion": {
@@ -2374,7 +2374,7 @@
   },
   "lat": {
    "name": {
-    "uk": "Найширший м'яз спини",
+    "uk": "Найширший м’яз спини",
     "en": "Latissimus dorsi"
    },
    "latin": "m. latissimus dorsi",
@@ -2395,7 +2395,7 @@
     "en": "Shoulder extension, adduction and internal rotation."
    },
    "why": {
-    "uk": "Велика поверхнева площа на бічній і задній стінці тулуба. У 3D-моделі BodyParts3D цього м'яза немає, тому його контур показано схематично.",
+    "uk": "Велика поверхнева площа на бічній і задній стінці тулуба. У 3D-моделі BodyParts3D цього м’яза немає, тому його контур показано схематично.",
     "en": "A large superficial area on the lateral and posterior trunk wall. This muscle is missing from the BodyParts3D model, so its outline is shown schematically."
    },
    "cmd": {
@@ -2403,13 +2403,13 @@
     "en": "Move the arm backwards and downwards (phantom movement)."
    },
    "xt": {
-    "uk": "Великий круглий м'яз; рухи тулуба.",
+    "uk": "Великий круглий м’яз; рухи тулуба.",
     "en": "Teres major; trunk movement."
    },
    "effort": {
     "level": "low",
     "text": {
-     "uk": "Великий поверхневий м'яз.",
+     "uk": "Великий поверхневий м’яз.",
      "en": "A large superficial muscle."
     }
    },
@@ -2424,7 +2424,7 @@
    },
    "latin": "humerus",
    "note": {
-    "uk": "Присередній і бічний надвиростки — місця початку спільних сухожилків м'язів-згиначів і м'язів-розгиначів. Над ними переважає сухожилкова тканина, тому сигнал слабкий.",
+    "uk": "Присередній і бічний надвиростки — місця початку спільних сухожилків м’язів-згиначів і м’язів-розгиначів. Над ними переважає сухожилкова тканина, тому сигнал слабкий.",
     "en": "The medial and lateral epicondyles give origin to the common flexor and extensor tendons. Tendinous tissue predominates over them, so the signal is weak."
    }
   },
@@ -2435,7 +2435,7 @@
    },
    "latin": "radius",
    "note": {
-    "uk": "Дистальний кінець і шилоподібний відросток вкриті переважно сухожилками: м'язового сигналу мало.",
+    "uk": "Дистальний кінець і шилоподібний відросток вкриті переважно сухожилками: м’язового сигналу мало.",
     "en": "The distal end and styloid process are covered mainly by tendons: little muscle signal."
    }
   },
@@ -2446,7 +2446,7 @@
    },
    "latin": "ulna",
    "note": {
-    "uk": "Ліктьовий відросток і задній край лежать підшкірно: між кісткою та електродом немає м'язової тканини, тож сигналу немає. Окремий референтний електрод, якщо система його потребує, розміщують саме над такою електрично неактивною ділянкою (Hermens et al., 2000).",
+    "uk": "Ліктьовий відросток і задній край лежать підшкірно: між кісткою та електродом немає м’язової тканини, тож сигналу немає. Окремий референтний електрод, якщо система його потребує, розміщують саме над такою електрично неактивною ділянкою (Hermens et al., 2000).",
     "en": "The olecranon and posterior border are subcutaneous: there is no muscle between bone and electrode, so there is no signal. A separate reference electrode, if the system needs one, goes over such an electrically inactive area (Hermens et al., 2000)."
    }
   },
@@ -2457,7 +2457,7 @@
    },
    "latin": "scapula",
    "note": {
-    "uk": "Ость і акроміон лежать підшкірно: м'язового сигналу немає.",
+    "uk": "Ость і акроміон лежать підшкірно: м’язового сигналу немає.",
     "en": "The spine and acromion are subcutaneous: no muscle signal."
    }
   },
@@ -2468,29 +2468,29 @@
    },
    "latin": "clavicula",
    "note": {
-    "uk": "Підшкірна кістка: м'язового сигналу немає; орієнтир для ключичної частини великого грудного м'яза.",
+    "uk": "Підшкірна кістка: м’язового сигналу немає; орієнтир для ключичної частини великого грудного м’яза.",
     "en": "A subcutaneous bone: no muscle signal; a landmark for the clavicular part of pectoralis major."
    }
   },
   "carpus": {
    "name": {
-    "uk": "Кістки зап'ястка",
+    "uk": "Кістки зап’ястка",
     "en": "Carpal bones"
    },
    "latin": "ossa carpi",
    "note": {
-    "uk": "Зап'ясток вкритий сухожилками й тримачами: м'язового сигналу немає.",
+    "uk": "Зап’ясток вкритий сухожилками й тримачами: м’язового сигналу немає.",
     "en": "The wrist is covered by tendons and retinacula: no muscle signal."
    }
   },
   "metacarpus": {
    "name": {
-    "uk": "П'ясткові кістки",
+    "uk": "П’ясткові кістки",
     "en": "Metacarpals"
    },
    "latin": "ossa metacarpi",
    "note": {
-    "uk": "З тильного боку вкриті переважно сухожилками м'язів-розгиначів.",
+    "uk": "З тильного боку вкриті переважно сухожилками м’язів-розгиначів.",
     "en": "Dorsally covered mainly by the extensor tendons."
    }
   },
@@ -2501,7 +2501,7 @@
    },
    "latin": "phalanges",
    "note": {
-    "uk": "М'язів на фалангах немає.",
+    "uk": "М’язів на фалангах немає.",
     "en": "There are no muscles on the phalanges."
    }
   },
@@ -2512,7 +2512,7 @@
    },
    "latin": "sternum",
    "note": {
-    "uk": "Підшкірна кістка: м'язового сигналу немає.",
+    "uk": "Підшкірна кістка: м’язового сигналу немає.",
     "en": "A subcutaneous bone: no muscle signal."
    }
   },
@@ -2540,7 +2540,7 @@
   },
   "retinaculum": {
    "name": {
-    "uk": "Тримач м'язів-згиначів",
+    "uk": "Тримач м’язів-згиначів",
     "en": "Flexor retinaculum"
    },
    "latin": "retinaculum musculorum flexorum",
@@ -2627,7 +2627,7 @@
     }
    ],
    "note": {
-    "uk": "Електрод 13E200 у манжеті з еластичного матеріалу, яка створює герметичне з'єднання між внутрішнім і зовнішнім куксоприймачами; придатний і для вакуумних куксоприймачів (дані виробника). Розміри манжети на схемі умовні.",
+    "uk": "Електрод 13E200 у манжеті з еластичного матеріалу, яка створює герметичне з’єднання між внутрішнім і зовнішнім куксоприймачами; придатний і для вакуумних куксоприймачів (дані виробника). Розміри манжети на схемі умовні.",
     "en": "A 13E200 electrode embedded in an elastic mounting suspension that creates an airtight seal between the inner and outer sockets; also suitable for suction sockets (manufacturer data). Flange dimensions in the drawing are indicative."
    },
    "url": "https://www.ottobock.com/en-gb/product/13E202-106650"
@@ -2635,7 +2635,7 @@
   {
    "id": "remote",
    "name": {
-    "uk": "Віддалений електрод (куполи)",
+    "uk": "Віддалений електрод (купольні контакти)",
     "en": "Remote electrode (domes)"
    },
    "example": "Ottobock 13E400 / 13E401",
@@ -2681,7 +2681,7 @@
    },
    "basis": "evidence",
    "text": {
-    "uk": "У сухожилку немає м'язових волокон, тож він не генерує потенціалів дії. Електрод розміщують на середній лінії черевця між м'язово-сухожилковим переходом і найближчою зоною іннервації (De Luca, 1997). На схемі такі зони світлі, а в дистальній третині передпліччя вони переважають.",
+    "uk": "У сухожилку немає м’язових волокон, тож він не генерує потенціалів дії. Електрод розміщують на середній лінії черевця між м’язово-сухожилковим переходом і найближчою зоною іннервації (De Luca, 1997). На схемі такі зони світлі, а в дистальній третині передпліччя вони переважають.",
     "en": "Tendons contain no muscle fibres, so they generate no action potentials. The electrode belongs on the midline of the belly, between the myotendinous junction and the nearest innervation zone (De Luca, 1997). Such zones are pale in the diagram and predominate in the distal third of the forearm."
    }
   },
@@ -2692,7 +2692,7 @@
    },
    "basis": "mechanistic",
    "text": {
-    "uk": "Над надвиростками, ліктьовим відростком, заднім краєм ліктьової кістки, остю лопатки та ключицею між кісткою й електродом немає м'язів, тож сигналу немає.",
+    "uk": "Над надвиростками, ліктьовим відростком, заднім краєм ліктьової кістки, остю лопатки та ключицею між кісткою й електродом немає м’язів, тож сигналу немає.",
     "en": "Over the epicondyles, olecranon, posterior ulnar border, scapular spine and clavicle there is no muscle between bone and electrode, so there is no signal."
    }
   },
@@ -2714,18 +2714,18 @@
    },
    "basis": "mechanistic",
    "text": {
-    "uk": "Тканини діють як об'ємний провідник: що глибше м'яз і товща підшкірна клітковина, то слабший і менш вибірковий сигнал на шкірі.",
+    "uk": "Тканини діють як об’ємний провідник: що глибше м’яз і товща підшкірна клітковина, то слабший і менш вибірковий сигнал на шкірі.",
     "en": "Tissue acts as a volume conductor: the deeper the muscle and the thicker the subcutaneous layer, the weaker and less selective the signal at the skin."
    }
   },
   {
    "title": {
-    "uk": "Межа між м'язами",
+    "uk": "Межа між м’язами",
     "en": "Border between muscles"
    },
    "basis": "evidence",
    "text": {
-    "uk": "Біля межі з сусіднім м'язом зростають перехресні наводки; SENIAM рекомендує розміщувати сенсор подалі від країв м'яза (Hermens et al., 2000).",
+    "uk": "Біля межі з сусіднім м’язом зростають перехресні наводки; SENIAM рекомендує розміщувати сенсор подалі від країв м’яза (Hermens et al., 2000).",
     "en": "Near the border with a neighbouring muscle, crosstalk increases; SENIAM recommends placing the sensor away from muscle edges (Hermens et al., 2000)."
    }
   },
@@ -2736,7 +2736,7 @@
    },
    "basis": "mechanistic",
    "text": {
-    "uk": "Змінюють провідність і відстань до м'яза; рухливі рубці зміщують електрод відносно черевця.",
+    "uk": "Змінюють провідність і відстань до м’яза; рухливі рубці зміщують електрод відносно черевця.",
     "en": "They change conductivity and distance to the muscle; mobile scars shift the electrode relative to the belly."
    }
   }
@@ -2749,7 +2749,7 @@
   "principles": [
    {
     "text": {
-     "uk": "Обирайте великий поверхневий м'яз: він дає сильніший сигнал за меншої частки максимального зусилля.",
+     "uk": "Обирайте великий поверхневий м’яз: він дає сильніший сигнал за меншої частки максимального зусилля.",
      "en": "Choose a large superficial muscle: it gives a stronger signal at a smaller fraction of maximal effort."
     },
     "basis": "mechanistic"
@@ -2763,14 +2763,14 @@
    },
    {
     "text": {
-     "uk": "Уникайте м'язів, навантажених у повсякденних рухах (плечо-променевий, дельтоподібний, трапецієподібний): вони дають небажані активації та втомлюються від постуральної роботи.",
+     "uk": "Уникайте м’язів, навантажених у повсякденних рухах (плечо-променевий, дельтоподібний, трапецієподібний): вони дають небажані активації та втомлюються від постуральної роботи.",
      "en": "Avoid muscles loaded in everyday movement (brachioradialis, deltoid, trapezius): they cause unwanted activations and tire from postural work."
     },
     "basis": "mechanistic"
    },
    {
     "text": {
-     "uk": "На трансрадіальному рівні електроди зазвичай не ставлять на м'язи-привертачі, бо пацієнти швидко втомлюються.",
+     "uk": "На трансрадіальному рівні електроди зазвичай не ставлять на м’язи-привертачі, бо пацієнти швидко втомлюються.",
      "en": "At the transradial level, electrodes are usually not placed over the pronators because patients tire quickly."
     },
     "basis": "expert"
@@ -2798,7 +2798,7 @@
    }
   },
   "note": {
-   "uk": "Оцінка зусилля — механістичне міркування (розмір і поверхневість м'яза, функціональне навантаження) та клінічний досвід, а не результат досліджень. Площу перерізу виміряно в одній референтній 3D-моделі тіла.",
+   "uk": "Оцінка зусилля — механістичне міркування (розмір і поверхневість м’яза, функціональне навантаження) та клінічний досвід, а не результат досліджень. Площу перерізу виміряно в одній референтній 3D-моделі тіла.",
    "en": "The effort rating is mechanistic reasoning (muscle size and depth, functional load) and clinical experience, not a research result. Cross-sectional area was measured in a single reference 3D body model."
   }
  },
@@ -2809,7 +2809,7 @@
     "en": "Command"
    },
    "x": {
-    "uk": "Пацієнт уявляє рух відсутньої кисті (фантомний рух). Мозок надсилає імпульси до рухових одиниць м'язів, що лишилися в залишковій кінцівці.",
+    "uk": "Пацієнт уявляє рух відсутньої кисті (фантомний рух). Мозок надсилає імпульси до рухових одиниць м’язів, що лишилися в залишковій кінцівці.",
     "en": "The patient imagines moving the missing hand (phantom movement). The brain sends impulses to the motor units of the muscles left in the residual limb."
    }
   },
@@ -2819,7 +2819,7 @@
     "en": "Action potentials"
    },
    "x": {
-    "uk": "М'язові волокна генерують потенціали дії, що поширюються від зони іннервації до сухожилків. На шкірі вони додаються в поверхневу ЕМГ — сигнал мікро- й мілівольтного діапазону.",
+    "uk": "М’язові волокна генерують потенціали дії, що поширюються від зони іннервації до сухожилків. На шкірі вони сумуються в поверхневу ЕМГ — сигнал мікро- й мілівольтного діапазону.",
     "en": "Muscle fibres generate action potentials that propagate from the innervation zone towards the tendons. At the skin they sum into the surface EMG, a signal in the microvolt-to-millivolt range."
    }
   },
@@ -2829,7 +2829,7 @@
     "en": "Differential amplification"
    },
    "x": {
-    "uk": "Два контакти електрода над черевцем «бачать» сигнал м'яза по-різному, а завади (мережа 50 Гц, ЕКГ, рух) — однаково. Підсилювач віднімає одне від іншого: спільні завади гасяться, сигнал м'яза лишається.",
+    "uk": "Два контакти електрода над черевцем «бачать» сигнал м’яза по-різному, а завади (мережа 50 Гц, ЕКГ, рух) — однаково. Підсилювач віднімає одне від іншого: спільні завади гасяться, сигнал м’яза лишається.",
     "en": "The electrode's two contacts over the belly 'see' the muscle signal differently but interference (50 Hz mains, ECG, motion) equally. The amplifier subtracts one from the other: common interference cancels and the muscle signal remains."
    }
   },
@@ -2839,17 +2839,17 @@
     "en": "Filtering"
    },
    "x": {
-    "uk": "Фільтр пропускає лише частоти м'язового сигналу; наприклад, у електрода MyoBock 13E200 смуга пропускання — 90–450 Гц (дані виробника). Низькочастотні артефакти руху та високочастотний шум відсікаються.",
+    "uk": "Фільтр пропускає лише частоти м’язового сигналу; наприклад, в електрода MyoBock 13E200 смуга пропускання — 90–450 Гц (дані виробника). Низькочастотні артефакти руху та високочастотний шум відсікаються.",
     "en": "The filter passes only muscle-signal frequencies; for example, the MyoBock 13E200 has a 90–450 Hz bandwidth (manufacturer data). Low-frequency motion artefacts and high-frequency noise are rejected."
    }
   },
   {
    "t": {
-    "uk": "Огинаюча",
+    "uk": "Обвідна",
     "en": "Envelope"
    },
    "x": {
-    "uk": "Сигнал випрямляють і згладжують: отримують огинаючу, яка зростає разом зі зусиллям.",
+    "uk": "Сигнал випрямляють і згладжують: отримують обвідну, яка зростає разом зі зусиллям.",
     "en": "The signal is rectified and smoothed into an envelope that rises with effort."
    }
   },
@@ -2859,7 +2859,7 @@
     "en": "Control"
    },
    "x": {
-    "uk": "Коли огинаюча перетинає поріг, мотор вмикається; у пропорційному керуванні швидкість чи сила залежать від амплітуди. У двоканальній схемі один канал розкриває кисть, інший — закриває; у розпізнаванні патернів алгоритм класифікує картину активності багатьох каналів (Scheme & Englehart, 2011).",
+    "uk": "Коли обвідна перетинає поріг, мотор вмикається; у пропорційному керуванні швидкість чи сила залежать від амплітуди. У двоканальній схемі один канал розкриває кисть, інший — закриває; у розпізнаванні патернів алгоритм класифікує картину активності багатьох каналів (Scheme & Englehart, 2011).",
     "en": "When the envelope crosses the threshold, the motor starts; with proportional control, speed or force follows the amplitude. In a two-channel set-up one channel opens the hand and the other closes it; in pattern recognition an algorithm classifies the activity pattern of many channels (Scheme & Englehart, 2011)."
    }
   }
@@ -2871,7 +2871,7 @@
     "en": "Crosstalk"
    },
    "text": {
-    "uk": "Тканини проводять сигнал сусідніх м'язів-синергістів та антагоністів. Розміщуйте електрод над черевцем м'яза, подалі від його країв і сухожилків, і перевіряйте ізольованість сигналу під час міотесту (De Luca, 1997; Hermens et al., 2000).",
+    "uk": "Тканини проводять сигнал сусідніх м’язів-синергістів та антагоністів. Розміщуйте електрод над черевцем м’яза, подалі від його країв і сухожилків, і перевіряйте ізольованість сигналу під час міотесту (De Luca, 1997; Hermens et al., 2000).",
     "en": "Tissue conducts signals from neighbouring synergists and antagonists. Place the electrode over the muscle belly, away from its edges and tendons, and check signal isolation during myotesting (De Luca, 1997; Hermens et al., 2000)."
    },
    "basis": "evidence"
@@ -2882,7 +2882,7 @@
     "en": "Scars, adhesions and skin grafts"
    },
    "text": {
-    "uk": "Погіршують контакт і стабільність сигналу; рухливі рубці зміщують електрод відносно м'яза під ним.",
+    "uk": "Погіршують контакт і стабільність сигналу; рухливі рубці зміщують електрод відносно м’яза під ним.",
     "en": "They impair contact and signal stability; mobile scars shift the electrode relative to the underlying muscle."
    },
    "basis": "mechanistic"
@@ -2893,7 +2893,7 @@
     "en": "Sweat and moisture in the liner or socket"
    },
    "text": {
-    "uk": "Змінюють імпеданс контакту шкіра–електрод: можливі артефакти, втрата контакту й замикання між полюсами.",
+    "uk": "Змінюють імпеданс контакту «шкіра — електрод»: можливі артефакти, втрата контакту й замикання між полюсами.",
     "en": "They change skin–electrode contact impedance, causing artefacts, loss of contact or bridging between poles."
    },
    "basis": "mechanistic"
@@ -2904,7 +2904,7 @@
     "en": "Socket shift"
    },
    "text": {
-    "uk": "Під час надягання та зняття протеза зміщення електродів неминуче й знижує точність розпізнавання патернів (Young et al., 2011).",
+    "uk": "Під час вдягання та знімання протеза зміщення електродів неминуче й знижує точність розпізнавання патернів (Young et al., 2011).",
     "en": "Electrode shift is inevitable during donning and doffing and reduces pattern recognition accuracy (Young et al., 2011)."
    },
    "basis": "evidence"

@@ -9,7 +9,7 @@ limitations: "The results of the take-home trial have not yet been published in 
 tags: ["LUKE Arm", "neural interface", "sensory feedback"]
 terms:
   - { uk: "прямий нервовий інтерфейс", en: "direct nerve interface" }
-  - { uk: "сенсорний зворотний зв'язок", en: "sensory feedback" }
+  - { uk: "сенсорний зворотний зв’язок", en: "sensory feedback" }
   - { uk: "багатосуглобовий протез", en: "multi-articulating prosthesis" }
   - { uk: "домашнє випробування", en: "take-home trial" }
 references:
@@ -20,7 +20,7 @@ telegram: "https://t.me/prosthetics_ukraine/494"
 
 September 2026 brought a notable development in upper limb prosthetics: the first clinical trial of a neurally controlled prosthesis based on the LUKE Arm system began *in a home setting*. Within this study, the system is referred to as the Utah Bionic Arm.
 
-The first participant to take the system home was Alexander "Avi" Davidson, who lost his left arm in a fall from height 17 years ago.
+The first participant to take the system home was Alexander ‘Avi’ Davidson, who lost his left arm in a fall from height 17 years ago.
 
 (The name LUKE Arm is a reference to Luke Skywalker's bionic hand.)
 

@@ -142,7 +142,7 @@ export function tdWidth(d: TDCurve, e: number): number {
   return d.open;
 }
 
-/** Податливість бандажа та м'яких тканин, мм/Н — УМОВНЕ значення: частина ходу «з'їдається» розтягом строп. */
+/** Податливість бандажа та м’яких тканин, мм/Н — УМОВНЕ значення: частина ходу «з’їдається» розтягом строп. */
 export const COMPLIANCE = 0.08;
 
 /** Межа роботи без утоми: 20 % від максимального зусилля користувача (Hichert et al. 2018). */
@@ -177,7 +177,7 @@ function bisect(f: (v: number) => number, lo: number, hi: number, n = 60) {
   return (lo + hi) / 2;
 }
 
-/** Розв'язок рівноваги: тіло тягне на k·raw мм, частина ходу йде на розтяг бандажа (c·F_вх),
+/** Розв’язок рівноваги: тіло тягне на k·raw мм, частина ходу йде на розтяг бандажа (c·F_вх),
  *  решта відкриває ТП; зусилля обмежене максимумом користувача. */
 export function solveOpening(p: OpeningInput): OpeningResult {
   const c = p.compliance ?? COMPLIANCE;
@@ -211,9 +211,9 @@ export function solveOpening(p: OpeningInput): OpeningResult {
 
 export const G = 9.81;
 export const TH = {
-  forearm: 300, // мм, вісь ліктя → зап'ястя (УМОВНО, типовий порядок величини)
+  forearm: 300, // мм, вісь ліктя → зап’ястя (УМОВНО, типовий порядок величини)
   comShare: 0.45, // центр мас передпліччя, частка довжини (УМОВНО)
-  tdArm: 60, // мм від зап'ястя до центру мас ТП (УМОВНО)
+  tdArm: 60, // мм від зап’ястя до центру мас ТП (УМОВНО)
   alphaMax: 135, // °, діапазон згинання ліктя (УМОВНО)
   rLift: [15, 40] as Vec, // мм, плече сили тяги згинання (за замовчуванням 25)
   rLiftDefault: 25,
@@ -315,7 +315,7 @@ export function socketRadius(s: number): number {
 const clamp = (v: number, r: Vec) => Math.max(r[0], Math.min(r[1], v));
 
 export function trScheme(g: TRSchemeInput) {
-  // y донизу (як у SVG); тильна поверхня — від'ємні y
+  // y донизу (як у SVG); тильна поверхня — від’ємні y
   const at = (s: number, h: number): Vec => [s, -h];
   const sP = clamp(g.sProx, TR.sProx);
   const sD = clamp(g.sDist, TR.sDist);

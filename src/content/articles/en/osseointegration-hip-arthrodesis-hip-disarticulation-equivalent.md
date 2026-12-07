@@ -1,5 +1,5 @@
 ---
-title: "To get her walking, they fused her hip for good: osseointegration through a hip arthrodesis — what a single case can show"
+title: "To get her walking, they fused her hip for good: osseointegration through a hip arthrodesis – what a single case can show"
 description: "A case report in JBJS Case Connector (2026): single-stage hip arthrodesis, high transfemoral amputation and osseointegration with an implant passing through the femur into the pelvis. I examine the surgical and prosthetic construct, the biomechanics of a fused pelvis as an anchor point, and the limits of what an n = 1 report can establish."
 category: research
 section: prosthetics
@@ -17,8 +17,8 @@ terms:
   - { uk: "нефункціональна (млява) кінцівка", en: "flail limb" }
   - { uk: "імплантат із посадкою з натягом", en: "press-fit implant" }
   - { uk: "абатмент (черезшкірний конектор)", en: "abutment" }
-  - { uk: "таргетна м'язова реіннервація", en: "targeted muscle reinnervation, TMR" }
-  - { uk: "регенеративний периферичний нервовий інтерфейс", en: "regenerative peripheral nerve interface, RPNI" }
+  - { uk: "цільова м’язова реіннервація", en: "targeted muscle reinnervation, TMR" }
+  - { uk: "регенеративний інтерфейс периферичного нерва", en: "regenerative peripheral nerve interface, RPNI" }
   - { uk: "мікропроцесорний колінний модуль", en: "microprocessor-controlled knee, MPK" }
   - { uk: "активний (моторизований) колінний модуль", en: "powered knee" }
   - { uk: "чотириланковий (поліцентричний) механізм", en: "four-bar linkage" }
@@ -38,13 +38,13 @@ references:
     doi: "10.1097/SLA.0000000000003088"
   - text: "Callaghan JJ, Brand RA, Pedersen DR. Hip arthrodesis. A long-term follow-up. J Bone Joint Surg Am. 1985;67(9):1328–1335."
     doi: "10.2106/00004623-198567090-00004"
-  - text: "Ottobock US. 3R49 — Single Axis Knee Joint, Brake, Titan: professional product page (accessed 5 December 2026)."
+  - text: "Ottobock US. 3R49 – Single Axis Knee Joint, Brake, Titan: professional product page (accessed 5 December 2026)."
     url: "https://professionals.ottobockus.com/p/3R49"
 featured: false
 draft: false
 ---
 
-To get the patient walking without crutches again, the surgeons deliberately took away her hip joint: they fused the femoral head to the acetabulum. The prosthetist then had to rebuild a "hip" further down, in the thigh section of the prosthesis, by mounting a joint in reverse. That paradox is, in my view, the essence of the case described by [Page et al. in *JBJS Case Connector*](https://doi.org/10.2106/JBJS.CC.26.00259): the hip joint was sacrificed to gain a long, rigid bony base for the implant.
+To get the patient walking without crutches again, the surgeons deliberately took away her hip joint: they fused the femoral head to the acetabulum. The prosthetist then had to rebuild a ‘hip’ further down, in the thigh section of the prosthesis, by mounting a joint in reverse. That paradox is, in my view, the essence of the case described by [Page et al. in *JBJS Case Connector*](https://doi.org/10.2106/JBJS.CC.26.00259): the hip joint was sacrificed to gain a long, rigid bony base for the implant.
 
 The patient had a non-functional (flail) lower limb after a traumatic hip dislocation with complete motor loss of the sciatic nerve, hip and knee contractures, and neuropathic pain. For Ukrainian clinicians the case is interesting above all as a decision model. What do you do when limb-salvage options are exhausted and the limb itself has become the obstacle to walking? I analysed the full text of the report and separately checked several of its statements against primary sources and the manufacturer's catalogue.
 
@@ -85,11 +85,11 @@ The abutment exits the thigh about 4 inches (≈ 10 cm) below the level of the n
 
 **First construct:**
 - several offset adapters to bring the support point under the body;
-- a small manual-locking joint mounted in reverse below the abutment: it acted as the "hip" joint within the thigh section and was unlocked to allow sitting;
+- a small manual-locking joint mounted in reverse below the abutment: it acted as the ‘hip’ joint within the thigh section and was unlocked to allow sitting;
 - a Rheo XC microprocessor-controlled knee (MPK);
 - a dynamic foot with rotation absorption.
 
-At 6 months the patient walked with a single crutch. At the same time she reported growing soft-tissue discomfort around the thigh, and her walking range was limited by fatigue: the locked "hip" joint had to be swung forward with trunk and pelvic effort.
+At 6 months the patient walked with a single crutch. At the same time she reported growing soft-tissue discomfort around the thigh, and her walking range was limited by fatigue: the locked ‘hip’ joint had to be swung forward with trunk and pelvic effort.
 
 **Second construct:**
 - in place of the manual lock, a four-bar linkage joint with hydraulic control and friction bushings, mounted in reverse (retroverted) to provide thigh flexion;
@@ -101,7 +101,7 @@ The authors report that walking became more comfortable, faster and longer strai
 
 *Mechanistic reasoning (level 6): my interpretation, not measured in the article.*
 
-- **A rigid segment instead of a joint.** After the arthrodesis, the pelvis and the femoral remnant become one rigid body. Every tilt or rotation of the pelvis is transmitted to the abutment without loss. In a conventional hip disarticulation socket, part of this motion is absorbed by soft tissue as pistoning and socket rotation. Here there is no such play. This is probably what the patient describes as "excellent leverage" for controlling the prosthesis.
+- **A rigid segment instead of a joint.** After the arthrodesis, the pelvis and the femoral remnant become one rigid body. Every tilt or rotation of the pelvis is transmitted to the abutment without loss. In a conventional hip disarticulation socket, part of this motion is absorbed by soft tissue as pistoning and socket rotation. Here there is no such play. This is probably what the patient describes as ‘excellent leverage’ for controlling the prosthesis.
 - **The price of rigidity: no active hip flexion.** Advancing the limb in swing needs a flexion moment at the hip. With no anatomical joint, the prosthesis has to provide that flexion. Hence the logic of the second iteration: a joint in the thigh section provides kinematic freedom, hydraulics and friction control it, and the powered knee adds positive mechanical work where active hip flexion is impossible. The improvement after the component change fits this scheme well, although it was not quantified.
 - **Offset means bending moment.** The abutment points into abduction and flexion, while the foot must be brought under the centre of mass. Every millimetre of horizontal offset of the ground reaction line from the abutment axis adds bending moment at the implant–bone interface. In this case part of that moment also reaches the arthrodesis while it is still fusing. So, in my view, adapter geometry here is not only an alignment question but also a question of load on the fusion site.
 - **A four-bar linkage upside down.** In a knee, the position of the instantaneous centre of rotation (ICR) relative to the load line determines stance stability. Turning the mechanism over to serve as a hip joint changes that geometry. The article does not describe how it was set up (stance behaviour, alignment, flexion limits). For a prosthetist who wants to reproduce the solution, this is the main gap.
@@ -113,7 +113,7 @@ The authors report that walking became more comfortable, faster and longer strai
 | 6 months | Walking with one crutch; soft-tissue discomfort in the thigh; limited walking range | Clinical description |
 | 7 months | Start of walking with the prosthesis | Clinical description |
 | 1 year | Walking without aids; maximum scores on all 14 LCI items (before surgery: two crutches) | LCI-5 (0–4 per item) |
-| ≈ 2 years | "Nearly 3 million steps" | Counting method not stated |
+| ≈ 2 years | ‘Nearly 3 million steps’ | Counting method not stated |
 | ≈ 4 years | Independent walking, rising from the floor, carrying objects with both hands, stairs with a step-to pattern, riding a recumbent bicycle; return to her profession | Clinical description |
 | Not stated | Improvement in all PROMIS domains and all LD-SRS categories | No numerical values |
 
@@ -140,33 +140,33 @@ These contributions cannot be separated within a single case. The authors' concl
 
 - **LCI before surgery without a prosthesis.** The index was designed for people who walk with a prosthesis. The authors note openly that until osseointegration she still had both legs and used no prosthesis. The before/after comparison therefore sets walking on her own flail limb with crutches against walking with a prosthesis. The scale is the same; the thing being measured is not.
 - **Ceiling effect.** After surgery the patient scored the maximum on every item. LCI-5 has a lower ceiling effect than the standard LCI ([Franchignoni et al., 2004](https://doi.org/10.1016/j.apmr.2003.06.010)), but at the maximum the scale can no longer register any further improvement. For an active patient who has returned to work, LCI-5 is exhausted quickly.
-- **PROMIS and LD-SRS without numbers.** The statement "improvement in all domains" cannot be checked: neither baseline values, nor the size of change, nor its relation to a minimal clinically important difference are given.
-- **No objective tests.** There is no 6-minute walk test, no Timed Up and Go (TUG), no instrumented gait analysis and no energy-cost measurement. The claim that the powered knee "reduced ground impact and saved energy" rests on the patient's own perception.
-- **Steps.** "Nearly 3 million steps in just over 2 years" sounds impressive. By my calculation, however, it means no more than ≈ 4,100 steps per day on average. That is a good figure for someone with this level of amputation, but not an exceptional one. The device and counting method are not stated.
+- **PROMIS and LD-SRS without numbers.** The statement ‘improvement in all domains’ cannot be checked: neither baseline values, nor the size of change, nor its relation to a minimal clinically important difference are given.
+- **No objective tests.** There is no 6-minute walk test, no Timed Up and Go (TUG), no instrumented gait analysis and no energy-cost measurement. The claim that the powered knee ‘reduced ground impact and saved energy’ rests on the patient's own perception.
+- **Steps.** ‘Nearly 3 million steps in just over 2 years’ sounds impressive. By my calculation, however, it means no more than ≈ 4,100 steps per day on average. That is a good figure for someone with this level of amputation, but not an exceptional one. The device and counting method are not stated.
 
 ### 4. Time points and chronology
 
-LCI was assessed at 1 year, steps at about 2 years and functional status at 4 years. There are no numerical data at the 4-year point. The text also leaves unclear how old the patient was at surgery: she is "51 years old", was injured at 38, and is 4 years post-surgery. The interval from injury to reconstruction was therefore either about 9 or about 13 years, depending on which moment the age of 51 refers to. For a patient with long-standing neuropathic pain this is not a trivial detail, because the duration of pain before intervention affects prognosis.
+LCI was assessed at 1 year, steps at about 2 years and functional status at 4 years. There are no numerical data at the 4-year point. The text also leaves unclear how old the patient was at surgery: she is ‘51 years old’, was injured at 38, and is 4 years post-surgery. The interval from injury to reconstruction was therefore either about 9 or about 13 years, depending on which moment the age of 51 refers to. For a patient with long-standing neuropathic pain this is not a trivial detail, because the duration of pain before intervention affects prognosis.
 
-### 5. "No adverse events" by what definition?
+### 5. ‘No adverse events’ by what definition?
 
 The article gives no definition of an adverse event, no classification of osseointegration complications and no description of surveillance: stoma review, microbiology, follow-up imaging. Soft-tissue discomfort in the thigh at 6 months is described, but it is not classified as a complication. Above all, the text contains no description of **radiographic union of the arthrodesis**. In a construct where the osseointegration stem crosses the fusion site and loading began at 6 weeks, this is a key safety outcome. Its absence is, in my view, the report's most important gap.
 
-### 6. The "hip disarticulation equivalent" and the comparison with it
+### 6. The ‘hip disarticulation equivalent’ and the comparison with it
 
-Anatomically the patient has a high transfemoral amputation. Functionally, after the arthrodesis, she has no mobile hip joint, hence the term "hip disarticulation equivalent". The bony base, however, is longer and more substantial than anything available after a true hip disarticulation. The conclusion that her mobility "surpasses that typically seen" in people with hip disarticulation using a conventional socket therefore compares one case with a population. In addition, the reference given for this statement is a general osseointegration review, not data on mobility after hip disarticulation.
+Anatomically the patient has a high transfemoral amputation. Functionally, after the arthrodesis, she has no mobile hip joint, hence the term ‘hip disarticulation equivalent’. The bony base, however, is longer and more substantial than anything available after a true hip disarticulation. The conclusion that her mobility ‘surpasses that typically seen’ in people with hip disarticulation using a conventional socket therefore compares one case with a population. In addition, the reference given for this statement is a general osseointegration review, not data on mobility after hip disarticulation.
 
 The authors also state that pelvic osseointegration has so far been documented in only one other patient. That is the 2021 case of a 24-year-old man with hip disarticulation who had no complications over 24 months ([Hoellwarth et al., 2021](https://doi.org/10.2106/JBJS.CC.20.00105)). I did not check systematically whether this is still true. The statement is best read as reflecting the authors' own literature search, not as an established fact.
 
 ### 7. Biomechanical justifications without measurements
 
-The discussion contains many mechanistic claims. A larger implant–bone contact area is said to distribute load, reduce stress concentrations and micromotion, lower the risk of periprosthetic fracture and aseptic loosening, and improve proprioception and gait kinematics. The authors add candidly that there is no direct proof that greater bone stock in itself determines long-term outcomes. I agree with the logic of a "longer anchor". In this report, however, none of these claims was measured, so they sit at level 6 of the evidence hierarchy rather than counting as results.
+The discussion contains many mechanistic claims. A larger implant–bone contact area is said to distribute load, reduce stress concentrations and micromotion, lower the risk of periprosthetic fracture and aseptic loosening, and improve proprioception and gait kinematics. The authors add candidly that there is no direct proof that greater bone stock in itself determines long-term outcomes. I agree with the logic of a ‘longer anchor’. In this report, however, none of these claims was measured, so they sit at level 6 of the evidence hierarchy rather than counting as results.
 
 ### 8. Inaccuracies in the text
 
-- **3R49.** The authors describe a "retroverted 3R49 four-bar linkage joint with mini-hydraulic control". In the Ottobock catalogue, article number 3R49 is a single-axis titanium knee joint with a load-dependent brake ([manufacturer's page](https://professionals.ottobockus.com/p/3R49)), not a four-bar linkage with hydraulics. Either the article number or the description is therefore wrong. The text does not allow the component actually used to be identified. For anyone trying to reproduce the solution, that matters.
+- **3R49.** The authors describe a ‘retroverted 3R49 four-bar linkage joint with mini-hydraulic control’. In the Ottobock catalogue, article number 3R49 is a single-axis titanium knee joint with a load-dependent brake ([manufacturer's page](https://professionals.ottobockus.com/p/3R49)), not a four-bar linkage with hydraulics. Either the article number or the description is therefore wrong. The text does not allow the component actually used to be identified. For anyone trying to reproduce the solution, that matters.
 - **Implant name.** The surgical technique section calls the implant OPL, while the discussion calls it TiTON (titanium transcutaneous osseointegration nail). Whether these are the same device is not explained.
-- **The TMR trial reference.** The reference list gives the title of Dumanian et al. (2019) inaccurately. Its actual title is "Targeted Muscle Reinnervation Treats Neuroma and Phantom Pain in Major Limb Amputees" ([Ann Surg, 2019](https://doi.org/10.1097/SLA.0000000000003088)). That RCT (n = 28) also enrolled people with *established* chronic post-amputation pain, whereas here TMR was performed at the time of amputation.
+- **The TMR trial reference.** The reference list gives the title of Dumanian et al. (2019) inaccurately. Its actual title is ‘Targeted Muscle Reinnervation Treats Neuroma and Phantom Pain in Major Limb Amputees’ ([Ann Surg, 2019](https://doi.org/10.1097/SLA.0000000000003088)). That RCT (n = 28) also enrolled people with *established* chronic post-amputation pain, whereas here TMR was performed at the time of amputation.
 - **Introduction.** The claim that socket users experience limited mobility and device abandonment is supported, among other references, by a single patient's self-case study. For a population-level claim, that is weak support.
 
 ### 9. Long-term risks
@@ -191,4 +191,4 @@ The conflict-of-interest disclosure forms are published alongside the online art
 
 ## Summary
 
-This report is a convincing demonstration of technical feasibility: a femoral remnant fused to the pelvis became a long bony base for an osseointegration implant, and a patient with a non-functional, painful limb was walking without aids at one year. The prosthetic side is as interesting as the surgical one: a "hip" joint in the thigh section and a powered knee compensate for the absence of active hip flexion. At the same time, n = 1, seven simultaneous interventions, an LCI at its ceiling, PROMIS without numbers, no objective tests, an undescribed arthrodesis union and inaccurate component names do not allow conclusions about the method's effectiveness or safety. For me this is a hypothesis to be tested in case series with follow-up imaging and gait measurement, and at the same time an engineering reference point for the prosthetist when off-the-shelf components simply do not exist.
+This report is a convincing demonstration of technical feasibility: a femoral remnant fused to the pelvis became a long bony base for an osseointegration implant, and a patient with a non-functional, painful limb was walking without aids at one year. The prosthetic side is as interesting as the surgical one: a ‘hip’ joint in the thigh section and a powered knee compensate for the absence of active hip flexion. At the same time, n = 1, seven simultaneous interventions, an LCI at its ceiling, PROMIS without numbers, no objective tests, an undescribed arthrodesis union and inaccurate component names do not allow conclusions about the method's effectiveness or safety. For me this is a hypothesis to be tested in case series with follow-up imaging and gait measurement, and at the same time an engineering reference point for the prosthetist when off-the-shelf components simply do not exist.

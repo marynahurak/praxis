@@ -154,7 +154,7 @@ const GRAD = (id: string) => `<linearGradient id="${id}-body" x1="0" y1="0" x2="
   + `<linearGradient id="${id}-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe7ff" stop-opacity=".5"/><stop offset="1" stop-color="#8db0ff" stop-opacity=".12"/></linearGradient>`;
 
 // ---------------------------------------------------------------- термінальні пристрої (узагальнені лінійні рисунки)
-// Локальні координати: x — дистально від з'єднання із зап'ястям, y < 0 — тильний бік (важіль, трос).
+// Локальні координати: x — дистально від з’єднання із зап’ястям, y < 0 — тильний бік (важіль, трос).
 type Cmd = string | Vec;
 const LEVER_LOCAL: Vec = [34, -18];
 function rotL(p: Vec, piv: Vec, deg: number): Vec {
@@ -261,9 +261,9 @@ export function initBodyPowered() {
   function setOutputs() {
     const v = (k: string, s: string) => { const o = root.querySelector(`output[data-v="${k}"]`); if (o) o.textContent = s; };
     v('tdSet', fmt0.format(st.tdSet));
-    v('scap', `${fmt0.format(st.scap)} %`);
+    v('scap', `${fmt0.format(st.scap)}%`);
     v('gh', `${fmt0.format(st.gh)}°`);
-    v('lockMove', `${fmt0.format(st.lockMove)} %`);
+    v('lockMove', `${fmt0.format(st.lockMove)}%`);
     v('approach', `${fmt0.format(st.approach)}°`);
     v('slack', `${fmt0.format(st.slack)} ${mm}`);
     v('mu', fmt3.format(st.mu));
@@ -271,7 +271,7 @@ export function initBodyPowered() {
     v('rLift', `${fmt0.format(st.rLift)} ${mm}`);
     v('thetaBack', `${fmt0.format(st.thetaBack)}°`);
     v('mForearm', `${fmt2.format(st.mForearm)} ${lang === 'uk' ? 'кг' : 'kg'}`);
-    v('comp', `${fmt0.format(st.comp)} %`);
+    v('comp', `${fmt0.format(st.comp)}%`);
   }
   /** Цикл «потягнути — відпустити» тяги блокування перемикає замок. */
   function lockLogic() {
@@ -324,7 +324,7 @@ export function initBodyPowered() {
     catch { copyBtn.textContent = location.href; }
     setTimeout(() => { copyBtn.textContent = ui.copy; }, 1800);
   });
-  // «Потягнути й відпустити»: плавний рух тяги блокування 0 → 100 % → 0
+  // «Потягнути й відпустити»: плавний рух тяги блокування 0 → 100% → 0
   const lockBtn = $<HTMLButtonElement>('[data-act="lock"]');
   lockBtn.addEventListener('click', () => {
     if (lockBtn.disabled) return;
@@ -424,7 +424,7 @@ export function initBodyPowered() {
     const mL = 320 - (d - 20), mR = 320 + (d - 20);
     h += `<path d="M${mL} 284V306M${mR} 284V306" stroke="${K.sky}" stroke-width=".8" opacity=".7"/><path d="M${mL} 300H${mR}" stroke="${K.sky}" stroke-width="1"/>`;
     h += `<path d="M${mL - 4} 304l8 -8M${mR - 4} 304l8 -8" stroke="${K.sky}" stroke-width="1.4"/>`;
-    h += `<text class="tc" x="320" y="322" text-anchor="middle">s = ${fmt0.format(st.scap)} %</text>`;
+    h += `<text class="tc" x="320" y="322" text-anchor="middle">s = ${fmt0.format(st.scap)}%</text>`;
     const u = unit(sub(Wr, E));
     const nrm: Vec = [-u[1], u[0]];
     const a1 = add(E, mul(nrm, 18)), a2 = add(Wr, mul(nrm, 13)), b2 = sub(Wr, mul(nrm, 13)), b1 = sub(E, mul(nrm, 18));
@@ -473,7 +473,7 @@ export function initBodyPowered() {
       h += `<text class="tc" x="${f1(mid[0] + 12)}" y="${f1(mid[1] + 4)}">w = ${fmt0.format(c.res.width)} ${mm}</text>`;
     }
     h += `<text class="tc" x="10" y="${f1(td.lever[1] - 10)}">${T('F<sub>вих</sub>')} = ${fmt0.format(c.res.fOut)} ${N}</text>`;
-    h += `<text class="tw" x="292" y="-16" text-anchor="end">x = ${fmt0.format(c.res.x * 100)} %</text>`;
+    h += `<text class="tw" x="292" y="-16" text-anchor="end">x = ${fmt0.format(c.res.x * 100)}%</text>`;
     h += `<text class="tm" x="292" y="162" text-anchor="end">${T('F<sub>пов</sub>')} ${fmt0.format(c.td.fFull)} ${N} · ${T('F<sub>0</sub>')} ${fmt0.format(tdPreload(c.td))} ${N} · ${fmt0.format(c.td.mass)} ${ui.g}</text>`;
     svHook.innerHTML = h;
   }
@@ -545,7 +545,7 @@ export function initBodyPowered() {
       ? `<text class="tc" x="${f1(t5[0] - 14)}" y="${f1(t5[1] + 4)}" text-anchor="end">${T('F<sub>вх</sub>')} = ${fmt0.format(c.res.fIn)} ${N}</text>`
       : `<text class="tc" x="${f1(t5[0] + 14)}" y="${f1(t5[1] + 4)}">${T('F<sub>вх</sub>')} = ${fmt0.format(c.res.fIn)} ${N}</text>`;
     h += `<path d="M-130 110H-80M-130 105V115M-80 105V115" stroke="${K.mu}" stroke-width="1.2"/><text class="tm" x="-105" y="101" text-anchor="middle">50 ${mm}</text>`;
-    h += `<text class="tw" x="406" y="-222" text-anchor="end">μ = ${fmt3.format(c.mu)} · θ = ${fmt0.format(toDeg(g.theta))}° · η = ${fmt1.format(c.res.eta * 100)} %</text>`;
+    h += `<text class="tw" x="406" y="-222" text-anchor="end">μ = ${fmt3.format(c.mu)} · θ = ${fmt0.format(toDeg(g.theta))}° · η = ${fmt1.format(c.res.eta * 100)}%</text>`;
     h += titleBlock(226, -210, ui.titleBlock);
     svSide.innerHTML = h;
   }
@@ -646,7 +646,7 @@ export function initBodyPowered() {
       h += `<text class="tc tx" x="${f1(q2[0] - 18)}" y="${f1(q2[1] + 4)}" text-anchor="end">${T('θ<sub>ТП</sub>')} = ${fmt0.format(st.thetaBack)}° + ${fmt0.format(toDeg(al))}°</text>`;
       const t4 = at(S, 70, 68);
       h += `<text class="tc tx" x="${f1(t4[0] + 14)}" y="${f1(t4[1] + 4)}">${T('ΔL<sub>бл</sub>')} = ${fmt0.format(t.lockExc)} / ${TH.lockExc} ${mm}</text>`;
-      h += `<text class="tw" x="${f1(x1 - 14)}" y="${f1(y0 + 24)}" text-anchor="end">μ = ${fmt3.format(c.mu)} · ${T('θ<sub>ТП</sub>')} = ${fmt0.format(toDeg(c.theta))}° · η = ${fmt1.format(c.res.eta * 100)} %</text>`;
+      h += `<text class="tw" x="${f1(x1 - 14)}" y="${f1(y0 + 24)}" text-anchor="end">μ = ${fmt3.format(c.mu)} · ${T('θ<sub>ТП</sub>')} = ${fmt0.format(toDeg(c.theta))}° · η = ${fmt1.format(c.res.eta * 100)}%</text>`;
       h += titleBlock(x1 - 194, y1 - 80, ui.titleBlockTH);
     }
     svTh.innerHTML = h;
@@ -710,7 +710,7 @@ export function initBodyPowered() {
       if (snap) { const sx = x(Math.min(360, toDeg(snap.theta))), sy = y(snap.eta); h += `<circle cx="${f1(sx)}" cy="${f1(sy)}" r="6" fill="none" stroke="${K.warn}" stroke-width="2"/><text class="t" x="${f1(sx + 9)}" y="${f1(sy + 17)}">${ui.before}</text>`; }
       const px = x(th), py = y(c.res.eta);
       h += marker(px, py, X0, Y1, `${fmt0.format(th)}°`, fmt1.format(c.res.eta * 100));
-      h += `<text class="tw" x="${f1(Math.min(px + 12, X1 - 150))}" y="${f1(py - 12)}">${ui.chartNow}: η = ${fmt1.format(c.res.eta * 100)} %</text>`;
+      h += `<text class="tw" x="${f1(Math.min(px + 12, X1 - 150))}" y="${f1(py - 12)}">${ui.chartNow}: η = ${fmt1.format(c.res.eta * 100)}%</text>`;
     } else {
       const t = c.th!;
       const aMax = TH.alphaMax;
@@ -753,13 +753,13 @@ export function initBodyPowered() {
     set('tdpinch', `${trim0(td.pinch20)} ${N}`);
     set('tdopen', `${trim0(td.open)} ${mm}`);
     set('tdffull', `${fmt0.format(td.fFull)} ${N}`);
-    set('open', `${fmt0.format(r.width)} ${mm} <small>${fmt0.format(r.x * 100)} %</small>`);
+    set('open', `${fmt0.format(r.width)} ${mm} <small>${fmt0.format(r.x * 100)}%</small>`);
     set('exc', `${fmt0.format(r.e)} <small>/ ${trim0(td.eFull)} ${mm}</small>`);
     out('excbar')!.style.width = `${(r.x * 100).toFixed(1)}%`;
     set('fout', F(r.fOut));
     set('fin', F(r.fIn));
     set('theta', `${fmt0.format(toDeg(c.theta))}°`);
-    set('eta', `${fmt1.format(r.eta * 100)} % <small>${ui.loss} ${fmt1.format((1 - r.eta) * 100)} %</small>`);
+    set('eta', `${fmt1.format(r.eta * 100)}% <small>${ui.loss} ${fmt1.format((1 - r.eta) * 100)}%</small>`);
     set('finfull', F(r.fInFull));
     const lim = FATIGUE_SHARE * st.fMax;
     set('flim', F(lim));
@@ -787,7 +787,7 @@ export function initBodyPowered() {
     const bar = out('loadbar')!;
     bar.style.width = `${Math.min(100, share * 100).toFixed(1)}%`;
     bar.className = share > 1 ? 'l-max' : share > FATIGUE_SHARE ? 'l-tired' : '';
-    set('loadtxt', `${fmt0.format(share * 100)} % · ${share > 1 ? ui.loadMax : share > FATIGUE_SHARE ? ui.loadTired : ui.loadOk}`);
+    set('loadtxt', `${fmt0.format(share * 100)}% · ${share > 1 ? ui.loadMax : share > FATIGUE_SHARE ? ui.loadTired : ui.loadOk}`);
     set('loadnote', sym(lang, ui.loadNote(st.fMax)));
     const flags: [string, string][] = [];
     const loss = 1 - r.eta;
@@ -814,7 +814,7 @@ export function initBodyPowered() {
     const cmp = out('cmp')!;
     if (snap) {
       cmp.hidden = false;
-      cmp.innerHTML = `${ui.before} → ${ui.after}<br>θ ${fmt0.format(toDeg(snap.theta))}° → ${fmt0.format(toDeg(c.theta))}°<br>η ${fmt1.format(snap.eta * 100)} % → ${fmt1.format(r.eta * 100)} %<br>${sym(lang, ui.finFull)}: ${fmt0.format(snap.fInFull)} → ${fmt0.format(r.fInFull)} ${N}<br>${ui.opening}: ${fmt0.format(snap.x * 100)} → ${fmt0.format(r.x * 100)} %`;
+      cmp.innerHTML = `${ui.before} → ${ui.after}<br>θ ${fmt0.format(toDeg(snap.theta))}° → ${fmt0.format(toDeg(c.theta))}°<br>η ${fmt1.format(snap.eta * 100)}% → ${fmt1.format(r.eta * 100)}%<br>${sym(lang, ui.finFull)}: ${fmt0.format(snap.fInFull)} → ${fmt0.format(r.fInFull)} ${N}<br>${ui.opening}: ${fmt0.format(snap.x * 100)} → ${fmt0.format(r.x * 100)}%`;
     } else cmp.hidden = true;
   }
 

@@ -1,6 +1,6 @@
 ---
-title: "Bone-anchored versus socket prostheses: a meta-analysis finds no difference — but who was in the comparison group?"
-description: "A 2026 systematic review pooled 12 studies comparing users of bone-anchored prostheses with users of socket prostheses and found no difference in mobility, gait speed or quality of life. I examine what this null result means — and what it does not."
+title: "Bone-anchored versus socket prostheses: a meta-analysis finds no difference – but who was in the comparison group?"
+description: "A 2026 systematic review pooled 12 studies comparing users of bone-anchored prostheses with users of socket prostheses and found no difference in mobility, gait speed or quality of life. I examine what this null result means – and what it does not."
 category: research
 section: prosthetics
 pubDate: 2026-11-22
@@ -14,7 +14,7 @@ terms:
   - { uk: "двогрупове порівняльне дослідження", en: "two-arm comparative study" }
   - { uk: "поперечне дослідження", en: "cross-sectional study" }
   - { uk: "змішування за показаннями", en: "confounding by indication" }
-  - { uk: "упередженість виживання", en: "survivorship bias" }
+  - { uk: "систематична похибка виживання", en: "survivorship bias" }
   - { uk: "середня різниця", en: "mean difference, MD" }
   - { uk: "певність доказів", en: "certainty of evidence (GRADE)" }
   - { uk: "межі куксоприймача", en: "socket trim lines" }
@@ -33,9 +33,9 @@ references:
     url: "https://www.placera.se/pressmeddelanden/integrum-new-clinical-study-shows-high-implant-survival-with-the-opra-implant-system-in-war-injured-veterans-in-ukraine-20261014"
 ---
 
-A patient who comes to an osseointegration consultation rarely starts from zero. Behind them there are usually years of struggling with a socket: dermatitis, fluctuating residual limb volume, pain at the ischial seat, endless refits. This is why before-and-after studies are almost bound to show an effect: their baseline is the worst period of the person's prosthetic history. Comparing bone-anchored fixation with a socket that has already failed is like testing a new hydraulic damper against one that is already leaking — the win is guaranteed, but it says nothing about how the new part compares with one that works.
+A patient who comes to an osseointegration consultation rarely starts from zero. Behind them there are usually years of struggling with a socket: dermatitis, fluctuating residual limb volume, pain at the ischial seat, endless refits. This is why before-and-after studies are almost bound to show an effect: their baseline is the worst period of the person's prosthetic history. Comparing bone-anchored fixation with a socket that has already failed is like testing a new hydraulic damper against one that is already leaking – the win is guaranteed, but it says nothing about how the new part compares with one that works.
 
-[A systematic review published in July 2026 in *Orthopaedic Surgery*](https://doi.org/10.1111/os.70369) asks a less comfortable question: how do users of bone-anchored prostheses compare with people for whom a socket works? The answer is no statistically significant difference in mobility, gait speed or quality of life. I have analysed the full text, and I consider this null result one of the most useful findings of the year — not because it settles the question, but because it shows precisely which question we still cannot answer.
+[A systematic review published in July 2026 in *Orthopaedic Surgery*](https://doi.org/10.1111/os.70369) asks a less comfortable question: how do users of bone-anchored prostheses compare with people for whom a socket works? The answer is no statistically significant difference in mobility, gait speed or quality of life. I have analysed the full text, and I consider this null result one of the most useful findings of the year – not because it settles the question, but because it shows precisely which question we still cannot answer.
 
 ## Methods and mechanics
 
@@ -62,9 +62,9 @@ In other words, these are experienced civilian users with many years of prosthet
 
 *Mechanistic reasoning (level 6 of the Praxis hierarchy) unless stated otherwise.*
 
-The meta-analysis found no difference in global measures such as TUG and gait speed. Individual studies, however, report changes exactly where first principles would predict them — in the region directly affected by the proximal part of the socket.
+The meta-analysis found no difference in global measures such as TUG and gait speed. Individual studies, however, report changes exactly where first principles would predict them – in the region directly affected by the proximal part of the socket.
 
-**Hip range of motion.** The proximal trim lines of a socket — the ischial seat, the medial wall and the anterior brim — mechanically limit hip flexion, extension and abduction. [The systematic review by Rehani et al. (2024)](https://doi.org/10.3389/fresc.2024.1336042) likewise notes that a socket can restrict hip movement and make sitting difficult.
+**Hip range of motion.** The proximal trim lines of a socket – the ischial seat, the medial wall and the anterior brim – mechanically limit hip flexion, extension and abduction. [The systematic review by Rehani et al. (2024)](https://doi.org/10.3389/fresc.2024.1336042) likewise notes that a socket can restrict hip movement and make sitting difficult.
 
 The authors of the 2026 review explain the greater range of motion differently, through differences in muscle activation: socket users continuously engage their muscles for stability, whereas bone-anchored prosthesis users use them solely for walking. The two hypotheses are not mutually exclusive, but they are worth distinguishing because they point to different interventions. The first calls for reconsidering socket design; the second, for work on neuromuscular control.
 
@@ -100,7 +100,7 @@ None of the pooled outcomes reached statistical significance. Heterogeneity was 
   The absolute values in the two studies differ by a factor of about 2.6 (127° vs 48°), which points to different measurement protocols. They cannot be pooled, and the review authors do not attempt to do so.
 - **Osseoperception:**
   - Häggström et al. (2014): better detection of vibration at 125 and 250 Hz (p = 0.01 and 0.03);
-  - Örgel et al. (2023): better discrimination of material hardness — 7.1 ± 1.1 vs 5.4 ± 1.2 points (p < 0.001).
+  - Örgel et al. (2023): better discrimination of material hardness – 7.1 ± 1.1 vs 5.4 ± 1.2 points (p < 0.001).
 - **Costs** (one Swedish study, Häggström et al., 2013):
   - annual prosthetic costs 14% lower with bone-anchored fixation (€3,149 vs €3,672), but the difference was not statistically significant (p = 0.632);
   - manufacturing the prosthesis itself cost more (€9,370 vs €4,890);
@@ -135,7 +135,7 @@ A cross-sectional design cannot distinguish between these scenarios. Both, howev
 
 With 2–16 years of bone-anchored prosthesis use, the BAP group is probably enriched with successful cases. These data therefore describe outcomes for those in whom the method worked, not for everyone to whom it was offered.
 
-### 3. "No difference" does not mean "the same"
+### 3. ‘No difference’ does not mean ‘the same’
 
 The confidence intervals are too wide to support equivalence:
 
@@ -143,7 +143,7 @@ The confidence intervals are too wide to support equivalence:
 - for the Q-TFA global score, from −22 to +24 points;
 - for gait speed, from −0.31 to +0.25 m/s.
 
-Such bounds are compatible with a noticeable advantage and with a noticeable disadvantage for either method. The individual meta-analyses included between 58 and 112 participants. Here, absence of evidence of an effect is not evidence of absence of an effect — which is exactly why GRADE rates certainty as very low for six of the seven outcomes.
+Such bounds are compatible with a noticeable advantage and with a noticeable disadvantage for either method. The individual meta-analyses included between 58 and 112 participants. Here, absence of evidence of an effect is not evidence of absence of an effect – which is exactly why GRADE rates certainty as very low for six of the seven outcomes.
 
 ### 4. A scale built for the world of sockets
 
@@ -166,9 +166,9 @@ There is no comparative study of infection. The scale of the issue can be seen f
 They do not change the conclusions, but they show why the tables deserve as much attention as the abstract:
 
 - The abstract states 200 and 244 participants, whereas the demographics table adds up to 213 and 248.
-- Two studies from the same group (Kooiman et al., 2023 and 2024) have identical demographic characteristics in the table — probably the same 20 people. The authors warn in general terms about possible cohort overlap, so the number of unique participants is lower than the total.
+- Two studies from the same group (Kooiman et al., 2023 and 2024) have identical demographic characteristics in the table – probably the same 20 people. The authors warn in general terms about possible cohort overlap, so the number of unique participants is lower than the total.
 - For Pospiech et al. (2021), the group sizes are given in reverse order in two tables (22/17 and 17/22).
-- The abstract and the opening of the discussion mention "lower long-term costs" without noting that in the only cost study the difference was not statistically significant.
+- The abstract and the opening of the discussion mention ‘lower long-term costs’ without noting that in the only cost study the difference was not statistically significant.
 
 ### 8. Registration and search currency
 
@@ -182,18 +182,18 @@ These deserve to be named as well:
 - open access (CC BY 4.0), with data in the supplementary materials;
 - a GRADE assessment and candidly stated limitations.
 
-The underlying idea — comparing independent groups rather than before-and-after states — is sound and much needed.
+The underlying idea – comparing independent groups rather than before-and-after states – is sound and much needed.
 
 ## Implications for the MDT: my personal view
 
 *This is my personal interpretation of the data, not a clinical guideline.*
 
-In my personal view, this review does not diminish osseointegration; it clarifies where it belongs. I see it as a solution for people for whom a socket does not work, not an "upgrade" for someone who already walks well with one. Before referral, therefore, the team should document that socket options have genuinely been exhausted; I proposed a minimum documentation set in [my analysis of the state pilot project](../state-funded-osseointegration-ukraine/).
+In my personal view, this review does not diminish osseointegration; it clarifies where it belongs. I see it as a solution for people for whom a socket does not work, not an ‘upgrade’ for someone who already walks well with one. Before referral, therefore, the team should document that socket options have genuinely been exhausted; I proposed a minimum documentation set in [my analysis of the state pilot project](../state-funded-osseointegration-ukraine/).
 
 It is just as important to be honest with the patient about expectations. These data do not promise better TUG or gait speed than with a well-fitted socket. As I see it, the possible gains lie elsewhere: greater hip range of motion, more comfortable sitting, osseoperception and freedom from socket–skin interface problems. They have to be weighed against a permanent stoma and the risk of infection.
 
-This also shapes my view of assessment. If bone-anchored prosthesis users are assessed only with TUG and gait speed, we may miss exactly what the method changes. I would add hip goniometry, step width during gait analysis and structured documentation of the stoma and of infection episodes. I would also always record functional level and knee type — precisely the data missing from the primary studies. Fewer service visits (3.1 vs 7.2 per year in one Swedish study) also change the nature of the team's work: fewer socket refits, more attention to component set-up.
+This also shapes my view of assessment. If bone-anchored prosthesis users are assessed only with TUG and gait speed, we may miss exactly what the method changes. I would add hip goniometry, step width during gait analysis and structured documentation of the stoma and of infection episodes. I would also always record functional level and knee type – precisely the data missing from the primary studies. Fewer service visits (3.1 vs 7.2 per year in one Swedish study) also change the nature of the team's work: fewer socket refits, more attention to component set-up.
 
 Finally, the Ukrainian context. Participants in these studies were civilian users many years after amputation. In Ukraine, by contrast, a substantial share of candidates are service members and veterans with combat injuries, who undergo surgery much earlier: in [the first Ukrainian OPRA cohort](https://doi.org/10.1007/s00264-026-07054-0), the median time from amputation to surgery was seven months ([according to the manufacturer's press release](https://www.placera.se/pressmeddelanden/integrum-new-clinical-study-shows-high-implant-survival-with-the-opra-implant-system-in-war-injured-veterans-in-ukraine-20261014)). I would therefore be in no hurry to extrapolate these results to our patients.
 
-At the same time, I believe the state pilot project could provide what the international literature lacks — prospective comparative data. That would require a parallel group of patients with the same indications who remain on a socket, identical assessment instruments, standardised recording of infections and follow-up beyond 12 months.
+At the same time, I believe the state pilot project could provide what the international literature lacks – prospective comparative data. That would require a parallel group of patients with the same indications who remain on a socket, identical assessment instruments, standardised recording of infections and follow-up beyond 12 months.

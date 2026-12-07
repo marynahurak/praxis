@@ -1,5 +1,5 @@
 ---
-title: "State-funded osseointegration in Ukraine: 97.9% at one year — and it is the ‘one year’ that concerns me"
+title: "State-funded osseointegration in Ukraine: 97.9% at one year – and it is the ‘one year’ that concerns me"
 description: "Ukraine has launched a state-funded pilot project for osseointegration, and the first peer-reviewed Ukrainian cohort reports 97.9% implant survival at one year. Why the one-year follow-up horizon is the key question for these data."
 category: news
 section: prosthetics
@@ -48,11 +48,11 @@ At one year after surgery, the Ukrainian results are convincing. In osseointegra
 
 *Mechanistic reasoning (level 6 of the Praxis hierarchy).*
 
-A socket transmits load to the bone through soft tissues, which are subjected to pressure and shear stress. With a short transfemoral residual limb, the lever arm available for controlling the prosthesis is short, and soft-tissue mobility produces pistoning — much like a hydraulic seal that leaks with every step.
+A socket transmits load to the bone through soft tissues, which are subjected to pressure and shear stress. With a short transfemoral residual limb, the lever arm available for controlling the prosthesis is short, and soft-tissue mobility produces pistoning – much like a hydraulic seal that leaks with every step.
 
 Direct skeletal attachment removes this intermediate link: load is transmitted through an intramedullary fixture directly to the bone. Osseoperception emerges, and the range of motion at the hip or shoulder is no longer restricted by the socket brim.
 
-The price is a percutaneous stoma — a permanently open door between the external environment and the medullary canal. In addition, there are the bending moments that arise at the implant–bone interface during falls and the remodelling of bone around the fixture, including stress shielding. At the transhumeral level, axial loads are considerably lower than during walking with a transfemoral implant, so I would expect fewer mechanical — and possibly fewer infectious — complications at this level.
+The price is a percutaneous stoma – a permanently open door between the external environment and the medullary canal. In addition, there are the bending moments that arise at the implant–bone interface during falls and the remodelling of bone around the fixture, including stress shielding. At the transhumeral level, axial loads are considerably lower than during walking with a transfemoral implant, so I would expect fewer mechanical – and possibly fewer infectious – complications at this level.
 
 ### Conditions of the state pilot project
 
@@ -82,7 +82,7 @@ This is a [retrospective cohort study of 49 veterans of the Russian–Ukrainian 
 
 **Findings** ([Bondarenko et al., 2026](https://doi.org/10.1007/s00264-026-07054-0)):
 
-- First-stage surgery (S1): 49 patients, 51 implants — 21 transfemoral, 27 transhumeral and the remainder transtibial (by calculation, 3).
+- First-stage surgery (S1): 49 patients, 51 implants – 21 transfemoral, 27 transhumeral and the remainder transtibial (by calculation, 3).
 - Three patients declined S2; one transhumeral implant was removed after S1.
 - At one year after S2, implant survival was 97.9%: one of 47 implants was removed because of septic loosening. Infectious complications occurred in 18% of patients, including grade 4 infection in 2%.
 - After the first year, with a median follow-up of 18.7 months, two further implants were removed: one because of a periprosthetic fracture and the other because of septic loosening.
