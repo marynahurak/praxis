@@ -42,7 +42,7 @@ export const SITE = {
 //   (малі латинські літери, цифри, дефіс).
 export const ANALYTICS = {
   cloudflareToken: '',
-  goatcounterCode: '',
+  goatcounterCode: 'guffigu',
 };
 
 export const SECTIONS = {
