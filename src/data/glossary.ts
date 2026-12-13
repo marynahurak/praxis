@@ -419,10 +419,6 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     uk: 'Зміна поведінки чи звітованих результатів учасників унаслідок самої обізнаності про те, що за ними спостерігають.',
     en: 'A change in participants’ behaviour or reported outcomes resulting from their awareness of being observed.',
   },
-  'floor effect': {
-    uk: 'Обмеження шкали, за якого значна частка учасників отримує мінімальний можливий бал, тож шкала не здатна виявити подальше зменшення показника чи відмінності між ними.',
-    en: 'A limitation of a scale whereby a substantial proportion of participants achieve the minimum possible score, so that the scale cannot detect a further decrease or differences between them.',
-  },
   // ── Шкали та опитувальники ──
   'Locomotor Capabilities Index, LCI / LCI-5': {
     uk: 'Опитувальник самооцінки здатності виконувати 14 локомоторних завдань (базових і складних) із протезом; LCI-5 використовує п’ятирівневу шкалу, яка розрізняє виконання з допоміжними засобами та без них.',
