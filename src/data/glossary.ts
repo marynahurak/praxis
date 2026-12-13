@@ -297,6 +297,31 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     uk: 'Нахил тулуба у фронтальній площині в бік опорної кінцівки під час фази опори. Він наближає загальний центр мас до центру кульшового суглоба й зменшує потрібний момент відвідних м’язів стегна, але збільшує бічне згинання в поперековому відділі хребта.',
     en: 'Frontal-plane inclination of the trunk towards the stance limb during stance. It brings the whole-body centre of mass closer to the hip joint centre and reduces the required hip abductor moment, but increases lateral flexion of the lumbar spine.',
   },
+  // ── Хода і просторово-часові параметри ──
+  'spatiotemporal gait parameters': {
+    uk: 'Просторові (довжина й ширина кроку, довжина подвійного кроку) і часові (каденс, тривалість кроку, опори й перенесення) характеристики ходьби, а також швидкість, що поєднує обидві групи.',
+    en: 'Spatial (step length, step width, stride length) and temporal (cadence, step, stance and swing duration) characteristics of walking, together with speed, which combines both.',
+  },
+  'self-selected walking speed': {
+    uk: 'Швидкість, з якою людина йде, коли її просять іти у звичному, комфортному темпі.',
+    en: 'The speed at which a person walks when asked to walk at their usual, comfortable pace.',
+  },
+  'cadence': {
+    uk: 'Кількість кроків за хвилину; разом із довжиною кроку визначає швидкість ходьби.',
+    en: 'The number of steps per minute; together with step length, it determines walking speed.',
+  },
+  'stride length': {
+    uk: 'Відстань між двома послідовними контактами тієї самої стопи з опорою; дорівнює сумі довжин двох сусідніх кроків.',
+    en: 'The distance between two successive ground contacts of the same foot; equal to the sum of two consecutive step lengths.',
+  },
+  'wide walking base': {
+    uk: 'Відхилення ходьби з протезом, за якого відстань між стопами у фронтальній площині помітно більша за звичну; може бути пов’язане з довжиною чи налаштуванням протеза, посадкою куксоприймача, контрактурою або невпевненістю в опорі.',
+    en: 'A prosthetic gait deviation in which the mediolateral distance between the feet is noticeably greater than usual; it may relate to prosthesis length or alignment, socket fit, contracture or a lack of confidence in loading the prosthesis.',
+  },
+  'gait initiation': {
+    uk: 'Перехід від спокійного стояння до усталеної ходьби; охоплює перші кроки й має інші біомеханічні вимоги, ніж хода з постійною швидкістю.',
+    en: 'The transition from quiet standing to steady-state walking; it covers the first steps and places different biomechanical demands on the body from walking at a constant speed.',
+  },
   // ── Методологія досліджень і статистика ──
   'randomised controlled trial, RCT': {
     uk: 'Експериментальне дослідження, у якому учасників випадковим чином розподіляють між групою втручання та контрольною групою; рандомізація врівноважує відомі й невідомі чинники, що можуть впливати на наслідок.',
@@ -418,6 +443,26 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   'Hawthorne effect': {
     uk: 'Зміна поведінки чи звітованих результатів учасників унаслідок самої обізнаності про те, що за ними спостерігають.',
     en: 'A change in participants’ behaviour or reported outcomes resulting from their awareness of being observed.',
+  },
+  'MOOSE': {
+    uk: 'Настанови зі звітування метааналізів обсерваційних досліджень (Meta-analysis Of Observational Studies in Epidemiology).',
+    en: 'Reporting guidelines for meta-analyses of observational studies (Meta-analysis Of Observational Studies in Epidemiology).',
+  },
+  'JBI critical appraisal checklist': {
+    uk: 'Контрольні списки Інституту Джоанни Бріггс (JBI) для оцінювання методологічної якості досліджень різних дизайнів; список для аналітичних поперечних досліджень містить вісім запитань.',
+    en: 'Checklists from the Joanna Briggs Institute (JBI) for appraising the methodological quality of studies of different designs; the checklist for analytical cross-sectional studies has eight questions.',
+  },
+  'random-effects model': {
+    uk: 'Модель метааналізу, яка припускає, що справжні ефекти в дослідженнях різняться, і оцінює середній ефект їхнього розподілу; за неоднорідності дає ширші довірчі інтервали, ніж модель фіксованого ефекту.',
+    en: 'A meta-analysis model that assumes true effects differ between studies and estimates the mean of their distribution; when studies are heterogeneous, it gives wider confidence intervals than a fixed-effect model.',
+  },
+  'heterogeneity, I²': {
+    uk: 'Частка загальної варіабельності результатів між дослідженнями, яку пояснюють реальні відмінності, а не випадковість; умовно 25, 50 і 75% відповідають низькій, помірній і високій неоднорідності.',
+    en: 'The proportion of total variability in results across studies that is due to real differences rather than chance; 25%, 50% and 75% are conventionally read as low, moderate and high heterogeneity.',
+  },
+  'confounding': {
+    uk: 'Спотворення зв’язку між чинником і результатом через третю змінну, пов’язану з обома; наприклад, різниця у віці чи швидкості ходьби між порівнюваними групами.',
+    en: 'Distortion of the association between an exposure and an outcome by a third variable related to both; for example, differences in age or walking speed between the groups compared.',
   },
   // ── Шкали та опитувальники ──
   'Locomotor Capabilities Index, LCI / LCI-5': {
