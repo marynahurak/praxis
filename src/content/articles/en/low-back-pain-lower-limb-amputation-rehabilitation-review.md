@@ -46,6 +46,8 @@ references:
     doi: "10.1016/j.jclinepi.2018.01.012"
   - text: "Guyatt GH, Oxman AD, Sultan S, Glasziou P, Akl EA, Alonso-Coello P, et al. GRADE guidelines: 9. Rating up the quality of evidence. J Clin Epidemiol. 2011;64(12):1311–1316."
     doi: "10.1016/j.jclinepi.2011.06.004"
+  - text: "Wan X, Wang W, Liu J, Tong T. Estimating the sample mean and standard deviation from the sample size, median, range and/or interquartile range. BMC Med Res Methodol. 2014;14:135."
+    doi: "10.1186/1471-2288-14-135"
 featured: false
 draft: false
 ---
@@ -137,7 +139,7 @@ As for magnitude, the RMDQ effect (2.93 points) is below the MIC of 5. For the O
 
 ### 3. Ali et al.: medians instead of means, and unequal groups
 
-For Ali et al., the review reports unusually narrow CIs: the standard deviation they imply is below 1 point on both the NRS 0–10 and the 24-point RMDQ. The [primary paper](https://doi.org/10.31584/jhsmr.2023966) provides the explanation: results are reported as medians with interquartile ranges that are often 0–1 point wide (for example, pain ‘right now’ after the intervention in the experimental group has a median of 2 with a range of 2 to 2). The review’s methods do not describe how the medians were converted into mean differences, and I could not reproduce some of the estimates. For the worst pain in the past week, the median fell by 3 points in the experimental group and by 1 point in the control group, whereas the review reports a between-group difference of −3.80. For ordinal scales with such narrow ranges, conversion to means is a strong assumption.
+For Ali et al., the review reports unusually narrow CIs: the standard deviation they imply is below 1 point on both the NRS 0–10 and the 24-point RMDQ. The [primary paper](https://doi.org/10.31584/jhsmr.2023966) provides the explanation: results are reported as medians with interquartile ranges that are often 0–1 point wide (for example, pain ‘right now’ after the intervention in the experimental group has a median of 2 with a range of 2 to 2). The review’s methods do not describe how the medians were converted into mean differences. Applying the standard formula for estimating a mean from the median and quartiles ([Wan et al., 2014](https://doi.org/10.1186/1471-2288-14-135)), I obtained −2.92 for the RMDQ, almost exactly the review’s value (−2.93), but −2.67 rather than −3.80 for the worst pain in the past week. Some estimates can therefore be reproduced and others cannot. For ordinal scales with such narrow ranges, conversion to means is a strong assumption.
 
 The groups also differed at baseline. Transtibial amputation predominated in the experimental group (18 TTA and 13 TFA), transfemoral in the control group (9 and 22); burning pain was reported by 25 and 16 of 31 participants respectively; and for most pain items and the RMDQ, baseline medians were 1 point higher in the control group. A strength of the design is that the control group received prosthetic training, so the groups differed specifically in the added exercises and postural advice.
 
