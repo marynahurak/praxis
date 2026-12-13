@@ -7,7 +7,7 @@ extraSections: ["rehabilitation"]
 pubDate: 2026-12-13
 confidence: low
 studyType: "Critical appraisal of a systematic review with meta-analysis (Fontes et al., Physiotherapy Research International, 2026; PROSPERO CRD42024620098): 12 cross-sectional studies, 150 people with unilateral amputation (86 TTA, 64 TFA) and 138 without amputation; random-effects model; no certainty-of-evidence assessment"
-limitations: "The appraisal is based on the open-access full text of the review (PMC). I examined the forest plots (Figures 2–6) in the full text on PMC. I did not analyse the primary studies separately, except for the designs of Tokuno et al. (2003) and Nolan et al. (2003), which I checked against their abstracts. Causes of abducted gait are given according to the clinical support tool to the VA/DoD guideline (2025); the inference that the wider step in the meta-analysis may reflect either a balance strategy or prosthetic fit is my interpretation."
+limitations: "The appraisal is based on the open-access full text of the review (PMC). I examined the forest plots (Figures 2–6) in the full text on PMC. I did not analyse the primary studies separately, except for the designs of Tokuno et al. (2003), Nolan et al. (2003), Beyaert et al. (2008) and Grumillier et al. (2008), which I checked against their abstracts. Causes of abducted gait are given according to the clinical support tool to the VA/DoD guideline (2025); the inference that the wider step in the meta-analysis may reflect either a balance strategy or prosthetic fit is my interpretation."
 tags: ["gait", "spatiotemporal parameters", "lower limb amputation", "meta-analysis", "critical appraisal"]
 terms:
   - { uk: "просторово-часові параметри ходьби", en: "spatiotemporal gait parameters" }
@@ -34,6 +34,10 @@ references:
     doi: "10.1016/s0966-6362(03)00004-3"
   - text: "Nolan L, Wit A, Dudziński K, Lees A, Lake M, Wychowański M. Adjustments in gait symmetry with walking speed in trans-femoral and trans-tibial amputees. Gait Posture. 2003;17(2):142–151."
     doi: "10.1016/s0966-6362(02)00066-8"
+  - text: "Beyaert C, Grumillier C, Martinet N, Paysant J, André JM. Compensatory mechanism involving the knee joint of the intact limb during gait in unilateral below-knee amputees. Gait Posture. 2008;28(2):278–284."
+    doi: "10.1016/j.gaitpost.2007.12.073"
+  - text: "Grumillier C, Martinet N, Paysant J, André JM, Beyaert C. Compensatory mechanism involving the hip joint of the intact limb during gait in unilateral trans-tibial amputees. J Biomech. 2008;41(14):2926–2931."
+    doi: "10.1016/j.jbiomech.2008.07.018"
   - text: "Schünemann HJ, Cuello C, Akl EA, Mustafa RA, Meerpohl JJ, Thayer K, et al. GRADE guidelines: 18. How ROBINS-I and other tools to assess risk of bias in nonrandomized studies should be used to rate the certainty of a body of evidence. J Clin Epidemiol. 2019;111:105–114."
     doi: "10.1016/j.jclinepi.2018.01.012"
   - text: "U.S. Department of Veterans Affairs, U.S. Department of Defense. Gait Analysis Overview. Clinical support tool to the 2025 VA/DoD Clinical Practice Guideline for Lower Limb Amputation Rehabilitation (accessed 13 December 2026)."
@@ -98,7 +102,7 @@ Self-selected speed was compared, so people without amputation walked faster. In
 
 The text has no table of characteristics of the included studies, so only the forest plots show what was pooled. And they reveal several problems with the data:
 
-- **One cohort counted twice.** Beyaert et al. (2008) and Grumillier et al. (2008) are papers by the same group of authors with identical data (the same means, standard deviations and sample sizes) in three meta-analyses. In the cadence meta-analysis these two rows together carry 44% of the weight. In the walking speed plot, the control group’s standard deviation is entered as 17 m/s for both, so these rows carry 0% weight.
+- **One cohort counted twice.** [Beyaert et al. (2008)](https://doi.org/10.1016/j.gaitpost.2007.12.073) and [Grumillier et al. (2008)](https://doi.org/10.1016/j.jbiomech.2008.07.018) are papers by the same group of authors, and both describe the same sample: 17 people with TTA and 15 without amputation, walking with the prosthesis in three foot alignment conditions. In the plots they have identical data (the same means, standard deviations and sample sizes) in three meta-analyses. In the cadence meta-analysis these two rows together carry 44% of the weight. In the walking speed plot, the control group’s standard deviation is entered as 17 m/s for both, so these rows carry 0% weight.
 - **One control group counted twice.** In De Pauw et al. (2020) and Nolan et al., the same control group is used for both the TFA and the TTA subgroup – the very unit-of-analysis error the authors sought to avoid by using one limb.
 - **Gait initiation pooled with steady-state walking.** In [Tokuno et al. (2003)](https://doi.org/10.1016/s0966-6362(03)00004-3), participants started walking from standing with a prescribed step length – a study of gait initiation. It entered the stride length meta-analysis and is the only study showing a significantly longer stride in people with amputation (+18 cm).
 - **Possible overlap and missing references.** Morgan et al. 2016 and 2017 come from the same group with identical sample sizes (14 and 14), so their participants may overlap. Morgan et al. (2017) and Sinitsk (2014) appear in the plots but not in the reference list.
