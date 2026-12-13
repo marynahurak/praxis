@@ -16,9 +16,40 @@ const featured = articles.find((a) => a.data.featured) ?? articles[0];
 const rest = articles.filter((a) => a !== featured).slice(0, 4);
 const counts = Object.fromEntries(SECTION_KEYS.map((k) => [k, articles.filter((a) => inSection(a, k)).length]));
 const other = lang === 'uk' ? 'en' : 'uk';
+
+// Структуровані дані для Google: назва сайту (WebSite) та організація (Organization).
+// Google бере назву сайту з WebSite на головній сторінці; alternateName — запасні варіанти.
+const origin = Astro.site ? Astro.site.origin : '';
+const homeUrl = new URL(localePath(lang), Astro.site).href;
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${homeUrl}#website`,
+      name: SITE.name,
+      alternateName: ['Praxis P&O', 'praxispo.org'],
+      url: homeUrl,
+      inLanguage: lang === 'uk' ? 'uk' : 'en',
+      publisher: { '@id': `${origin}/#org` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${origin}/#org`,
+      name: SITE.name,
+      url: `${origin}/`,
+      logo: `${origin}/icon-512.png`,
+      founder: { '@type': 'Person', name: SITE.author[lang].name, sameAs: [SITE.orcidUrl, SITE.linkedinUrl] },
+      sameAs: [SITE.telegramUrl, SITE.linkedinUrl, SITE.orcidUrl].filter(Boolean),
+    },
+  ],
+};
 ---
 
 <Base lang={lang}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
+  </Fragment>
   <section class="container hero">
     <div class="hero-main">
       <p class="eyebrow">{s.hero.eyebrow}</p>
