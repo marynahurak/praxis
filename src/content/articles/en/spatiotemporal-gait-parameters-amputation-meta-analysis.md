@@ -1,13 +1,13 @@
 ---
 title: "Slower and wider: what a meta-analysis of gait parameters after amputation shows – and what it cannot"
-description: "A systematic review with meta-analysis by Fontes et al. (Physiotherapy Research International, 2026): 12 cross-sectional studies, 150 people with amputation and 138 without. I checked which conclusions rest on pooled data and which on interpretation, and why most of the gait differences come down to one: speed."
+description: "A systematic review with meta-analysis by Fontes et al. (Physiotherapy Research International, 2026): 12 cross-sectional studies, 150 people with amputation and 138 without. I checked which conclusions rest on pooled data and which on interpretation, and why most of the gait differences cannot be interpreted separately from speed."
 category: research
 section: prosthetics
 extraSections: ["rehabilitation"]
 pubDate: 2026-12-13
 confidence: low
 studyType: "Critical appraisal of a systematic review with meta-analysis (Fontes et al., Physiotherapy Research International, 2026; PROSPERO CRD42024620098): 12 cross-sectional studies, 150 people with unilateral amputation (86 TTA, 64 TFA) and 138 without amputation; random-effects model; no certainty-of-evidence assessment"
-limitations: "The appraisal is based on the open-access full text of the review (PMC). I did not analyse the forest plots (images) or the primary studies separately, except for the design of Tokuno et al. (2003), which I checked against its abstract. Points on step width as a sign of prosthetic fit and alignment are my mechanistic interpretation (level 6 of the Praxis hierarchy)."
+limitations: "The appraisal is based on the open-access full text of the review (PMC). I did not analyse the forest plots (images) or the primary studies separately, except for the design of Tokuno et al. (2003), which I checked against its abstract. Causes of abducted gait are given according to the clinical support tool to the VA/DoD guideline (2025); the inference that the wider step in the meta-analysis may reflect either a balance strategy or prosthetic fit is my interpretation."
 tags: ["gait", "spatiotemporal parameters", "lower limb amputation", "meta-analysis", "critical appraisal"]
 terms:
   - { uk: "просторово-часові параметри ходьби", en: "spatiotemporal gait parameters" }
@@ -23,7 +23,7 @@ terms:
   - { uk: "каденс", en: "cadence" }
   - { uk: "довжина подвійного кроку", en: "stride length" }
   - { uk: "ширина кроку", en: "step width" }
-  - { uk: "широка база ходьби", en: "wide walking base" }
+  - { uk: "відведена хода", en: "abducted gait" }
   - { uk: "ініціація ходьби", en: "gait initiation" }
   - { uk: "змішування", en: "confounding" }
   - { uk: "певність доказів", en: "certainty of evidence (GRADE)" }
@@ -36,6 +36,8 @@ references:
     doi: "10.1016/s0966-6362(02)00066-8"
   - text: "Schünemann HJ, Cuello C, Akl EA, Mustafa RA, Meerpohl JJ, Thayer K, et al. GRADE guidelines: 18. How ROBINS-I and other tools to assess risk of bias in nonrandomized studies should be used to rate the certainty of a body of evidence. J Clin Epidemiol. 2019;111:105–114."
     doi: "10.1016/j.jclinepi.2018.01.012"
+  - text: "U.S. Department of Veterans Affairs, U.S. Department of Defense. Gait Analysis Overview. Clinical support tool to the 2025 VA/DoD Clinical Practice Guideline for Lower Limb Amputation Rehabilitation (accessed 13 December 2026)."
+    url: "https://www.healthquality.va.gov/guidelines/Rehab/amp/LLA-CST-03-04182025-Gait-Analysis-Final-Draft-508.pdf"
 featured: false
 draft: false
 ---
@@ -60,9 +62,9 @@ This does not diminish the work: pooled estimates of how gait deviates from norm
 
 ### Why these parameters are not independent
 
-Walking speed is the product of step length and step frequency. This is not an empirical association but a definition: if a person walks more slowly, at least one of the two components must decrease. Lower cadence and shorter stride length in people with amputation therefore largely describe the same fact as lower speed. Step and stance durations also depend on speed. Step width is the least directly tied to speed, so it carries the most independent information about walking strategy.
+Walking speed is the product of step length and step frequency. This is not an empirical association but a definition: if a person walks more slowly, at least one of the two components must decrease. Lower cadence and shorter stride length therefore cannot be interpreted separately from lower speed. What is informative is something else – how a person slows down: with shorter steps or fewer of them. The review did not analyse this relationship. Step and stance durations also depend on speed. Step width is the least directly tied to speed, so it carries the most independent information about walking strategy.
 
-*Mechanistic reasoning (level 6 of the Praxis hierarchy).* For a prosthetist, step width is also a clinical signal. A wide walking base in people with TFA is a classic deviation that may be associated with an overly long prosthesis, pressure from the medial socket brim, an abduction contracture or a lack of confidence in loading the prosthesis. A wider step may thus be either a balance strategy or a consequence of prosthetic fit and alignment. Without data on components and alignment, the two explanations cannot be told apart.
+For a prosthetist, step width is also a clinical signal. The clinical support tool to the 2025 VA/DoD guideline on rehabilitation after lower limb amputation links abducted gait in people with TFA both to patient factors (hip abduction contracture, weak adductors, insecurity with knee control) and to the prosthesis: a prosthesis that is too long, or a medial socket wall that is too high or otherwise uncomfortable ([VA/DoD, 2025](https://www.healthquality.va.gov/guidelines/Rehab/amp/LLA-CST-03-04182025-Gait-Analysis-Final-Draft-508.pdf)). The wider step in the meta-analysis may thus be either a balance strategy or a consequence of prosthetic fit and alignment. Without data on components and alignment, the two explanations cannot be told apart.
 
 ## Key findings
 
@@ -88,9 +90,9 @@ The abstract and conclusions state that people with TFA show greater deviations 
 
 The same applies to asymmetry. To avoid unit-of-analysis errors, the authors extracted data for the prosthetic limb only. This is methodologically sound, but it is precisely why the review could not assess asymmetry between limbs. That gait after amputation is asymmetric is supported by the primary studies the authors cite, but not by this meta-analysis. Finally, the abstract links the wider step to ‘improved balance’. A wider base of support suggests a need for additional stability rather than better balance; either way, the review’s data cannot support such an interpretation. The authors’ clinical knowledge, which agrees with the literature, seems to be at work here, but within this review it is interpretation rather than a finding.
 
-### 2. Speed explains most of the differences
+### 2. No adjustment for speed
 
-Self-selected speed was compared, so people without amputation walked faster. In such a design, the reductions in cadence and stride length are not separate findings: they are components of the lower speed. The authors note that cadence depends on speed but do not adjust for it. Comparisons at matched speeds could separate these effects, and such data exist even among the included studies: in the highly active participants of [Nolan et al. (2003)](https://doi.org/10.1016/s0966-6362(02)00066-8), temporal phases shortened as speed increased, particularly on the prosthetic limb. The most informative results of the review are therefore the lower speed and the greater step width.
+Self-selected speed was compared, so people without amputation walked faster. In such a design, the reductions in cadence and stride length cannot be interpreted separately from speed, and the review did not analyse the relationship between these components. The authors note that cadence depends on speed but do not adjust for it. Comparisons at matched speeds could separate these effects, and such data exist even among the included studies: in the highly active participants of [Nolan et al. (2003)](https://doi.org/10.1016/s0966-6362(02)00066-8), temporal phases shortened as speed increased, particularly on the prosthetic limb. The most informative results of the review are therefore the lower speed and the greater step width.
 
 ### 3. What exactly was pooled
 
@@ -98,11 +100,7 @@ The text contains no table of characteristics of the included studies: we do not
 
 ### 4. ‘High quality’ without a certainty assessment
 
-The authors describe the quality of the studies as predominantly high. For a comparison of two groups, however, the key domain is confounding – age, sex, activity level and speed – and it was rated unclear in five studies. There is no certainty-of-evidence assessment, even though under GRADE observational evidence starts at low certainty ([Schünemann et al., 2019](https://doi.org/10.1016/j.jclinepi.2018.01.012)), and heterogeneity here ranges from moderate to high (I² 54–93%). Stride length has an upper CI bound of −0.04 cm with I² = 85%, and there is no sensitivity analysis to show whether this result holds without individual studies. The meta-analysis of step time pools two studies with I² = 93%, so the pooled estimate means little. Search dates are not reported, so it is unclear how up to date the review is.
-
-### 5. Inconsistent descriptive data
-
-Sections 3.1 and 3.3 give different sample characteristics. One reports 76 men and 16 women in the amputation group (among studies reporting sex) and a mean age of 47.21 ± 14.83 years; the other reports 124 men and 26 women – all 150 participants, although two studies did not report sex – and a mean age of 46 ± 9.09 years. For a reader trying to judge whom these results apply to, the difference matters.
+The authors describe the quality of the studies as predominantly high. For a comparison of two groups, however, the key domain is confounding – age, sex, activity level and speed – and it was rated unclear in five studies. There is no certainty-of-evidence assessment, even though under GRADE observational evidence starts at low certainty ([Schünemann et al., 2019](https://doi.org/10.1016/j.jclinepi.2018.01.012)), and heterogeneity here ranges from moderate to high (I² 54–93%). Stride length has an upper CI bound of −0.04 cm with I² = 85%, and there is no sensitivity analysis to show whether this result holds without individual studies. The meta-analysis of step time pools two studies with I² = 93%, so the pooled estimate means little. Search dates are not reported, so it is unclear how up to date the review is. The descriptive data in sections 3.1 and 3.3 also disagree, on sex (76 men and 16 women vs 124 and 26) and on age (47.21 ± 14.83 vs 46 ± 9.09 years).
 
 ### Strengths
 
@@ -113,4 +111,4 @@ Sections 3.1 and 3.3 give different sample characteristics. One reports 76 men a
 
 ## Summary
 
-The review by Fontes et al. puts numbers on what prosthetists see every day: people with lower limb amputation walk more slowly (by 0.24 m/s) and with their feet further apart (by 5.2 cm). Without adjustment for speed, lower cadence and shorter stride length cannot be treated as separate findings, since they are largely components of the same lower speed. The conclusions that gait is more impaired after TFA and that asymmetry increases go beyond the analysis: the subgroup comparison found no difference, and asymmetry was not assessed. Without a table of study characteristics, data on prosthetic components or a certainty-of-evidence assessment, the review’s figures are best read as a reference point, not as a norm. For me, the most interesting question it leaves open is step width: is it a balance strategy, or a trace of prosthetic fit and alignment?
+The review by Fontes et al. puts numbers on what prosthetists see every day: people with lower limb amputation walk more slowly (by 0.24 m/s) and with their feet further apart (by 5.2 cm). Lower cadence and shorter stride length cannot be interpreted separately from lower speed, and the review did not analyse which of these components people with amputation change more. The conclusions that gait is more impaired after TFA and that asymmetry increases go beyond the analysis: the subgroup comparison found no difference, and asymmetry was not assessed. Without a table of study characteristics, data on prosthetic components or a certainty-of-evidence assessment, the review’s figures are best read as a reference point, not as a norm. For me, the most interesting question it leaves open is step width: is it a balance strategy, or a trace of prosthetic fit and alignment?

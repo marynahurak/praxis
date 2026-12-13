@@ -314,9 +314,9 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     uk: 'Відстань між двома послідовними контактами тієї самої стопи з опорою; дорівнює сумі довжин двох сусідніх кроків.',
     en: 'The distance between two successive ground contacts of the same foot; equal to the sum of two consecutive step lengths.',
   },
-  'wide walking base': {
-    uk: 'Відхилення ходьби з протезом, за якого відстань між стопами у фронтальній площині помітно більша за звичну; може бути пов’язане з довжиною чи налаштуванням протеза, посадкою куксоприймача, контрактурою або невпевненістю в опорі.',
-    en: 'A prosthetic gait deviation in which the mediolateral distance between the feet is noticeably greater than usual; it may relate to prosthesis length or alignment, socket fit, contracture or a lack of confidence in loading the prosthesis.',
+  'abducted gait': {
+    uk: 'Відхилення ходьби з протезом, за якого протезну кінцівку утримують у відведеному положенні впродовж фаз опори й перенесення, тож база опори ширша за звичну.',
+    en: 'A prosthetic gait deviation in which the prosthetic limb is held in abduction throughout the stance and swing phases, so that the base of support is wider than usual.',
   },
   'gait initiation': {
     uk: 'Перехід від спокійного стояння до усталеної ходьби; охоплює перші кроки й має інші біомеханічні вимоги, ніж хода з постійною швидкістю.',
