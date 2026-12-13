@@ -272,6 +272,31 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     en: 'The collaborative and trusting relationship between patient and clinician, encompassing agreement on treatment goals and tasks and an emotional bond; the alliance itself can influence treatment outcomes.',
   },
 
+  // ── Біль у попереку та реабілітація ──
+  'low back pain, LBP': {
+    uk: 'Біль, м’язове напруження чи скутість між нижнім краєм ребер і сідничними складками, з поширенням у ногу або без нього; хронічним вважають біль, що триває понад 12 тижнів.',
+    en: 'Pain, muscle tension or stiffness localised between the lower costal margin and the inferior gluteal folds, with or without leg pain; it is considered chronic when it persists for more than 12 weeks.',
+  },
+  'multimodal intervention': {
+    uk: 'Втручання, що поєднує в одній програмі кілька компонентів різної природи, наприклад вправи, навчання пацієнта, корекцію постави й тренування з протезом.',
+    en: 'An intervention that combines several components of different kinds in a single programme, for example exercise, patient education, postural correction and prosthetic training.',
+  },
+  'kinesiology taping': {
+    uk: 'Накладання на шкіру еластичної клейкої стрічки з дозованим натягом; механізми дії, які йому приписують (вплив на шкірні рецептори, м’язовий тонус, лімфовідтік), остаточно не з’ясовані.',
+    en: 'The application of elastic adhesive tape to the skin at a controlled tension; the mechanisms attributed to it (effects on cutaneous receptors, muscle tone and lymphatic drainage) have not been conclusively established.',
+  },
+  'pressure pain threshold, PPT': {
+    uk: 'Найменший тиск, який людина вже сприймає як біль; вимірюють альгометром, що тисне на тканини зі сталою швидкістю. Це психофізичний показник: він залежить від повідомлення самої людини.',
+    en: 'The lowest pressure that a person perceives as painful, measured with an algometer that applies pressure to the tissues at a constant rate. It is a psychophysical measure that depends on the person’s own report.',
+  },
+  'pain phenotype': {
+    uk: 'Класифікація болю за ймовірним механізмом: ноцицептивний (через фактичне чи загрозливе ушкодження ненервових тканин), нейропатичний (через ураження чи захворювання соматосенсорної нервової системи) та ноципластичний (через змінену ноцицепцію без явних ознак ушкодження тканин чи нервів).',
+    en: 'A classification of pain by its likely mechanism: nociceptive (arising from actual or threatened damage to non-neural tissue), neuropathic (caused by a lesion or disease of the somatosensory nervous system) and nociplastic (arising from altered nociception without clear evidence of tissue or nerve damage).',
+  },
+  'lateral trunk lean': {
+    uk: 'Нахил тулуба у фронтальній площині в бік опорної кінцівки під час фази опори. Він наближає загальний центр мас до центру кульшового суглоба й зменшує потрібний момент відвідних м’язів стегна, але збільшує бічне згинання в поперековому відділі хребта.',
+    en: 'Frontal-plane inclination of the trunk towards the stance limb during stance. It brings the whole-body centre of mass closer to the hip joint centre and reduces the required hip abductor moment, but increases lateral flexion of the lumbar spine.',
+  },
   // ── Методологія досліджень і статистика ──
   'randomised controlled trial, RCT': {
     uk: 'Експериментальне дослідження, у якому учасників випадковим чином розподіляють між групою втручання та контрольною групою; рандомізація врівноважує відомі й невідомі чинники, що можуть впливати на наслідок.',
@@ -362,6 +387,42 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     en: 'A limitation of a scale whereby a substantial proportion of participants achieve the maximum score, so that the scale cannot detect further improvement or differences between them.',
   },
 
+  'systematic review': {
+    uk: 'Огляд, що за заздалегідь визначеним і відтворюваним протоколом шукає, відбирає та критично оцінює всі доступні дослідження з чітко сформульованого питання; результати синтезують наративно або за допомогою метааналізу.',
+    en: 'A review that uses a predefined, reproducible protocol to identify, select and critically appraise all available studies on a clearly formulated question; results are synthesised narratively or by meta-analysis.',
+  },
+  'narrative synthesis': {
+    uk: 'Узагальнення результатів досліджень у систематичному огляді текстом і таблицями без статистичного об’єднання ефектів; застосовують, коли дослідження надто неоднорідні для метааналізу.',
+    en: 'Summarising the findings of the studies in a systematic review in text and tables without statistical pooling of effects; used when the studies are too heterogeneous for meta-analysis.',
+  },
+  'sham intervention': {
+    uk: 'Імітація втручання, зовні схожа на справжнє, але без імовірно діючого компонента (наприклад, тейп без натягу); дає змогу засліпити учасників і відокремити специфічний ефект від неспецифічного.',
+    en: 'A simulated intervention that resembles the real one but lacks its presumed active component (for example, tape applied without tension); it allows participants to be blinded and specific effects to be separated from non-specific ones.',
+  },
+  'Cohen’s kappa': {
+    uk: 'Міра узгодженості двох оцінювачів у категоріальних рішеннях з поправкою на випадковий збіг: 0 — узгодженість на рівні випадку, 1 — повна. За шкалою Landis і Koch значення 0,41–0,60 відповідають помірній узгодженості.',
+    en: 'A measure of agreement between two raters on categorical decisions, corrected for chance agreement: 0 indicates chance-level agreement and 1 perfect agreement. On the Landis and Koch scale, values of 0.41–0.60 indicate moderate agreement.',
+  },
+  'RoB 2 / ROBINS-I': {
+    uk: 'Інструменти для оцінювання ризику систематичної похибки: RoB 2 — для рандомізованих досліджень, ROBINS-I — для нерандомізованих досліджень втручань, які зіставляють із гіпотетичним «цільовим» рандомізованим дослідженням.',
+    en: 'Tools for assessing risk of bias: RoB 2 for randomised trials and ROBINS-I for non-randomised studies of interventions, which are judged against a hypothetical ‘target’ randomised trial.',
+  },
+  'indirectness': {
+    uk: 'Домен GRADE: певність доказів знижують, якщо учасники, втручання, порівняння чи наслідки в дослідженнях відрізняються від тих, про які поставлено питання.',
+    en: 'A GRADE domain: certainty is rated down when the participants, interventions, comparators or outcomes in the studies differ from those of the question being asked.',
+  },
+  'minimal important change, MIC': {
+    uk: 'Найменша зміна показника в окремої людини, яку пацієнти сприймають як важливу. Для болю в попереку міжнародний консенсус 2008 року запропонував орієнтири: 2 бали з 10 (15 зі 100) для інтенсивності болю, 5 балів RMDQ, 10 балів ODI або 30% від вихідного рівня.',
+    en: 'The smallest within-person change in a score that patients perceive as important. For low back pain, a 2008 international consensus proposed benchmarks of 2 points out of 10 (15 out of 100) for pain intensity, 5 RMDQ points, 10 ODI points or 30% of the baseline value.',
+  },
+  'Hawthorne effect': {
+    uk: 'Зміна поведінки чи звітованих результатів учасників унаслідок самої обізнаності про те, що за ними спостерігають.',
+    en: 'A change in participants’ behaviour or reported outcomes resulting from their awareness of being observed.',
+  },
+  'floor effect': {
+    uk: 'Обмеження шкали, за якого значна частка учасників отримує мінімальний можливий бал, тож шкала не здатна виявити подальше зменшення показника чи відмінності між ними.',
+    en: 'A limitation of a scale whereby a substantial proportion of participants achieve the minimum possible score, so that the scale cannot detect a further decrease or differences between them.',
+  },
   // ── Шкали та опитувальники ──
   'Locomotor Capabilities Index, LCI / LCI-5': {
     uk: 'Опитувальник самооцінки здатності виконувати 14 локомоторних завдань (базових і складних) із протезом; LCI-5 використовує п’ятирівневу шкалу, яка розрізняє виконання з допоміжними засобами та без них.',
@@ -406,6 +467,18 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   'Limb Deformity–Scoliosis Research Society score, LD-SRS': {
     uk: 'Опитувальник якості життя для пацієнтів із деформаціями кінцівок, адаптований з опитувальника SRS-30 для сколіозу; домени — функція й активність, біль, психічне здоров’я, самосприйняття й зовнішній вигляд.',
     en: 'A quality-of-life questionnaire for patients with limb deformity, adapted from the SRS-30 scoliosis instrument; its domains are function/activity, pain, mental health and self-image/appearance.',
+  },
+  'Visual Analogue Scale, VAS': {
+    uk: 'Шкала у вигляді відрізка (зазвичай 100 мм), на якому пацієнт позначає інтенсивність болю між «немає болю» та «найсильніший біль, який можна уявити»; результат подають у міліметрах (0–100) або в перерахунку на 0–10.',
+    en: 'A scale in the form of a line (usually 100 mm) on which the patient marks pain intensity between ‘no pain’ and ‘worst pain imaginable’; the result is reported in millimetres (0–100) or rescaled to 0–10.',
+  },
+  'Roland–Morris Disability Questionnaire, RMDQ': {
+    uk: 'Опитувальник із 24 тверджень про обмеження повсякденної діяльності через біль у спині, на які відповідають «так» або «ні»; сума — від 0 до 24 балів, більший бал означає більші обмеження.',
+    en: 'A questionnaire of 24 yes/no statements about limitations in daily activities due to back pain; the total ranges from 0 to 24, with higher scores indicating greater disability.',
+  },
+  'Oswestry Disability Index, ODI': {
+    uk: 'Опитувальник із 10 розділів про інтенсивність болю та обмеження повсякденної діяльності через біль у спині; результат подають у відсотках від 0 до 100, більший відсоток означає більші обмеження.',
+    en: 'A questionnaire with 10 sections on pain intensity and limitations in daily activities due to back pain; the result is expressed as a percentage from 0 to 100, with higher values indicating greater disability.',
   },
 };
 
